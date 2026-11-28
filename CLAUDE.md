@@ -19,7 +19,10 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
 | `data/settings.json` | de app (eigenaar) | `auto_approve` aan/uit |
 | `data/tiktok/<id>.json` | de app (eigenaar) | post staat ook op TikTok (handmatig geplaatst) |
 | `data/reports/YYYY-MM-DD.md` | Claude | dagupdate die de eigenaar in de app leest |
-| `data/trends/YYYY-MM-DD.md` | Claude | trendonderzoek van die dag (bronnen + gekozen trends) |
+| `data/trends/YYYY-MM-DD.md` | Claude | trendonderzoek van die dag (bronnen + gekozen trends + lessen van concurrenten) |
+| `data/competitors_list.json` | Claude | welke accounts we volgen (zakelijk/creator, Nederlands, humor/motivatie) |
+| `data/competitors.json` | insights-workflow | openbare cijfers + top-posts van die accounts |
+| `data/alerts_sent.json` | Claude | uitschieters waarover de eigenaar al een melding kreeg (`{"ids": [...]}`) |
 | `docs/media/<id>/` | `tools/render.py` | afbeeldingen/video's (publiek via GitHub Pages) |
 
 Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
@@ -35,6 +38,9 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    - Leg vast in `data/trends/<vandaag>.md`: per trend 1 regel + de bron-URL, en welke je gebruikt (en waarom niet als je niets bruikbaars vond).
    - Gebruik een trend in **de eerstvolgende post die nog op goedkeuring wacht** (≥ 3 uur in de toekomst) door die aan te passen, of in een nieuwe post op een lege plek. Trends zijn kortlevend: niet verder dan 2 dagen vooruit plannen. Zet in die post `"trend": "<korte omschrijving>"`.
    - Doel in de testfase: ± 1 trendpost per 2 dagen; `analyse.py` vergelijkt `per_trend` (met vs. zonder trend). Scoren trendposts duidelijk beter, dan vaker.
+2c. **Hook Lab (concurrenten)**: bekijk `concurrenten_top` (posts die ≥ 2× beter deden dan normaal voor dat account). Bepaal per post *waarom* het werkte: openingszin/hook, formaat, onderwerp, toon, lengte, oproep. Schrijf 1–3 lessen onder "Wat werkt bij anderen" in `data/trends/<vandaag>.md` en pas het **patroon** toe in nieuwe posts. **Nooit tekst, grap, beeld of opmaak overnemen** — alleen het principe (bv. "vraag in de openingszin", "lijstje van 3", "herkenbare maandagsituatie").
+   Op **zondag**: onderhoud `data/competitors_list.json` — accounts met een fout (niet zakelijk/bestaat niet) eruit, en zoek met WebSearch 1–2 nieuwe Nederlandse humor-/motivatie-/quote-accounts erbij (max. 10 in totaal).
+2d. **Uitschieters**: staat er iets in `uitschieters_nieuw`, noem het bovenaan de dagupdate en in het eindbericht ("🚀 je post van … doet het 3× beter dan normaal"), plan zo mogelijk een vervolgpost in dezelfde lijn, en voeg de id's toe aan `data/alerts_sent.json`.
 3. **Vervangers maken** voor:
    - posts in `afgekeurd_met_reden` met `al_vervangen: false` → gebruik de reden! Leg in de vervanger `"replaces": "<oude id>"` vast.
    - posts in `verlopen_zonder_besluit` → ook `"replaces"`.
@@ -101,6 +107,8 @@ Kort en in gewone taal, voor iemand zonder marketingkennis. Maximaal ± 8 regels
 - **Klaar voor jou**: 3 nieuwe posts om goed te keuren.
 ```
 Noem ook kort welke trend je hebt gebruikt (of dat er vandaag niets bruikbaars was).
+
+**Op zondag wordt de dagupdate een weekrapport** (titel `# Weekrapport <week>`, max. ± 15 regels): volgers deze week (+/−), beste en slechtste post met cijfers, wat werkt per type/formaat/trend, lessen van concurrenten, en het plan voor volgende week.
 Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tokenproblemen (`token.ok == false`) bovenaan.
 
 ## Problemen

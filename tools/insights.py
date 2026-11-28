@@ -49,6 +49,21 @@ def main():
             except (IGError, KeyError, IndexError):
                 row[m] = old.get(m)
         stats["posts"][p["id"]] = row
+    # uitschieters: post 3–72 uur oud met ≥ 2,5× het mediane bereik van de andere posts
+    reaches = {k: v.get("reach") for k, v in stats["posts"].items() if v.get("reach")}
+    alerted = set(stats.get("alerted", []))
+    for k, v in stats["posts"].items():
+        others = [r for kk, r in reaches.items() if kk != k]
+        if k in alerted or not v.get("reach") or len(others) < 3 or not (3 <= (v.get("age_hours") or 0) <= 72):
+            continue
+        med = sorted(others)[len(others) // 2]
+        if v["reach"] >= max(2.5 * med, 200):
+            stats.setdefault("alerts", []).append({"id": k, "reach": v["reach"], "x_mediaan": round(v["reach"] / med, 1),
+                                                   "shares": v.get("shares"), "permalink": v.get("permalink"),
+                                                   "at": t.isoformat(timespec="seconds")})
+            alerted.add(k)
+    stats["alerted"] = sorted(alerted)
+    stats["alerts"] = stats.get("alerts", [])[-20:]
     stats["updated"] = t.isoformat(timespec="seconds")
     save("data/stats.json", stats)
     print(f"statistieken bijgewerkt voor {len(stats['posts'])} posts, volgers: {me.get('followers_count')}")

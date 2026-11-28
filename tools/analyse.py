@@ -120,6 +120,13 @@ def main():
     if load("data/errors/_auth.json"):
         out["KOPPELINGSFOUT_INSTAGRAM"] = load("data/errors/_auth.json")
     out["wacht_op_goedkeuring"] = [p["id"] for p in q if states[p["id"]] == "pending"]
+    comp = load("data/competitors.json") or {}
+    out["concurrenten"] = {n: ({"volgers": v.get("followers"), "mediane_engagement": v.get("median_engagement")} if v.get("ok") else {"fout": v.get("error")})
+                           for n, v in (comp.get("accounts") or {}).items()}
+    out["concurrenten_top"] = [{k: p.get(k) for k in ("account", "x_gemiddeld", "type", "timestamp", "caption", "permalink")}
+                               for p in comp.get("top_recent", [])[:10]]
+    sent = set((load("data/alerts_sent.json") or {}).get("ids", []))
+    out["uitschieters_nieuw"] = [a for a in stats.get("alerts", []) if a["id"] not in sent]
     if stats.get("error"):
         out["STATISTIEKEN_FOUT"] = stats["error"]
     tok = load("data/token_status.json")

@@ -21,5 +21,10 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/insights.py
+      - name: Concurrenten volgen
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/competitors.py
       - name: Opslaan
         run: tools/commit_data.sh "statistieken bijgewerkt"
