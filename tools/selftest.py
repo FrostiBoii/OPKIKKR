@@ -52,11 +52,11 @@ def main():
     audio = {}
     def music():
         r = ig("GET", "ig_audio", TOKEN, audio_type="music", user_id=uid["id"])
-        items = r.get("data", [])
+        items = [dict(a, id=a.get("audio_id") or a.get("id")) for a in (r.get("data") or r.get("audio") or [])]
         if not items:
             raise IGError(f"geen muziek ontvangen: {json.dumps(r)[:300]}")
         audio.update(items[0])
-        return {"aantal": len(items), "eerste": {k: items[0].get(k) for k in list(items[0])[:5]}}
+        return {"aantal": len(items), "voorbeelden": [f"{a.get('display_artist')} – {a.get('title')}" for a in items[:5]]}
     check("muzieklijst", music)
 
     def reel_with_music():

@@ -46,6 +46,10 @@ def recent_audio(n=15):
     return {a for _, a in sorted(recs)[-n:]}
 
 
+# muziek die niet bij een Nederlands account/het moment past
+SKIP_WORDS = ("thanksgiving", "halloween", "4th of july", "independence")
+
+
 def pick_audio(uid):
     """Kies trending muziek die geschikt is voor gebruik via de API; liefst niet recent gebruikt."""
     if not CONFIG.get("reel_music", True):
@@ -55,9 +59,14 @@ def pick_audio(uid):
     except IGError as e:
         print("geen muzieklijst beschikbaar:", e)
         return None
-    items = [a for a in r.get("data", []) if a.get("id")]
+    items = []
+    for a in (r.get("data") or r.get("audio") or []):
+        aid = a.get("audio_id") or a.get("id")
+        title = (a.get("title") or "").lower()
+        if aid and not any(w in title for w in SKIP_WORDS):
+            items.append(dict(a, id=str(aid)))
     used = recent_audio()
-    fresh = [a for a in items if str(a["id"]) not in used] or items
+    fresh = [a for a in items if a["id"] not in used] or items
     return fresh[0] if fresh else None
 
 
