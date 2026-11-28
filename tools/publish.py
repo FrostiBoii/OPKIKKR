@@ -17,6 +17,7 @@ Verder:
 """
 import datetime as dt, glob, os, sys, time
 import json
+from originality import check as originality_check
 from common import (CONFIG, DATA, ROOT, TZ, IGError, auto_approve, decision, eligible, ig, ig_user, jitter, load, now,
                     pages_url, published, save, slots_for, url_ok)
 
@@ -165,6 +166,12 @@ def main():
 
         errf = f"data/errors/{choice['id']}.json"
         err = load(errf, {"attempts": 0})
+        copy_hit = originality_check(choice)
+        if copy_hit:  # laatste vangnet: nooit iets plaatsen dat op een ander account lijkt
+            save(errf, dict(err, gave_up=True, message=f"Niet geplaatst: lijkt te veel op een ander account – {copy_hit}",
+                            at=now().isoformat(timespec="seconds")))
+            print("geblokkeerd door kopieercheck:", choice["id"], copy_hit)
+            return
         if last and t - last < gap:
             print(f"wacht: vorige post was {t - last} geleden")
             return

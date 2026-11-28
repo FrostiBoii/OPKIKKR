@@ -7,6 +7,18 @@ Jij (Claude) analyseert dagelijks en maakt nieuwe posts. Schrijf alles voor de e
 **Belangrijk:** staat `automatisch_plaatsen` aan (standaard), dan gaan posts die de eigenaar níet beoordeelt op hun tijd vanzelf online. Elke post die je maakt moet dus zonder controle publiceerbaar zijn. Bij afkeuren springt automatisch een **reservepost** in, zodat er nooit een slot leeg blijft.
 Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API, via Facebook-login).
 
+## OPKIKKR-identiteit (toets elke post hieraan)
+
+- **Wie we zijn**: de vriend die je een duwtje geeft én je laat lachen. *Motivatie met een knipoog.*
+- **Toon**: warm, eerlijk, licht en met zelfspot. We lachen mét mensen, nooit óm ze. Spreektaal, kort, herkenbaar.
+- **Onderwerpen**: het gewone leven — ochtenden, maandagen, uitstellen, "morgen begin ik", werk, sporten, kleine overwinningen, doorzetten als het tegenzit.
+- **Vorm**: eigen beige huisstijl, Poppins, oranje accent, OPKIKKR-logo. Geen foto's of memes van anderen.
+- **Wat we bewust NIET zijn** (ook niet als het bij anderen goed scoort):
+  - geen brutale/edgy humor of relatie-/"mannen vs. vrouwen"-grappen (stijl Rumag)
+  - geen nieuws, video's van incidenten of actualiteit om de actualiteit (stijl Dumpert)
+  - geen zakelijke succes-/hustle-/"rijk worden"-motivatie of quotes van bekende mensen (stijl Motivatiekoning)
+- Twijfel je of een post "OPKIKKR" is? Dan is hij het niet: schrijf een andere.
+
 ## Hoe het systeem werkt
 
 | Onderdeel | Wie schrijft | Wat |
@@ -54,6 +66,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    - Je mag posts die nog op goedkeuring wachten (`wacht_op_goedkeuring`) aanpassen als de cijfers daar duidelijk reden voor geven. Pas nooit goedgekeurde of geplaatste posts aan.
    - Score = (likes + 2×reacties + 3×gedeeld + 2×opgeslagen + 5×volgers) ÷ bereik. Delen en volgers zijn het belangrijkst.
 6. **Renderen**: `python3 tools/render.py`. Bekijk daarna **elke nieuwe afbeelding** met de Read-tool (bij reels `cover.jpg`): tekst mag niet buiten beeld vallen, geen rare afbrekingen, geen losse woorden op een regel. Pas zo nodig de tekst of `|`-afbrekingen aan en render opnieuw met `python3 tools/render.py --force <id>`.
+6b. **Kopieercheck**: `python3 tools/originality.py` moet eindigen met "Alles origineel ✓". Meldt hij een overeenkomst met een ander account, herschrijf die post volledig (ander idee, niet alleen andere woorden) en draai de check opnieuw. De publicatie-workflow blokkeert zo'n post anders alsnog (dan springt een reserve in).
 7. **Dagupdate** schrijven in `data/reports/<vandaag>.md` (zie hieronder).
 8. Commit en push:
    ```
