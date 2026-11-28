@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T20:56:47+01:00",
+  "at": "2026-11-28T20:58:04+01:00",
   "checks": {
     "account": {
       "ok": true,
@@ -8,17 +8,24 @@
     },
     "afbeelding_container": {
       "ok": true,
-      "container": "17896414827501698"
+      "container": "17896414899501698"
     },
     "muzieklijst": {
-      "ok": false,
-      "error": "geen muziek ontvangen: {\"audio\": [{\"audio_id\": \"3596867827161211\", \"duration_in_ms\": 172600, \"title\": \"Happy Thanksgiving 2026\", \"display_artist\": \"Slick Stomp\", \"audio_type\": \"music\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/3596867827161211/\", \"ig_username\": \"slickstomp\", \"is_ads_eligible"
+      "ok": true,
+      "aantal": 25,
+      "voorbeelden": [
+        "Sia – Snowman",
+        "NCWU Spectrum – Young Folks",
+        "Hans Zimmer – Maestro",
+        "purc – two faced",
+        "Travis Scott – Burn This Shit Down"
+      ]
     },
     "reel_container": {
       "ok": true,
-      "container": "17896414845501698",
-      "met_muziek": false
+      "container": "17896414932501698",
+      "met_muziek": true
     }
   },
-  "alles_ok": false
+  "alles_ok": true
 }
