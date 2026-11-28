@@ -232,16 +232,35 @@ function tiktokCaption(p){
   const body = p.caption.split('#')[0].trim();
   return body + '\n\n' + ['#opkikkr', ...tags, '#nederlands', '#fyp'].slice(0,5).join(' ');
 }
+function tiktokTitle(p){
+  if(p.title_tiktok) return p.title_tiktok;
+  const t = p.format==='post' ? p.main : p.format==='reel' ? p.lines[0] : p.slides[0].main;
+  return t.replace(/\|/g,' ').trim();
+}
+async function copyText(txt, label){
+  try{ await navigator.clipboard.writeText(txt); toast(`${label} gekopieerd ✓`); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); toast(`${label} gekopieerd ✓`); }catch(e2){ toast('Kopiëren lukte niet; houd de tekst ingedrukt om te kopiëren'); }
+    ta.remove();
+  }
+}
 function viewTikTok(){
   const todo = S.queue.filter(p => S.published[p.id] && !S.tiktok[p.id]).sort((a,b)=>when(b)-when(a));
   const done = S.queue.filter(p => S.tiktok[p.id]).length;
   let h = `<h2>📱 Voor TikTok</h2>`;
   if(!todo.length) return h + `<p class="muted">${done ? `Alles staat ook op TikTok (${done} posts). 👍` : 'Zodra een post op Instagram staat, verschijnt hij hier om ook op TikTok te zetten.'}</p>`;
-  h += `<p class="muted">Tik op <b>Delen</b>: de caption wordt gekopieerd en je kiest TikTok in het deelmenu. Plak de caption, kies een geluid en plaats. Daarna op <b>✓ Staat erop</b>.</p><div class="card">`;
+  h += `<p class="muted">1. <b>Delen</b> → kies TikTok. 2. In TikTok: tik op 📋 <b>Titel</b> of 📋 <b>Caption</b> hier in de app en plak (vinger op het tekstveld → Plakken). 3. Geluid kiezen en plaatsen. 4. <b>✓ Staat erop</b>.</p><div class="card">`;
   h += todo.map(p => `<div class="row"><img src="${thumb(p)}" alt=""><div class="t"><div>${fmtWhen(p)} · ${esc(p.type)}</div><div class="muted">${FMT[p.format]}</div></div>
     <div style="display:flex;flex-direction:column;gap:6px"><button class="btn ok" style="padding:7px 12px;font-size:13px" onclick="shareTikTok('${p.id}')">Delen</button>
-    <button class="btn ghost" style="padding:6px 10px;font-size:13px" onclick="markTikTok('${p.id}')">✓ Staat erop</button></div></div>`).join('');
+    <button class="btn ghost" style="padding:6px 10px;font-size:13px" onclick="markTikTok('${p.id}')">✓ Staat erop</button></div></div>
+    <div class="btns" style="margin:0 0 10px"><button class="btn ghost" style="padding:7px;font-size:13px" onclick="copyTT('${p.id}','title')">📋 Titel</button><button class="btn ghost" style="padding:7px;font-size:13px" onclick="copyTT('${p.id}','caption')">📋 Caption</button></div>`).join('');
   return h + `</div>`;
+}
+function copyTT(id, what){
+  const p = S.queue.find(x => x.id===id);
+  copyText(what==='title' ? tiktokTitle(p) : tiktokCaption(p), what==='title' ? 'Titel' : 'Caption');
 }
 async function shareTikTok(id){
   const p = S.queue.find(x => x.id===id);
