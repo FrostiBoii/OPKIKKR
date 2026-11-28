@@ -96,7 +96,7 @@ const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 };
-const S = { tab:'approve', tree:{}, queue:[], stats:{posts:{}}, config:{}, decisions:{}, published:{}, errors:{}, report:null, reportName:null, token:null, branch:'main' };
+const S = { tiktok:{}, shareCache:{}, tab:'approve', tree:{}, queue:[], stats:{posts:{}}, config:{}, decisions:{}, published:{}, errors:{}, report:null, reportName:null, token:null, branch:'main' };
 const REASONS = ['Niet grappig','Te zoetsappig','Tekst klopt niet','Past niet bij OPKIKKR','Al eerder gezien'];
 
 function repoInfo(){
@@ -130,13 +130,14 @@ async function load(){
     S.branch = info.default_branch || 'main';
     const tree = await gh(`git/trees/${S.branch}?recursive=1`);
     S.tree = {}; tree.tree.forEach(f => S.tree[f.path] = f.sha);
-    S.decisions = {}; S.published = {}; S.errors = {};
+    S.decisions = {}; S.published = {}; S.errors = {}; S.tiktok = {};
     const reports = [];
     const errFiles = [];
     for(const p of Object.keys(S.tree)){
       let m;
       if((m = p.match(/^data\/decisions\/(.+)\.(approved|rejected)\.json$/))) S.decisions[m[1]] = m[2];
       else if((m = p.match(/^data\/published\/(.+)\.json$/))) S.published[m[1]] = true;
+      else if((m = p.match(/^data\/tiktok\/(.+)\.json$/))) S.tiktok[m[1]] = true;
       else if((m = p.match(/^data\/errors\/(.+)\.json$/))) errFiles.push([m[1], p]);
       else if(/^data\/reports\/.+\.md$/.test(p)) reports.push(p);
     }
@@ -225,10 +226,61 @@ function viewApprove(){
   return h;
 }
 
+function tiktokCaption(p){
+  if(p.caption_tiktok) return p.caption_tiktok;
+  const tags = (p.caption.match(/#\w+/g)||[]).filter(t=>t!=='#opkikkr').slice(0,2);
+  const body = p.caption.split('#')[0].trim();
+  return body + '\n\n' + ['#opkikkr', ...tags, '#nederlands', '#fyp'].slice(0,5).join(' ');
+}
+function viewTikTok(){
+  const todo = S.queue.filter(p => S.published[p.id] && !S.tiktok[p.id]).sort((a,b)=>when(b)-when(a));
+  const done = S.queue.filter(p => S.tiktok[p.id]).length;
+  let h = `<h2>📱 Voor TikTok</h2>`;
+  if(!todo.length) return h + `<p class="muted">${done ? `Alles staat ook op TikTok (${done} posts). 👍` : 'Zodra een post op Instagram staat, verschijnt hij hier om ook op TikTok te zetten.'}</p>`;
+  h += `<p class="muted">Tik op <b>Delen</b>: de caption wordt gekopieerd en je kiest TikTok in het deelmenu. Plak de caption, kies een geluid en plaats. Daarna op <b>✓ Staat erop</b>.</p><div class="card">`;
+  h += todo.map(p => `<div class="row"><img src="${thumb(p)}" alt=""><div class="t"><div>${fmtWhen(p)} · ${esc(p.type)}</div><div class="muted">${FMT[p.format]}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><button class="btn ok" style="padding:7px 12px;font-size:13px" onclick="shareTikTok('${p.id}')">Delen</button>
+    <button class="btn ghost" style="padding:6px 10px;font-size:13px" onclick="markTikTok('${p.id}')">✓ Staat erop</button></div></div>`).join('');
+  return h + `</div>`;
+}
+async function shareTikTok(id){
+  const p = S.queue.find(x => x.id===id);
+  const cap = tiktokCaption(p);
+  try{ navigator.clipboard?.writeText(cap); }catch(e){}
+  try{
+    let files = S.shareCache[id];
+    if(!files){
+      const media = (p.media||[]).filter(m => p.format==='reel' ? m.endsWith('.mp4') : m.endsWith('.jpg'));
+      files = await Promise.all(media.map(async (m,i) => {
+        const b = await (await fetch(m)).blob();
+        return new File([b], `opkikkr-${i+1}.${m.endsWith('.mp4')?'mp4':'jpg'}`, {type: m.endsWith('.mp4')?'video/mp4':'image/jpeg'});
+      }));
+      S.shareCache[id] = files;
+    }
+    if(navigator.canShare && navigator.canShare({files})){
+      await navigator.share({files, text: cap});
+      toast('Caption gekopieerd ✓ Plak hem in TikTok');
+    } else {
+      files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); });
+      toast('Bestanden gedownload en caption gekopieerd ✓');
+    }
+  }catch(e){
+    if(e.name === 'AbortError') return;
+    toast(e.name === 'NotAllowedError' ? 'Bijna klaar: tik nog een keer op Delen' : 'Delen mislukt: ' + e.message);
+  }
+}
+async function markTikTok(id){
+  try{
+    const path = `data/tiktok/${id}.json`;
+    const r = await gh(`contents/${path}`, {method:'PUT', body:JSON.stringify({message:`op TikTok gezet: ${id}`, content:b64(JSON.stringify({at:new Date().toISOString()})), branch:S.branch})});
+    S.tree[path] = r.content?.sha; S.tiktok[id] = true; toast('Gemarkeerd als op TikTok ✓'); render();
+  }catch(e){ toast('Mislukt: '+e.message); }
+}
+
 function viewPlan(){
   const up = S.queue.filter(p => ['approved','failed','rejected'].includes(state(p)) && !(p.reserve && state(p)==='approved')).sort((a,b)=>when(a)-when(b));
   const exp = S.queue.filter(p => state(p)==='expired');
-  let h = `<h2>Ingepland</h2>`;
+  let h = viewTikTok() + `<h2>Ingepland</h2>`;
   if(!up.length) h += `<p class="muted">Nog niets ingepland. Keur posts goed om ze in te plannen.</p>`;
   h += `<div class="card">` + up.map(p => {
     const st = state(p), err = S.errors[p.id];
