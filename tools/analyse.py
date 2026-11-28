@@ -112,7 +112,10 @@ def main():
     out["verlopen_zonder_besluit"] = [p["id"] for p in q if states[p["id"]] == "expired" and not replaced(p)]
     out["automatisch_plaatsen"] = auto_approve()
     res_ok = [p["id"] for p in q if p.get("reserve") and states[p["id"]] in ("reserve", "approved")]
-    out["reserves"] = {"beschikbaar": res_ok, "doel": CONFIG.get("reserve_target", 3),
+    def age(pid):
+        c = by_id[pid].get("created")
+        return (t.replace(tzinfo=None) - dt.datetime.fromisoformat(c[:19])).days if c else None
+    out["reserves"] = {"beschikbaar": res_ok, "leeftijd_dagen": {pid: age(pid) for pid in res_ok}, "doel": CONFIG.get("reserve_target", 3),
                        "aan_te_maken": max(0, CONFIG.get("reserve_target", 3) - len(res_ok)),
                        "gebruikt": [pid for pid, r in pubs.items() if by_id.get(pid, {}).get("reserve")]}
     out["fouten"] = {p["id"]: load(f"data/errors/{p['id']}.json") for p in q

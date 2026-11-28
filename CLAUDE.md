@@ -60,7 +60,10 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    Zet een vervanger op het oorspronkelijke tijdslot als dat nog ≥ 3 uur in de toekomst ligt, anders op een lege plek.
    Is `al_vervangen: true` (er is al een reserve voor ingesprongen), dan hoeft er niets.
 4. **Lege plekken vullen**: elke plek in `lege_plekken_te_vullen` krijgt precies één nieuwe post.
-4b. **Reserves aanvullen**: maak `reserves.aan_te_maken` nieuwe reserveposts (zie formaat hieronder). Afgekeurde reserves krijgen geen vervanger; ze tellen gewoon niet meer mee.
+4b. **Reserves slim inzetten (dagelijks)**:
+   - Moet een geplande post na analyse of trendonderzoek worden aangepast, kies dan wat het beste past: (a) een nieuwe trend-/vervolgpost schrijven, of (b) een reserve die beter aansluit op dat slot zetten (geef de reserve `date`/`time`, haal `reserve` weg en zet `"from_reserve": true`). Een weggehaalde geplande post die tijdloos is, wordt zelf een reserve (`reserve: true`, `date`/`time` null) in plaats van te verdwijnen.
+   - Reserves ouder dan 14 dagen (`reserves.leeftijd_dagen` in analyse.py) gebruik je bij voorkeur als vulling voor een lege plek, zodat goede content niet blijft liggen.
+   - Vul daarna aan tot het doel: maak `reserves.aan_te_maken` nieuwe reserveposts (zie formaat hieronder). Afgekeurde reserves krijgen geen vervanger; ze tellen gewoon niet meer mee.
 5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
    - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan `min_mature_posts` (config, nu 10) zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
    - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
