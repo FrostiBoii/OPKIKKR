@@ -1,0 +1,19 @@
+{
+  "account": "opkikkr",
+  "timezone": "Europe/Amsterdam",
+  "graph_version": "v25.0",
+  "slots": {
+    "mon": ["07:45", "19:30"],
+    "tue": ["07:45"],
+    "wed": ["07:45", "19:30"],
+    "thu": ["07:45"],
+    "fri": ["07:45", "19:30"],
+    "sat": ["10:00"],
+    "sun": ["10:00"]
+  },
+  "plan_ahead_days": 3,
+  "min_gap_minutes": 120,
+  "max_late_hours": 12,
+  "test_phase": true,
+  "score_weights": {"likes": 1, "comments": 2, "shares": 3, "saved": 2, "follows": 5}
+}

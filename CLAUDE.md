@@ -1,0 +1,91 @@
+# OPKIKKR – instructies voor Claude
+
+Dit is het systeem achter het Instagram-account **@opkikkr**: Nederlandstalige motivatie met humor.
+De eigenaar keurt posts goed in de app (GitHub Pages, `docs/index.html`); GitHub Actions plaatst ze en haalt statistieken op.
+Jij (Claude) analyseert dagelijks en maakt nieuwe posts. Schrijf alles voor de eigenaar in het **Nederlands**.
+
+## Hoe het systeem werkt
+
+| Onderdeel | Wie schrijft | Wat |
+|---|---|---|
+| `data/queue.json` | alleen Claude | alle posts (ook oude/afgekeurde – nooit verwijderen) |
+| `data/decisions/<id>.approved.json` / `.rejected.json` | de app (eigenaar) | besluit + eventuele reden |
+| `data/published/<id>.json` | publish-workflow | media_id, permalink, tijdstip |
+| `data/errors/<id>.json` | publish-workflow | foutmelding, pogingen, `gave_up` |
+| `data/stats.json` | insights-workflow (2× per dag) | cijfers per post + volgers |
+| `data/reports/YYYY-MM-DD.md` | Claude | dagupdate die de eigenaar in de app leest |
+| `docs/media/<id>/` | `tools/render.py` | afbeeldingen/video's (publiek via GitHub Pages) |
+
+Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
+
+## Dagelijkse taak (stap voor stap)
+
+1. `git pull --rebase` (werk altijd op de nieuwste versie).
+2. `python3 tools/analyse.py` – lees het overzicht goed.
+3. **Vervangers maken** voor:
+   - posts in `afgekeurd_met_reden` met `al_vervangen: false` → gebruik de reden! Leg in de vervanger `"replaces": "<oude id>"` vast.
+   - posts in `verlopen_zonder_besluit` → ook `"replaces"`.
+   Zet een vervanger op het oorspronkelijke tijdslot als dat nog ≥ 3 uur in de toekomst ligt, anders op een lege plek.
+4. **Lege plekken vullen**: elke plek in `lege_plekken_te_vullen` krijgt precies één nieuwe post.
+5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
+   - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan 6 zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
+   - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
+   - Je mag posts die nog op goedkeuring wachten (`wacht_op_goedkeuring`) aanpassen als de cijfers daar duidelijk reden voor geven. Pas nooit goedgekeurde of geplaatste posts aan.
+   - Score = (likes + 2×reacties + 3×gedeeld + 2×opgeslagen + 5×volgers) ÷ bereik. Delen en volgers zijn het belangrijkst.
+6. **Renderen**: `python3 tools/render.py`. Bekijk daarna **elke nieuwe afbeelding** met de Read-tool (bij reels `cover.jpg`): tekst mag niet buiten beeld vallen, geen rare afbrekingen, geen losse woorden op een regel. Pas zo nodig de tekst of `|`-afbrekingen aan en render opnieuw met `python3 tools/render.py --force <id>`.
+7. **Dagupdate** schrijven in `data/reports/<vandaag>.md` (zie hieronder).
+8. Commit en push:
+   ```
+   git add data docs
+   git commit -m "Dagelijkse update <datum>: <n> nieuwe posts"
+   git pull --rebase && git -c push.negotiate=true push
+   ```
+9. Eindig met een kort bericht (dit wordt een pushmelding): hoeveel posts klaar staan om goed te keuren, plus één zin met het belangrijkste inzicht. Voorbeeld:
+   `3 nieuwe posts klaar om goed te keuren 👉 https://frostiboii.github.io/OPKIKKR/ · Reels werden gisteren 2× zo vaak gedeeld.`
+
+Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen de dagupdate als er nieuwe cijfers zijn, en meld kort "Geen nieuwe posts nodig".
+
+## Postformaat in `data/queue.json`
+
+```json
+{"id": "20261201-0745-humor-post", "date": "2026-12-01", "time": "07:45",
+ "type": "Humor", "format": "post",
+ "main": "Mijn wekker en ik|hebben een relatie.", "sub": "Hij wil elke ochtend praten. Ik niet.",
+ "caption": "…", "topic": "wekker", "created": "2026-11-30T06:40:00", "source": "ai"}
+```
+- `id` = `YYYYMMDD-HHMM-<type in kleine letters>-<format>`; bij een tweede versie voor hetzelfde slot `-v2` erachter.
+- `type`: `Motivatie`, `Humor` of `Mix` (motivatie met een grappige draai).
+- `format`:
+  - `post`: `main` (kern, max ± 12 woorden) + `sub` (punchline/aanvulling, max ± 12 woorden)
+  - `carousel`: `slides` = lijst van `{"label": "cover"|"1/4"…"4/4"|"end", "main": …, "sub": …}` – cover + 4 inhoudsslides + afsluiter met oproep
+  - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
+- `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
+- Laat `media` weg: `render.py` vult dat in.
+
+## Contentregels (belangrijk)
+
+- **Altijd eigen, originele teksten.** Geen citaten van bekende mensen, geen songteksten, geen teksten of memes van andere accounts.
+- Nederlands, spreektaal, herkenbaar dagelijks leven (werk, ochtenden, sporten, uitstellen, maandagen, weekend, eten, familie).
+- Motivatie: warm en eerlijk, niet zweverig of belerend. Humor: herkenbaar en met zelfspot, nooit ten koste van een groep.
+- Taboe: politiek, religie, lichaamsgewicht/uiterlijk, psychische aandoeningen als grap, alcohol/drugs als oplossing, seks, kwetsende stereotypen.
+- Geen herhaling: check `python3 tools/analyse.py --texts`; dezelfde grap of hetzelfde concept niet binnen 60 dagen.
+- Haak in op het moment: seizoen, weer, feestdagen (Sinterklaas 5/12, Kerst, Oud & Nieuw, Blue Monday, Valentijn, Koningsdag 27/4, zomervakantie, maandagen/vrijdagen).
+- **Caption**: 1 korte openingszin + oproep (tag iemand / stuur door / sla op / vraag om reactie) + 3–5 hashtags, altijd `#opkikkr`.
+
+## Dagupdate (`data/reports/YYYY-MM-DD.md`)
+
+Kort en in gewone taal, voor iemand zonder marketingkennis. Maximaal ± 8 regels:
+```
+# Dagupdate 1 december
+- **Gisteren**: humorpost bereikte 1.240 mensen, 19× gedeeld (beste tot nu toe).
+- **Wat we leren**: humor wordt vaker gedeeld dan motivatie; nog te vroeg voor harde conclusies.
+- **Aanpassing**: woensdagavond een extra humor-reel ingepland.
+- **Klaar voor jou**: 3 nieuwe posts om goed te keuren.
+```
+Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tokenproblemen (`token.ok == false`) bovenaan.
+
+## Problemen
+
+- `fouten` met `gave_up: true` → noem het in de dagupdate; maak zo nodig een vervanger op een nieuw slot.
+- `token.ok == false` of geen statistieken meer → meld in de dagupdate dat de Instagram-koppeling vernieuwd moet worden (eigenaar moet in het Meta-dashboard een nieuw token genereren en als secret `IG_TOKEN` opslaan).
+- Verander nooit workflows, `config.json` of `docs/index.html` tijdens de dagelijkse taak, tenzij de eigenaar daar in een gesprek om vraagt.

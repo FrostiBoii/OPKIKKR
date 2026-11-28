@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Rendert de media voor posts in data/queue.json die nog geen bestanden hebben.
+
+Gebruik:  python3 tools/render.py            (alleen ontbrekende media)
+          python3 tools/render.py --force ID  (één post opnieuw renderen)
+
+Uitvoer per post in docs/media/<id>/ :
+  post      -> 1.jpg
+  carousel  -> 1.jpg ... n.jpg
+  reel      -> reel.mp4 + cover.jpg
+"""
+import json, os, re, shutil, subprocess, sys, tempfile
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUEUE = os.path.join(ROOT, "data", "queue.json")
+MEDIA = os.path.join(ROOT, "docs", "media")
+
+BG, INK, SUBC, ORANGE = (255, 246, 229), (43, 26, 15), (120, 80, 50), (252, 110, 0)
+EMOJI = re.compile("[\U0001F000-\U0001FFFF☀-➿️←-⇿]")
+
+
+def font_path(name):
+    for d in ("/usr/share/fonts/truetype/google-fonts/", os.path.join(ROOT, "brand/")):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    out = subprocess.run(["fc-match", "-f", "%{file}", name.replace(".ttf", "").replace("-", ":style=")],
+                         capture_output=True, text=True).stdout
+    return out or name
+
+
+BOLD, MED = font_path("Poppins-Bold.ttf"), font_path("Poppins-Medium.ttf")
+LOGO = Image.open(os.path.join(ROOT, "brand", "logo_mask.png")).convert("L")
+
+
+def clean(t):
+    return EMOJI.sub("", t or "").replace("→", "»").strip()
+
+
+def wrap(d, text, font, maxw):
+    out = []
+    for part in clean(text).split("|"):
+        cur = ""
+        for w in part.split():
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=font) <= maxw or not cur:
+                cur = t
+            else:
+                out.append(cur)
+                cur = w
+        out.append(cur)
+    return [l for l in out if l]
+
+
+def fit(d, text, size, maxw, maxlines):
+    need = text.count("|") + 1 if "|" in text else 0
+    while True:
+        f = ImageFont.truetype(BOLD, size)
+        lines = wrap(d, text, f, maxw)
+        ok = (not need or len(lines) == need) and len(lines) <= maxlines \
+            and all(d.textlength(l, font=f) <= maxw for l in lines)
+        if ok or size <= 48:
+            return f, lines
+        size -= 4
+
+
+def center(d, lines, font, y, color, lh, W):
+    for l in lines:
+        d.text(((W - d.textlength(l, font=font)) / 2, y), l, font=font, fill=color)
+        y += lh
+    return y
+
+
+def put_logo(img, width, y):
+    m = LOGO.resize((width, int(LOGO.height * width / LOGO.width)), Image.LANCZOS)
+    img.paste(Image.new("RGB", m.size, ORANGE), ((img.width - m.width) // 2, y), m)
+
+
+def card(main, sub="", label=None, W=1080, H=1350):
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    fm, lm = fit(d, main, 84, 880, 4)
+    lhm = int(fm.size * 1.24)
+    fs = ImageFont.truetype(MED, 48)
+    ls = wrap(d, sub, fs, 860) if sub else []
+    th = len(lm) * lhm + (70 + len(ls) * 66 if ls else 0)
+    y = (1150 - th) / 2 + 40
+    if label and label not in ("cover", "end"):
+        fl = ImageFont.truetype(BOLD, 40)
+        d.text(((W - d.textlength(label, font=fl)) / 2, y - 90), label, font=fl, fill=ORANGE)
+    y = center(d, lm, fm, y, INK, lhm, W)
+    d.rounded_rectangle(((W - 120) / 2, y + 22, (W + 120) / 2, y + 34), 6, fill=ORANGE)
+    if ls:
+        center(d, ls, fs, y + 70, SUBC, 66, W)
+    put_logo(img, 300, 1180)
+    return img
+
+
+def reel(lines, outdir, W=1080, H=1920, fps=30):
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    fonts = [fit(probe, t, 92 if i < len(lines) - 1 else 100, 900, 3) for i, t in enumerate(lines)]
+    gap = 70
+    heights = [len(ls) * int(f.size * 1.24) for f, ls in fonts]
+    y0 = (H - (sum(heights) + gap * (len(lines) - 1))) / 2 - 80
+    step, fade = 2.2, 0.5
+    n = int((step * len(lines) + 2.5) * fps)
+
+    def frame(t):
+        img = Image.new("RGB", (W, H), BG)
+        d = ImageDraw.Draw(img)
+        y = y0
+        for i, (f, ls) in enumerate(fonts):
+            a = min(max((t - 0.3 - i * step) / fade, 0), 1)
+            if a > 0:
+                col = ORANGE if i == len(fonts) - 1 and len(fonts) > 1 else INK
+                col = tuple(int(BG[c] + (col[c] - BG[c]) * a) for c in range(3))
+                lh = int(f.size * 1.24)
+                for j, l in enumerate(ls):
+                    d.text(((W - d.textlength(l, font=f)) / 2, y + (1 - a) * 30 + j * lh), l, font=f, fill=col)
+            y += heights[i] + gap
+        put_logo(img, 320, H - 330)
+        return img
+
+    tmp = tempfile.mkdtemp()
+    try:
+        for k in range(n):
+            frame(k / fps).save(f"{tmp}/{k:04d}.png")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{tmp}/%04d.png",
+                        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart",
+                        os.path.join(outdir, "reel.mp4")], check=True)
+        frame(n / fps).save(os.path.join(outdir, "cover.jpg"), quality=92)
+    finally:
+        shutil.rmtree(tmp)
+    return ["reel.mp4", "cover.jpg"]
+
+
+def render_post(p):
+    outdir = os.path.join(MEDIA, p["id"])
+    shutil.rmtree(outdir, ignore_errors=True)
+    os.makedirs(outdir)
+    fmt = p["format"]
+    if fmt == "post":
+        card(p["main"], p.get("sub", "")).save(os.path.join(outdir, "1.jpg"), quality=92)
+        files = ["1.jpg"]
+    elif fmt == "carousel":
+        files = []
+        for i, s in enumerate(p["slides"], 1):
+            card(s["main"], s.get("sub", ""), s.get("label")).save(os.path.join(outdir, f"{i}.jpg"), quality=92)
+            files.append(f"{i}.jpg")
+    elif fmt == "reel":
+        files = reel(p["lines"], outdir)
+    else:
+        raise ValueError(f"onbekend formaat {fmt}")
+    return [f"media/{p['id']}/{f}" for f in files]
+
+
+def main():
+    force = sys.argv[2:] if len(sys.argv) > 2 and sys.argv[1] == "--force" else []
+    with open(QUEUE) as fh:
+        q = json.load(fh)
+    done = 0
+    for p in q["posts"]:
+        have = p.get("media") and all(os.path.exists(os.path.join(ROOT, "docs", m)) for m in p["media"])
+        if have and p["id"] not in force:
+            continue
+        p["media"] = render_post(p)
+        done += 1
+        print("gerenderd:", p["id"])
+    with open(QUEUE, "w") as fh:
+        json.dump(q, fh, ensure_ascii=False, indent=2)
+    print(f"{done} post(s) gerenderd")
+
+
+if __name__ == "__main__":
+    main()

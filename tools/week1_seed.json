@@ -1,0 +1,191 @@
+[
+ {
+  "type": "Humor",
+  "format": "post",
+  "caption": "Het is ingewikkeld. 😴☀️\n\nTag iemand die ook elke ochtend 'nog 5 minuutjes' zegt 👇\n\n#opkikkr #herkenbaar #nederlandsehumor #ochtendhumeur #maandag",
+  "slot_hint": "07:45",
+  "day_offset": 0,
+  "main": "Mijn wekker en ik hebben een relatie.",
+  "sub": "Hij wil elke ochtend praten. Ik niet."
+ },
+ {
+  "type": "Motivatie",
+  "format": "reel",
+  "caption": "Gewoon de volgende stap. Meer niet. 💪\n\nSla op voor een dag dat je het nodig hebt.\n\n#opkikkr #motivatie #doorzetten #mindset #positiviteit",
+  "slot_hint": "19:30",
+  "day_offset": 0,
+  "lines": [
+   "Vandaag hoef je|niet alles te kunnen.",
+   "Alleen de volgende stap."
+  ]
+ },
+ {
+  "type": "Mix",
+  "format": "post",
+  "caption": "Vooruit is vooruit. 🍕➡️💪\n\nTag je koelkastmaatje 👇\n\n#opkikkr #motivatiemethumor #herkenbaar #humor #doorzetten",
+  "slot_hint": "07:45",
+  "day_offset": 1,
+  "main": "Elke dag een|stap vooruit.",
+  "sub": "Ook als die stap|naar de koelkast is."
+ },
+ {
+  "type": "Humor",
+  "format": "carousel",
+  "caption": "Morgen wordt echt een topdag. Druk ook. 😅\n\nWat staat er bij jou al het langst op 'morgen'? 👇\n\n#opkikkr #uitstelgedrag #herkenbaar #nederlandsehumor #morgenbeginik",
+  "slot_hint": "07:45",
+  "day_offset": 2,
+  "slides": [
+   {
+    "label": "cover",
+    "main": "Dingen die ik morgen ga doen.",
+    "sub": "Swipe »"
+   },
+   {
+    "label": "1/4",
+    "main": "Sporten.",
+    "sub": ""
+   },
+   {
+    "label": "2/4",
+    "main": "Gezond eten.",
+    "sub": ""
+   },
+   {
+    "label": "3/4",
+    "main": "Mijn mail opruimen.",
+    "sub": ""
+   },
+   {
+    "label": "4/4",
+    "main": "Eindelijk eens|vroeg naar bed.",
+    "sub": ""
+   },
+   {
+    "label": "end",
+    "main": "Morgen wordt|een drukke dag.",
+    "sub": "Tag iemand die ook morgen begint 👇"
+   }
+  ]
+ },
+ {
+  "type": "Mix",
+  "format": "reel",
+  "caption": "Discipline wint van motivatie. Meestal. 😉\n\nTag je sportmaatje 👇\n\n#opkikkr #motivatie #sporten #humor #discipline",
+  "slot_hint": "19:30",
+  "day_offset": 2,
+  "lines": [
+   "Motivatie|komt en gaat.",
+   "Net als mijn zin|om te sporten.",
+   "Doe het toch."
+  ]
+ },
+ {
+  "type": "Motivatie",
+  "format": "post",
+  "caption": "Voor iedereen die stilletjes doorvecht. Je doet het goed. 🧡\n\nStuur dit naar iemand die het vandaag nodig heeft.\n\n#opkikkr #motivatie #doorzetten #jijkuntdit #positiviteit",
+  "slot_hint": "07:45",
+  "day_offset": 3,
+  "main": "Niemand ziet hoe hard je vecht.",
+  "sub": "Maar jij weet het. En dat telt."
+ },
+ {
+  "type": "Mix",
+  "format": "carousel",
+  "caption": "Klein is ook vooruit. 🏆\n\nWat is jouw kleine overwinning van vandaag? 👇\n\n#opkikkr #kleineoverwinningen #motivatie #selfcare #positiviteit",
+  "slot_hint": "07:45",
+  "day_offset": 4,
+  "slides": [
+   {
+    "label": "cover",
+    "main": "Kleine overwinningen|die óók tellen.",
+    "sub": "Swipe »"
+   },
+   {
+    "label": "1/4",
+    "main": "Je bent uit bed gekomen.",
+    "sub": "Ook al duurde het even."
+   },
+   {
+    "label": "2/4",
+    "main": "Je hebt water gedronken.",
+    "sub": "Koffie telt half."
+   },
+   {
+    "label": "3/4",
+    "main": "Je hebt die ene mail|eindelijk verstuurd.",
+    "sub": "Held."
+   },
+   {
+    "label": "4/4",
+    "main": "Je bent niet gestopt.",
+    "sub": "Ook niet toen het tegenzat."
+   },
+   {
+    "label": "end",
+    "main": "Klein is ook vooruit.",
+    "sub": "Wat is jouw overwinning van vandaag? 👇"
+   }
+  ]
+ },
+ {
+  "type": "Humor",
+  "format": "reel",
+  "caption": "Het was een verjaardag. Ik moest wel. 🎂\n\nTag die collega die altijd taart meeneemt 👇\n\n#opkikkr #herkenbaar #kantoorhumor #maandag #nederlandsehumor",
+  "slot_hint": "19:30",
+  "day_offset": 4,
+  "lines": [
+   "Ik: vanaf maandag|ga ik gezond leven.",
+   "Ook ik, maandag 10:00:",
+   "Er is taart|op het werk."
+  ]
+ },
+ {
+  "type": "Humor",
+  "format": "post",
+  "caption": "Fijne pakjesavond! 🎁🍫\n\nWelke letter krijg jij? 👇\n\n#opkikkr #pakjesavond #sinterklaas #herkenbaar #nederlandsehumor",
+  "slot_hint": "10:00",
+  "day_offset": 5,
+  "main": "Lieve Sint, dit jaar wil ik discipline.",
+  "sub": "Of chocoladeletters.|Ook prima.",
+  "fixed_date": "2026-12-05"
+ },
+ {
+  "type": "Motivatie",
+  "format": "carousel",
+  "caption": "Lees dit als je het even niet meer weet. 🧡\n\nSla op en stuur door naar iemand die dit nodig heeft.\n\n#opkikkr #motivatie #mentalegezondheid #doorzetten #jebentnietalleen",
+  "slot_hint": "10:00",
+  "day_offset": 6,
+  "slides": [
+   {
+    "label": "cover",
+    "main": "Voor als het|even tegenzit.",
+    "sub": "Lees dit even »"
+   },
+   {
+    "label": "1/4",
+    "main": "Een slechte dag is|geen slecht leven.",
+    "sub": ""
+   },
+   {
+    "label": "2/4",
+    "main": "Je hoeft niet alles|vandaag op te lossen.",
+    "sub": ""
+   },
+   {
+    "label": "3/4",
+    "main": "Rust nemen is|ook doorgaan.",
+    "sub": ""
+   },
+   {
+    "label": "4/4",
+    "main": "Je bent verder|dan je denkt.",
+    "sub": ""
+   },
+   {
+    "label": "end",
+    "main": "Sla dit op.",
+    "sub": "Voor de volgende zware dag. 🧡"
+   }
+  ]
+ }
+]

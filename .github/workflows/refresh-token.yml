@@ -1,0 +1,24 @@
+name: Instagram-token verlengen
+on:
+  schedule:
+    - cron: "40 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pynacl
+      - name: Verleng token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: python3 tools/refresh_token.py
+      - name: Opslaan
+        run: tools/commit_data.sh "tokenstatus bijgewerkt"

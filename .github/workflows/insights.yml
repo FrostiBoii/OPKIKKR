@@ -1,0 +1,25 @@
+name: Statistieken ophalen
+on:
+  schedule:
+    - cron: "15 4 * * *"
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: insights
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Haal statistieken op
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/insights.py
+      - name: Opslaan
+        run: tools/commit_data.sh "statistieken bijgewerkt"
