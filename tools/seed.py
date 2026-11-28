@@ -8,8 +8,8 @@ import datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "data", "queue.json")
-CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
-DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from common import slots_for  # noqa: E402
 
 
 def main():
@@ -30,12 +30,12 @@ def main():
         if s.get("fixed_date"):
             day = dt.date.fromisoformat(s["fixed_date"])
             if day >= start:
-                add(s, day, CONFIG["slots"][DAYS[day.weekday()]][0])
+                add(s, day, slots_for(day)[0])
         else:
             rest.append(s)
     day = start
     while rest:
-        for t in CONFIG["slots"][DAYS[day.weekday()]]:
+        for t in slots_for(day):
             if rest and (day.isoformat(), t) not in taken:
                 add(rest.pop(0), day, t)
         day += dt.timedelta(days=1)

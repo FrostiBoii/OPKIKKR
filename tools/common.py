@@ -1,5 +1,5 @@
 """Gedeelde hulpfuncties: Instagram-API, bestanden, tijd."""
-import datetime as dt, json, os, time, urllib.error, urllib.parse, urllib.request
+import datetime as dt, hashlib, json, os, time, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +47,23 @@ def decision(pid):
 
 def published(pid):
     return load(f"data/published/{pid}.json")
+
+
+DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def slots_for(day):
+    """Tijdsloten voor een datum; tijdens de opwarmperiode van een nieuw account minder posts."""
+    wu = CONFIG.get("warmup_until")
+    if wu and day.isoformat() <= wu and CONFIG.get("slots_warmup"):
+        return CONFIG["slots_warmup"][DAYS[day.weekday()]]
+    return CONFIG["slots"][DAYS[day.weekday()]]
+
+
+def jitter(pid):
+    """Vaste, per post verschillende afwijking in minuten, zodat posts niet exact op de minuut verschijnen."""
+    lo, hi = CONFIG.get("jitter_minutes", [0, 0])
+    return lo + int(hashlib.md5(pid.encode()).hexdigest(), 16) % (hi - lo + 1) if hi > lo else 0
 
 
 def scheduled(p):

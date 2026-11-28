@@ -6,10 +6,9 @@ Gebruik: python3 tools/analyse.py           (overzicht)
 """
 import datetime as dt, json, sys
 from collections import defaultdict
-from common import CONFIG, decision, load, now, published, scheduled
+from common import CONFIG, DAYS, decision, load, now, published, scheduled, slots_for
 
 W = CONFIG.get("score_weights", {"likes": 1, "comments": 2, "shares": 3, "saved": 2, "follows": 5})
-DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
 def score(s):
@@ -75,7 +74,12 @@ def main():
     out["per_formaat"] = group(lambda r: r["format"])
     out["per_type_en_formaat"] = group(lambda r: f"{r['type']} + {r['format']}")
     out["per_tijdslot"] = group(lambda r: r["slot"])
-    out["let_op"] = f"{len(mature)} posts zijn >= 24 uur online en tellen mee in de groepen; jongere posts nog niet."
+    need = CONFIG.get("min_mature_posts", 10)
+    out["let_op"] = (f"{len(mature)} posts zijn >= 24 uur online en tellen mee in de groepen; jongere posts nog niet. "
+                     + ("Genoeg data om bij te sturen." if len(mature) >= need else f"Nog geen conclusies trekken (minimaal {need} nodig)."))
+    wu = CONFIG.get("warmup_until")
+    if wu and t.date().isoformat() <= wu:
+        out["opwarmperiode"] = f"Nieuw account: tot en met {wu} maximaal 1 post per dag en max. 3 hashtags per caption."
 
     states = {p["id"]: state(p, t) for p in q}
     out["besluiten"] = {
@@ -100,7 +104,7 @@ def main():
     free = []
     for d in range(CONFIG.get("plan_ahead_days", 3) + 1):
         day = (t + dt.timedelta(days=d)).date()
-        for slot in CONFIG["slots"][DAYS[day.weekday()]]:
+        for slot in slots_for(day):
             when = dt.datetime.fromisoformat(f"{day}T{slot}").replace(tzinfo=t.tzinfo)
             if when - t < dt.timedelta(hours=3):
                 continue  # te kort dag: niet meer op tijd goed te keuren

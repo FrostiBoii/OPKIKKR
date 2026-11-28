@@ -28,7 +28,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    Zet een vervanger op het oorspronkelijke tijdslot als dat nog ≥ 3 uur in de toekomst ligt, anders op een lege plek.
 4. **Lege plekken vullen**: elke plek in `lege_plekken_te_vullen` krijgt precies één nieuwe post.
 5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
-   - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan 6 zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
+   - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan `min_mature_posts` (config, nu 10) zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
    - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
    - Je mag posts die nog op goedkeuring wachten (`wacht_op_goedkeuring`) aanpassen als de cijfers daar duidelijk reden voor geven. Pas nooit goedgekeurde of geplaatste posts aan.
    - Score = (likes + 2×reacties + 3×gedeeld + 2×opgeslagen + 5×volgers) ÷ bereik. Delen en volgers zijn het belangrijkst.
@@ -71,6 +71,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
 - Geen herhaling: check `python3 tools/analyse.py --texts`; dezelfde grap of hetzelfde concept niet binnen 60 dagen.
 - Haak in op het moment: seizoen, weer, feestdagen (Sinterklaas 5/12, Kerst, Oud & Nieuw, Blue Monday, Valentijn, Koningsdag 27/4, zomervakantie, maandagen/vrijdagen).
 - **Caption**: 1 korte openingszin + oproep (tag iemand / stuur door / sla op / vraag om reactie) + 3–5 hashtags, altijd `#opkikkr`.
+- **Opwarmperiode nieuw account** (tot `warmup_until` in config): max. 3 hashtags, geen agressieve oproepen (geen "volg voor meer"), rustige variatie. `analyse.py` toont dan `opwarmperiode` en levert automatisch maar 1 lege plek per dag.
 
 ## Dagupdate (`data/reports/YYYY-MM-DD.md`)
 

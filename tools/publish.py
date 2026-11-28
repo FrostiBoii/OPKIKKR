@@ -9,7 +9,7 @@ Regels:
 - Na 3 mislukte pogingen wordt het opgegeven en komt er een foutbestand in data/errors/.
 """
 import datetime as dt, os, sys, time
-from common import CONFIG, IGError, decision, ig, load, now, pages_url, published, save, scheduled, url_ok
+from common import CONFIG, IGError, decision, ig, jitter, load, now, pages_url, published, save, scheduled, url_ok
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 DRY = "--dry-run" in sys.argv
@@ -61,7 +61,7 @@ def main():
     last = max((dt.datetime.fromisoformat(x["published_at"]) for x in pubs if x), default=None)
 
     due = [p for p in q["posts"] if decision(p["id"]) == "approved" and not published(p["id"])
-           and scheduled(p) <= t and p.get("media")]
+           and scheduled(p) + dt.timedelta(minutes=jitter(p["id"])) <= t and p.get("media")]
     due.sort(key=scheduled)
     if not due:
         print("niets te plaatsen")
