@@ -10,11 +10,12 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
 ## OPKIKKR-identiteit (toets elke post hieraan)
 
 - **Wie we zijn**: de vriend die je een duwtje geeft én je laat lachen. *Motivatie met een knipoog.*
-- **Toon**: warm, eerlijk, licht en met zelfspot. We lachen mét mensen, nooit óm ze. Spreektaal, kort, herkenbaar.
+- **Toon**: warm, eerlijk, licht en met zelfspot — **een beetje brutaal mag** (een eerlijke prik, een droge sneer naar de maandag of je eigen luiheid). Nooit gemeen, plat of kwetsend; we lachen mét mensen, nooit óm ze. Spreektaal, kort, herkenbaar.
 - **Onderwerpen**: het gewone leven — ochtenden, maandagen, uitstellen, "morgen begin ik", werk, sporten, kleine overwinningen, doorzetten als het tegenzit.
 - **Vorm**: eigen beige huisstijl, Poppins, oranje accent, OPKIKKR-logo. Geen foto's of memes van anderen.
+- **Het allerbelangrijkste: uniek.** Geen kopie van wie dan ook — niet van tekst, niet van grap, niet van stijl of opmaak.
 - **Wat we bewust NIET zijn** (ook niet als het bij anderen goed scoort):
-  - geen brutale/edgy humor of relatie-/"mannen vs. vrouwen"-grappen (stijl Rumag)
+  - geen kopie van de stijl van andere accounts: geen grove/platte humor of "mannen vs. vrouwen"-grappen zoals bij Rumag
   - geen nieuws, video's van incidenten of actualiteit om de actualiteit (stijl Dumpert)
   - geen zakelijke succes-/hustle-/"rijk worden"-motivatie of quotes van bekende mensen (stijl Motivatiekoning)
 - Twijfel je of een post "OPKIKKR" is? Dan is hij het niet: schrijf een andere.
