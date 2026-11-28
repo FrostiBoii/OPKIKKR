@@ -92,6 +92,21 @@
 </nav>
 <div id="toast"></div>
 <script>
+const APP_VERSION = '944c57afda';
+async function checkUpdate(){
+  try{
+    const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
+    const v = (await r.json()).version;
+    if(v && v !== APP_VERSION){
+      let tried = null; try{ tried = sessionStorage.getItem('upd'); }catch(e){}
+      if(tried === v) return;               // voorkom een eindeloze lus
+      try{ sessionStorage.setItem('upd', v); }catch(e){}
+      location.replace(location.pathname + '?u=' + v);
+    }
+  }catch(e){}
+}
+if(location.search.includes('u=')) history.replaceState(null, '', location.pathname);
+checkUpdate();
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
@@ -438,7 +453,7 @@ async function undo(id){
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); window.scrollTo(0,0); });
 document.getElementById('refresh').onclick = load;
-document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && repoInfo().pat) load(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible'){ checkUpdate(); if(repoInfo().pat) load(); } });
 load();
 </script>
 </body>

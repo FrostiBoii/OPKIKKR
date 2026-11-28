@@ -99,4 +99,4 @@ Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tok
 - `fouten` met `gave_up: true` → noem het in de dagupdate; maak zo nodig een vervanger op een nieuw slot.
 - `KOPPELINGSFOUT_INSTAGRAM` of `STATISTIEKEN_FOUT` → bovenaan de dagupdate én in het eindbericht melden: de Instagram-koppeling moet vernieuwd worden.
 - `token.ok == false` of geen statistieken meer → meld in de dagupdate dat de Instagram-koppeling vernieuwd moet worden (eigenaar moet via de Graph API Explorer een nieuw token maken, verlengen in de Access Token Debugger en als secret `IG_TOKEN` opslaan; zie README).
-- Verander nooit workflows, `config.json` of `docs/index.html` tijdens de dagelijkse taak, tenzij de eigenaar daar in een gesprek om vraagt.
+- Verander nooit workflows, `config.json` of `docs/index.html` tijdens de dagelijkse taak, tenzij de eigenaar daar in een gesprek om vraagt. Na een wijziging aan `docs/index.html`: `python3 tools/app_version.py` draaien, dan ververst de app op de telefoon zichzelf.
