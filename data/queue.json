@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": "20261128-2050-mix-post",
+      "date": "2026-11-28",
+      "time": "20:50",
+      "type": "Mix",
+      "format": "post",
+      "main": "Welkom bij OPKIKKR.",
+      "sub": "Elke dag een opkikker.|Voor als je even geen zin hebt.",
+      "caption": "Hoi! 👋 Vanaf nu elke dag een opkikker: motivatie, maar dan met een knipoog. ☀️😂\n\nTag iemand die dit wel kan gebruiken 👇\n\n#opkikkr #motivatie #humor",
+      "topic": "welkom",
+      "created": "2026-11-28T21:01:31",
+      "source": "ai",
+      "media": [
+        "media/20261128-2050-mix-post/1.jpg"
+      ]
+    },
+    {
       "id": "20261129-1000-humor-post",
       "date": "2026-11-29",
       "time": "10:00",

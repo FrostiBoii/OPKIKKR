@@ -138,7 +138,7 @@ def main():
         keys |= {f"{d.isoformat()} {s}" for s in slots_for(d)}
     keys |= {f"{p['date']} {p['time']}" for p in q if p.get("date")}
     start = CONFIG.get("start_date", "0000-00-00")
-    due = sorted(k for k in keys if k not in used_slots and k[:10] >= start
+    due = sorted(k for k in keys if k not in used_slots and k >= start
                  and slot_dt(k) + dt.timedelta(minutes=jitter(k)) <= t and t - slot_dt(k) <= late)
     if not due:
         print("niets te plaatsen")
