@@ -112,6 +112,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
 - **Caption**: 1 korte openingszin + oproep (tag iemand / stuur door / sla op / vraag om reactie) + 3–5 hashtags, altijd `#opkikkr`.
 - **`caption_tiktok`** (alleen als `tiktok: true` in config; nu uit): dezelfde tekst, maar **precies 5 hashtags** (TikTok staat er niet meer toe): `#opkikkr` + 2–3 onderwerp-tags + brede tags zoals `#nederlands` / `#fyp`. De eigenaar zet posts zelf op TikTok via de app (met een TikTok-geluid).
 - **Opwarmperiode nieuw account** (tot `warmup_until` in config): max. 3 hashtags, geen agressieve oproepen (geen "volg voor meer"), rustige variatie. `analyse.py` toont dan `opwarmperiode` en levert automatisch maar 1 lege plek per dag.
+- **Reels voorrang in de opwarmperiode**: Reels bereiken het meest mensen die het account nog niet volgen. Plan tot `warmup_until` minstens **3 Reels per week** (van de ± 7 posts); zet zo nodig een geplande post die nog niet is goedgekeurd om naar een Reel.
 
 ## Dagupdate (`data/reports/YYYY-MM-DD.md`)
 
