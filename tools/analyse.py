@@ -67,7 +67,7 @@ def main():
         s = stats.get("posts", {}).get(p["id"])
         if s:
             rows.append(dict(id=p["id"], type=p["type"], format=p["format"], slot=s.get("time") or p.get("time"),
-                             reserve=bool(p.get("reserve")),
+                             reserve=bool(p.get("reserve")), trend=p.get("trend"),
                              tekst=text_of(p).replace("|", " "), uren_online=s.get("age_hours"),
                              reach=s.get("reach"), likes=s.get("likes"), comments=s.get("comments"),
                              shares=s.get("shares"), saved=s.get("saved"), follows=s.get("follows"),
@@ -86,6 +86,7 @@ def main():
     out["per_formaat"] = group(lambda r: r["format"])
     out["per_type_en_formaat"] = group(lambda r: f"{r['type']} + {r['format']}")
     out["per_tijdslot"] = group(lambda r: r["slot"])
+    out["per_trend"] = group(lambda r: "met trend" if r.get("trend") else "zonder trend")
     need = CONFIG.get("min_mature_posts", 10)
     out["let_op"] = (f"{len(mature)} posts zijn >= 24 uur online en tellen mee in de groepen; jongere posts nog niet. "
                      + ("Genoeg data om bij te sturen." if len(mature) >= need else f"Nog geen conclusies trekken (minimaal {need} nodig)."))
@@ -105,7 +106,7 @@ def main():
         "goedgekeurd": sum(1 for v in states.values() if v in ("approved", "published")),
         "afgekeurd": sum(1 for v in states.values() if v == "rejected"),
         "afgekeurd_met_reden": [dict(id=p["id"], tekst=text_of(p), reden=(load(f"data/decisions/{p['id']}.rejected.json") or {}).get("reason"),
-                                     reserve=bool(p.get("reserve")), al_vervangen=replaced(p))
+                                     reserve=bool(p.get("reserve")), trend=p.get("trend"), al_vervangen=replaced(p))
                                 for p in q if states[p["id"]] == "rejected"],
     }
     out["verlopen_zonder_besluit"] = [p["id"] for p in q if states[p["id"]] == "expired" and not replaced(p)]

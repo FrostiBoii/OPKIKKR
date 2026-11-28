@@ -19,6 +19,7 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
 | `data/settings.json` | de app (eigenaar) | `auto_approve` aan/uit |
 | `data/tiktok/<id>.json` | de app (eigenaar) | post staat ook op TikTok (handmatig geplaatst) |
 | `data/reports/YYYY-MM-DD.md` | Claude | dagupdate die de eigenaar in de app leest |
+| `data/trends/YYYY-MM-DD.md` | Claude | trendonderzoek van die dag (bronnen + gekozen trends) |
 | `docs/media/<id>/` | `tools/render.py` | afbeeldingen/video's (publiek via GitHub Pages) |
 
 Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
@@ -27,6 +28,13 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
 
 1. `git pull --rebase` (werk altijd op de nieuwste versie).
 2. `python3 tools/analyse.py` – lees het overzicht goed.
+2b. **Trendonderzoek** (elke dag, ± 5–8 zoekopdrachten met WebSearch, Nederlandse bronnen):
+   - Waar heeft Nederland het vandaag/deze week over? Denk aan: het weer (KNMI/Weeronline: hittegolf, eerste sneeuw, storm, regenweek), Google Trends NL / populaire zoektermen, grote sport- of tv-momenten, dagen en weken (Black Friday, Blue Monday, Week van de Werkstress, Dag van de Leraar, start schoolvakantie, zomertijd/wintertijd, salarisdag/eind van de maand), virale gewoontes en uitspraken.
+   - Kies **1–2 bruikbare trends** die passen bij motivatie met humor en bij het dagelijks leven.
+   - **Niet gebruiken**: rampen, ongelukken, misdaad, overlijdens, oorlog, politiek, religie, ziektes, of grappen over echte (bekende) personen. Geen merknamen in een negatieve context. Geen songteksten of citaten.
+   - Leg vast in `data/trends/<vandaag>.md`: per trend 1 regel + de bron-URL, en welke je gebruikt (en waarom niet als je niets bruikbaars vond).
+   - Gebruik een trend in **de eerstvolgende post die nog op goedkeuring wacht** (≥ 3 uur in de toekomst) door die aan te passen, of in een nieuwe post op een lege plek. Trends zijn kortlevend: niet verder dan 2 dagen vooruit plannen. Zet in die post `"trend": "<korte omschrijving>"`.
+   - Doel in de testfase: ± 1 trendpost per 2 dagen; `analyse.py` vergelijkt `per_trend` (met vs. zonder trend). Scoren trendposts duidelijk beter, dan vaker.
 3. **Vervangers maken** voor:
    - posts in `afgekeurd_met_reden` met `al_vervangen: false` → gebruik de reden! Leg in de vervanger `"replaces": "<oude id>"` vast.
    - posts in `verlopen_zonder_besluit` → ook `"replaces"`.
@@ -92,6 +100,7 @@ Kort en in gewone taal, voor iemand zonder marketingkennis. Maximaal ± 8 regels
 - **Aanpassing**: woensdagavond een extra humor-reel ingepland.
 - **Klaar voor jou**: 3 nieuwe posts om goed te keuren.
 ```
+Noem ook kort welke trend je hebt gebruikt (of dat er vandaag niets bruikbaars was).
 Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tokenproblemen (`token.ok == false`) bovenaan.
 
 ## Problemen
