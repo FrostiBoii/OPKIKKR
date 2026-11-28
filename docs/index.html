@@ -110,9 +110,9 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
 
 async function gh(path, opts={}){
   const {owner, repo, pat} = repoInfo();
-  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/${path}`, {
+  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}${path ? '/' + path : ''}`, {
     ...opts,
-    headers:{'Authorization':`Bearer ${pat}`,'Accept':opts.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})},
+    headers:{'Authorization':`Bearer ${pat}`,'Accept':opts.raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(opts.body?{'Content-Type':'application/json'}:{})},
     cache:'no-store'
   });
   if(!r.ok){ const t = await r.text(); throw new Error(`${r.status} ${t.slice(0,120)}`); }
@@ -153,7 +153,8 @@ async function load(){
     await Promise.all(errFiles.map(async ([id,p]) => { try{ S.errors[id] = JSON.parse(await raw(p)); }catch(e){} }));
     render();
   }catch(e){
-    document.getElementById('main').innerHTML = `<div class="warn">Kon de gegevens niet laden: ${esc(e.message)}<br>Controleer je toegangscode bij Instellingen.</div>`;
+    const hint = /401|403/.test(e.message) ? 'De toegangscode wordt geweigerd. Controleer hem bij Instellingen.' : /404/.test(e.message) ? 'Repository niet gevonden. Controleer gebruiker en repository bij Instellingen.' : 'Geen verbinding met GitHub. Probeer het zo opnieuw (↻).';
+    document.getElementById('main').innerHTML = `<div class="warn">Kon de gegevens niet laden (${esc(e.message)}).<br>${hint}</div>`;
   }
 }
 
