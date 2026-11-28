@@ -1,5 +1,26 @@
 {
-  "posts": {},
+  "posts": {
+    "20261128-2050-mix-post": {
+      "media_id": "18144160633715798",
+      "permalink": "https://www.instagram.com/p/DgTEvVKkkp6/",
+      "type": "Mix",
+      "format": "post",
+      "date": "2026-11-28",
+      "time": "20:50",
+      "reserve": false,
+      "age_hours": 0.7,
+      "updated": "2026-11-28T21:47:12+01:00",
+      "reach": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "follows": 0,
+      "profile_visits": 0
+    }
+  },
   "followers_history": [
     {
       "date": "2026-11-28",
@@ -9,7 +30,9 @@
   "account": {
     "username": "opkikkr",
     "followers_count": 0,
-    "media_count": 0
+    "media_count": 1
   },
-  "updated": "2026-11-28T20:55:23+01:00"
+  "updated": "2026-11-28T21:47:12+01:00",
+  "alerted": [],
+  "alerts": []
 }
