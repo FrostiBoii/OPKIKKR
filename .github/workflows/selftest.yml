@@ -1,0 +1,20 @@
+name: Zelftest koppeling (plaatst niets)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test de koppeling
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/selftest.py
+      - name: Opslaan
+        run: tools/commit_data.sh "zelftest koppeling"
