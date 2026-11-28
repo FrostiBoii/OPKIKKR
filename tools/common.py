@@ -124,8 +124,8 @@ _UID = {}
 
 def ig_user(token):
     """Instagram-account-ID dat aan de Facebook-pagina gekoppeld is (eventueel vast via secret IG_USER_ID)."""
-    if os.environ.get("IG_USER_ID"):
-        return os.environ["IG_USER_ID"]
+    if os.environ.get("IG_USER_ID") or CONFIG.get("ig_user_id"):
+        return os.environ.get("IG_USER_ID") or CONFIG["ig_user_id"]
     if token in _UID:
         return _UID[token]
     uid = None

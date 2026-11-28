@@ -1,7 +1,7 @@
 {
   "account": "opkikkr",
   "timezone": "Europe/Amsterdam",
-  "graph_version": "v25.0",
+  "graph_version": "v27.0",
   "slots": {
     "mon": [
       "07:45",
@@ -72,5 +72,6 @@
   "reserve_target": 3,
   "start_date": "2026-11-29",
   "reel_music": true,
-  "music_volume": 70
+  "music_volume": 70,
+  "ig_user_id": "17841475050933754"
 }
