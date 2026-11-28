@@ -230,7 +230,8 @@ def main():
         p.pop("tiktok_media", None)
         done += 1
         print("gerenderd:", p["id"])
-    for p in q["posts"]:
+    tiktok_on = json.load(open(os.path.join(ROOT, "config.json"))).get("tiktok", True)
+    for p in q["posts"] if tiktok_on else []:
         tm = p.get("tiktok_media")
         if not tm or not os.path.exists(os.path.join(ROOT, "docs", tm)):
             p["tiktok_media"] = tiktok_video(p)

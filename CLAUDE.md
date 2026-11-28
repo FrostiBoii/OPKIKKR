@@ -81,7 +81,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
   - `carousel`: `slides` = lijst van `{"label": "cover"|"1/4"…"4/4"|"end", "main": …, "sub": …}` – cover + 4 inhoudsslides + afsluiter met oproep
   - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
 - `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
-- Laat `media` en `tiktok_media` weg: `render.py` vult die in (TikTok krijgt van elke post een videoversie). Vul altijd ook `caption_tiktok` in.
+- Laat `media` en `tiktok_media` weg: `render.py` vult die in. `caption_tiktok` alleen invullen als `tiktok` in config.json `true` is (nu uit: we richten ons alleen op Instagram).
 - **Reservepost**: `{"id": "reserve-YYYYMMDD-n", "reserve": true, "date": null, "time": null, ...}`. Tijdloos (geen dag, datum, seizoen of feestdag in tekst of caption), bij voorkeur `post` of `carousel`, wisselend type.
 
 ## Contentregels (belangrijk)
@@ -93,7 +93,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
 - Geen herhaling: check `python3 tools/analyse.py --texts`; dezelfde grap of hetzelfde concept niet binnen 60 dagen.
 - Haak in op het moment: seizoen, weer, feestdagen (Sinterklaas 5/12, Kerst, Oud & Nieuw, Blue Monday, Valentijn, Koningsdag 27/4, zomervakantie, maandagen/vrijdagen).
 - **Caption**: 1 korte openingszin + oproep (tag iemand / stuur door / sla op / vraag om reactie) + 3–5 hashtags, altijd `#opkikkr`.
-- **`caption_tiktok`** (elke post, ook reserves): dezelfde tekst, maar **precies 5 hashtags** (TikTok staat er niet meer toe): `#opkikkr` + 2–3 onderwerp-tags + brede tags zoals `#nederlands` / `#fyp`. De eigenaar zet posts zelf op TikTok via de app (met een TikTok-geluid).
+- **`caption_tiktok`** (alleen als `tiktok: true` in config; nu uit): dezelfde tekst, maar **precies 5 hashtags** (TikTok staat er niet meer toe): `#opkikkr` + 2–3 onderwerp-tags + brede tags zoals `#nederlands` / `#fyp`. De eigenaar zet posts zelf op TikTok via de app (met een TikTok-geluid).
 - **Opwarmperiode nieuw account** (tot `warmup_until` in config): max. 3 hashtags, geen agressieve oproepen (geen "volg voor meer"), rustige variatie. `analyse.py` toont dan `opwarmperiode` en levert automatisch maar 1 lege plek per dag.
 
 ## Dagupdate (`data/reports/YYYY-MM-DD.md`)

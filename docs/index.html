@@ -92,7 +92,7 @@
 </nav>
 <div id="toast"></div>
 <script>
-const APP_VERSION = 'ca65af8737';
+const APP_VERSION = '51f1822e4a';
 async function checkUpdate(){
   try{
     const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
@@ -314,7 +314,7 @@ async function markTikTok(id){
 function viewPlan(){
   const up = S.queue.filter(p => ['approved','failed','rejected'].includes(state(p)) && !(p.reserve && state(p)==='approved')).sort((a,b)=>when(a)-when(b));
   const exp = S.queue.filter(p => state(p)==='expired');
-  let h = viewTikTok() + `<h2>Ingepland</h2>`;
+  let h = (S.config.tiktok === false ? '' : viewTikTok()) + `<h2>Ingepland</h2>`;
   if(!up.length) h += `<p class="muted">Nog niets ingepland. Keur posts goed om ze in te plannen.</p>`;
   h += `<div class="card">` + up.map(p => {
     const st = state(p), err = S.errors[p.id];
