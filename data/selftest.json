@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-28T20:56:47+01:00",
+  "checks": {
+    "account": {
+      "ok": true,
+      "id": "17841475050933754",
+      "username": "opkikkr"
+    },
+    "afbeelding_container": {
+      "ok": true,
+      "container": "17896414827501698"
+    },
+    "muzieklijst": {
+      "ok": false,
+      "error": "geen muziek ontvangen: {\"audio\": [{\"audio_id\": \"3596867827161211\", \"duration_in_ms\": 172600, \"title\": \"Happy Thanksgiving 2026\", \"display_artist\": \"Slick Stomp\", \"audio_type\": \"music\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/3596867827161211/\", \"ig_username\": \"slickstomp\", \"is_ads_eligible"
+    },
+    "reel_container": {
+      "ok": true,
+      "container": "17896414845501698",
+      "met_muziek": false
+    }
+  },
+  "alles_ok": false
+}
