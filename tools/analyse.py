@@ -6,7 +6,8 @@ Gebruik: python3 tools/analyse.py           (overzicht)
 """
 import datetime as dt, json, sys
 from collections import defaultdict
-from common import CONFIG, DAYS, decision, load, now, published, scheduled, slots_for
+import glob, os
+from common import CONFIG, DATA, DAYS, ROOT, auto_approve, decision, load, now, published, scheduled, slots_for
 
 W = CONFIG.get("score_weights", {"likes": 1, "comments": 2, "shares": 3, "saved": 2, "follows": 5})
 
@@ -34,18 +35,28 @@ def state(p, t):
     d = decision(p["id"])
     if d:
         return d
+    if p.get("reserve"):
+        return "reserve"
     if t - scheduled(p) > dt.timedelta(hours=CONFIG.get("max_late_hours", 12)):
         return "expired"
     return "pending"
 
 
+def published_records():
+    recs = {}
+    for f in glob.glob(os.path.join(DATA, "published", "*.json")):
+        recs[os.path.basename(f)[:-5]] = load(os.path.relpath(f, ROOT))
+    return recs
+
+
 def main():
     q = load("data/queue.json", {"posts": []})["posts"]
+    by_id = {p["id"]: p for p in q}
     stats = load("data/stats.json", {"posts": {}})
     t = now()
     if "--texts" in sys.argv:
-        for p in sorted(q, key=scheduled):
-            print(f"{p['date']} {p['type']:<9} {p['format']:<8} {text_of(p).replace('|', ' ')}")
+        for p in sorted(q, key=lambda p: (p.get("date") or "9999", p.get("time") or "")):
+            print(f"{p.get('date') or 'reserve   '} {p['type']:<9} {p['format']:<8} {text_of(p).replace('|', ' ')}")
         return
 
     out = {"nu": t.isoformat(timespec="minutes"), "account": stats.get("account"),
@@ -55,7 +66,8 @@ def main():
     for p in q:
         s = stats.get("posts", {}).get(p["id"])
         if s:
-            rows.append(dict(id=p["id"], type=p["type"], format=p["format"], slot=p["time"],
+            rows.append(dict(id=p["id"], type=p["type"], format=p["format"], slot=s.get("time") or p.get("time"),
+                             reserve=bool(p.get("reserve")),
                              tekst=text_of(p).replace("|", " "), uren_online=s.get("age_hours"),
                              reach=s.get("reach"), likes=s.get("likes"), comments=s.get("comments"),
                              shares=s.get("shares"), saved=s.get("saved"), follows=s.get("follows"),
@@ -82,25 +94,39 @@ def main():
         out["opwarmperiode"] = f"Nieuw account: tot en met {wu} maximaal 1 post per dag en max. 3 hashtags per caption."
 
     states = {p["id"]: state(p, t) for p in q}
+    pubs = published_records()
+    pub_slots = {r.get("slot") for r in pubs.values() if r.get("slot")}
+    pub_slots |= {f"{p['date']} {p['time']}" for p in q if p["id"] in pubs and p.get("date")}
+
+    def replaced(p):
+        return (any(x.get("replaces") == p["id"] for x in q) or any(r.get("replaces") == p["id"] for r in pubs.values())
+                or (p.get("date") and f"{p['date']} {p['time']}" in pub_slots))
     out["besluiten"] = {
         "goedgekeurd": sum(1 for v in states.values() if v in ("approved", "published")),
         "afgekeurd": sum(1 for v in states.values() if v == "rejected"),
         "afgekeurd_met_reden": [dict(id=p["id"], tekst=text_of(p), reden=(load(f"data/decisions/{p['id']}.rejected.json") or {}).get("reason"),
-                                     al_vervangen=any(x.get("replaces") == p["id"] for x in q))
+                                     reserve=bool(p.get("reserve")), al_vervangen=replaced(p))
                                 for p in q if states[p["id"]] == "rejected"],
     }
-    out["verlopen_zonder_besluit"] = [p["id"] for p in q if states[p["id"]] == "expired"
-                                      and not any(x.get("replaces") == p["id"] for x in q)]
+    out["verlopen_zonder_besluit"] = [p["id"] for p in q if states[p["id"]] == "expired" and not replaced(p)]
+    out["automatisch_plaatsen"] = auto_approve()
+    res_ok = [p["id"] for p in q if p.get("reserve") and states[p["id"]] in ("reserve", "approved")]
+    out["reserves"] = {"beschikbaar": res_ok, "doel": CONFIG.get("reserve_target", 3),
+                       "aan_te_maken": max(0, CONFIG.get("reserve_target", 3) - len(res_ok)),
+                       "gebruikt": [pid for pid, r in pubs.items() if by_id.get(pid, {}).get("reserve")]}
     out["fouten"] = {p["id"]: load(f"data/errors/{p['id']}.json") for p in q
                      if load(f"data/errors/{p['id']}.json")}
     if load("data/errors/_auth.json"):
         out["KOPPELINGSFOUT_INSTAGRAM"] = load("data/errors/_auth.json")
     out["wacht_op_goedkeuring"] = [p["id"] for p in q if states[p["id"]] == "pending"]
+    if stats.get("error"):
+        out["STATISTIEKEN_FOUT"] = stats["error"]
     tok = load("data/token_status.json")
     out["token"] = tok
 
     # lege plekken in de komende dagen
-    taken = {(p["date"], p["time"]) for p in q if states[p["id"]] in ("pending", "approved", "published")}
+    taken = {(p["date"], p["time"]) for p in q if p.get("date") and states[p["id"]] in ("pending", "approved", "published")}
+    taken |= {tuple(k.split(" ")) for k in pub_slots}
     free = []
     for d in range(CONFIG.get("plan_ahead_days", 3) + 1):
         day = (t + dt.timedelta(days=d)).date()

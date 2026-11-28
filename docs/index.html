@@ -141,13 +141,15 @@ async function load(){
       else if(/^data\/reports\/.+\.md$/.test(p)) reports.push(p);
     }
     reports.sort();
-    const [q, st, cfg, tok, rep] = await Promise.all([
+    const [q, st, cfg, tok, rep, sett] = await Promise.all([
       raw('data/queue.json').then(JSON.parse).catch(()=>({posts:[]})),
       S.tree['data/stats.json'] ? raw('data/stats.json').then(JSON.parse).catch(()=>({posts:{}})) : {posts:{}},
       raw('config.json').then(JSON.parse).catch(()=>({})),
       S.tree['data/token_status.json'] ? raw('data/token_status.json').then(JSON.parse).catch(()=>null) : null,
-      reports.length ? raw(reports[reports.length-1]).catch(()=>null) : null
+      reports.length ? raw(reports[reports.length-1]).catch(()=>null) : null,
+      S.tree['data/settings.json'] ? raw('data/settings.json').then(JSON.parse).catch(()=>({})) : {}
     ]);
+    S.settings = sett || {};
     S.queue = q.posts || []; S.stats = st; S.config = cfg; S.token = tok; S.report = rep;
     S.reportName = reports.length ? reports[reports.length-1].split('/').pop().replace('.md','') : null;
     await Promise.all(errFiles.map(async ([id,p]) => { try{ S.errors[id] = JSON.parse(await raw(p)); }catch(e){} }));
@@ -158,11 +160,19 @@ async function load(){
   }
 }
 
-const when = p => new Date(`${p.date}T${p.time}:00`);
+function slotOf(p){
+  if(p.date) return [p.date, p.time];
+  const s = S.stats.posts?.[p.id];
+  return s?.date ? [s.date, s.time] : null;
+}
+const when = p => { const s = slotOf(p); return s ? new Date(`${s[0]}T${s[1]}:00`) : new Date(8.64e15); };
+const autoOn = () => S.settings?.auto_approve ?? S.config.auto_approve_default ?? true;
 function fmtWhen(p){
+  const s = slotOf(p);
+  if(!s) return 'Reserve';
   const d = when(p);
   const day = d.toLocaleDateString('nl-NL',{weekday:'short', day:'numeric', month:'short'});
-  return `${day} · ${p.time}`;
+  return `${day} · ${s[1]}${p.reserve?' (reserve)':''}`;
 }
 const FMT = {post:'Losse post', carousel:'Carrousel', reel:'Reel'};
 function state(p){
@@ -170,6 +180,7 @@ function state(p){
   if(S.errors[p.id]?.gave_up) return 'failed';
   const d = S.decisions[p.id];
   if(d) return d;
+  if(p.reserve) return 'pending';
   const lateH = S.config.max_late_hours ?? 12;
   if(Date.now() - when(p).getTime() > lateH*3600e3) return 'expired';
   return 'pending';
@@ -194,33 +205,40 @@ function postCard(p, actions){
   </div>`;
 }
 
-function viewApprove(){
-  const list = S.queue.filter(p => state(p)==='pending').sort((a,b)=>when(a)-when(b));
-  if(!list.length) return `<div class="empty"><b>☀️</b>Alles is beoordeeld.<br>Nieuwe posts verschijnen hier vanzelf.</div>`;
-  let h = S.errors._auth ? `<div class="warn">⚠ De koppeling met Instagram werkt niet; goedgekeurde posts wachten. Zie Resultaten.</div>` : '';
-  h += `<button class="btn ok all" onclick="approveAll()">Alles goedkeuren (${list.length})</button>`;
-  h += list.map(p => postCard(p, `
+function decisionUI(p){ return `
     <div class="btns"><button class="btn no" onclick="toggleReject('${p.id}')">✕ Afkeuren</button><button class="btn ok" onclick="decide('${p.id}','approved')">✓ Goedkeuren</button></div>
     <div class="reject" id="r-${p.id}">
       <div class="reasons">${REASONS.map(r=>`<button onclick="this.classList.toggle('sel')">${r}</button>`).join('')}</div>
       <textarea id="t-${p.id}" rows="2" placeholder="Waarom? (optioneel, helpt de AI)"></textarea>
       <div class="btns"><button class="btn no" onclick="rejectWithReason('${p.id}')">Afkeuren en laten vervangen</button></div>
-    </div>`)).join('');
+    </div>`; }
+function viewApprove(){
+  const all = S.queue.filter(p => state(p)==='pending');
+  const list = all.filter(p => !p.reserve).sort((a,b)=>when(a)-when(b));
+  const res = all.filter(p => p.reserve);
+  if(!all.length) return `<div class="empty"><b>☀️</b>Alles is beoordeeld.<br>Nieuwe posts verschijnen hier vanzelf.</div>`;
+  let h = S.errors._auth ? `<div class="warn">⚠ De koppeling met Instagram werkt niet; posts wachten. Zie Resultaten.</div>` : '';
+  h += `<p class="muted">${autoOn() ? '⏱ Posts die je niet beoordeelt, gaan op hun tijd <b>automatisch</b> online. Afgekeurd? Dan wordt een reservepost gebruikt.' : 'Alleen goedgekeurde posts worden geplaatst. Afgekeurd? Dan wordt een goedgekeurde reservepost gebruikt.'}</p>`;
+  h += `<button class="btn ok all" onclick="approveAll()">Alles goedkeuren (${all.length})</button>`;
+  h += list.map(p => postCard(p, decisionUI(p))).join('');
+  if(res.length) h += `<h2>Reserveposts</h2><p class="muted">Worden gebruikt als je een post afkeurt of als er iets misgaat. Tijdloos, dus op elk moment bruikbaar.</p>` + res.map(p => postCard(p, decisionUI(p))).join('');
   return h;
 }
 
 function viewPlan(){
-  const up = S.queue.filter(p => ['approved','failed','rejected'].includes(state(p))).sort((a,b)=>when(a)-when(b));
+  const up = S.queue.filter(p => ['approved','failed','rejected'].includes(state(p)) && !(p.reserve && state(p)==='approved')).sort((a,b)=>when(a)-when(b));
   const exp = S.queue.filter(p => state(p)==='expired');
   let h = `<h2>Ingepland</h2>`;
   if(!up.length) h += `<p class="muted">Nog niets ingepland. Keur posts goed om ze in te plannen.</p>`;
   h += `<div class="card">` + up.map(p => {
     const st = state(p), err = S.errors[p.id];
-    let label = st==='approved' ? '✓ Goedgekeurd' : st==='rejected' ? '✕ Afgekeurd, wordt vervangen' : '⚠ Mislukt';
+    let label = st==='approved' ? '✓ Goedgekeurd' : st==='rejected' ? (p.reserve ? '✕ Reserve afgekeurd' : '✕ Afgekeurd, reserve springt in') : '⚠ Mislukt';
     let extra = st==='approved' ? `<button class="btn ghost" style="flex:0 0 auto;padding:6px 10px" onclick="undo('${p.id}')">Ongedaan</button>` : '';
     return `<div class="row"><img src="${thumb(p)}" alt=""><div class="t"><div>${fmtWhen(p)} · ${esc(p.type)}</div><div class="muted">${FMT[p.format]} · ${label}${err&&!err.gave_up?` · nieuwe poging (${err.attempts})`:''}${err?.gave_up?`<br>${esc(err.message)}`:''}</div></div>${extra}</div>`;
   }).join('') + `</div>`;
-  if(exp.length) h += `<p class="muted">${exp.length} post(s) zijn verlopen zonder beoordeling; de AI plant daar nieuwe voor in.</p>`;
+  const nres = S.queue.filter(p => p.reserve && ['pending','approved'].includes(state(p))).length;
+  h += `<p class="muted">Reserveposts op voorraad: <b>${nres}</b>.</p>`;
+  if(exp.length) h += `<p class="muted">${exp.length} post(s) zijn niet geplaatst; de AI plant daar nieuwe voor in.</p>`;
   return h;
 }
 
@@ -250,6 +268,7 @@ function viewResults(){
   const rows = S.queue.filter(p => S.published[p.id]).map(p => ({p, s:S.stats.posts?.[p.id]})).sort((a,b)=>when(b.p)-when(a.p));
   let h = '';
   if(S.errors._auth) h += `<div class="warn">⚠ Instagram weigert de koppeling (${esc(S.errors._auth.message)}). Posts worden pas weer geplaatst als dit is opgelost. Vraag Claude om hulp.</div>`;
+  if(S.stats.error) h += `<div class="warn">⚠ Statistieken konden niet worden opgehaald: ${esc(S.stats.error.message)}</div>`;
   if(S.token && S.token.ok === false) h += `<div class="warn">⚠ De koppeling met Instagram kon niet worden verlengd. Vraag Claude om hulp.</div>`;
   h += `<div class="kpis"><div class="kpi"><span class="muted">Volgers</span><b>${num(acc.followers_count)}</b>${first!=null&&acc.followers_count!=null?`<span class="muted">${acc.followers_count-first>=0?'+':''}${acc.followers_count-first} sinds start</span>`:''}</div>
     <div class="kpi"><span class="muted">Geplaatst</span><b>${rows.length}</b><span class="muted">posts</span></div></div>`;
@@ -275,7 +294,21 @@ function viewSettings(){
     <label>GitHub-toegangscode</label><input id="s-pat" type="password" placeholder="github_pat_…" value="${esc(pat||'')}">
     <label>GitHub-gebruiker</label><input id="s-owner" value="${esc(owner||'')}">
     <label>Repository</label><input id="s-repo" value="${esc(repo||'')}">
-    <div class="btns"><button class="btn ok" onclick="saveSettings()">Opslaan</button></div></div>`;
+    <div class="btns"><button class="btn ok" onclick="saveSettings()">Opslaan</button></div></div>
+    ${pat ? `<div class="card"><h2>Automatisch plaatsen</h2>
+    <p class="muted">Aan: posts die je niet beoordeelt, gaan op hun tijd vanzelf online. Uit: alleen wat je goedkeurt wordt geplaatst.</p>
+    <div class="btns"><button class="btn ${autoOn()?'ok':'ghost'}" onclick="setAuto(true)">Aan</button><button class="btn ${autoOn()?'ghost':'ok'}" onclick="setAuto(false)">Uit</button></div></div>` : ''}`;
+}
+async function setAuto(on){
+  try{
+    const path = 'data/settings.json';
+    const body = {...(S.settings||{}), auto_approve:on, updated:new Date().toISOString()};
+    const req = {message:`automatisch plaatsen ${on?'aan':'uit'}`, content:b64(JSON.stringify(body,null,2)), branch:S.branch};
+    if(S.tree[path]) req.sha = (await gh(`contents/${path}?ref=${S.branch}`)).sha;
+    const r = await gh(`contents/${path}`, {method:'PUT', body:JSON.stringify(req)});
+    S.tree[path] = r.content?.sha; S.settings = body;
+    toast(on ? 'Automatisch plaatsen staat aan' : 'Automatisch plaatsen staat uit'); render();
+  }catch(e){ toast('Mislukt: '+e.message); }
 }
 function saveSettings(){
   store.set('pat', document.getElementById('s-pat').value.trim());
@@ -309,7 +342,7 @@ async function writeDecision(id, status, reason){
 async function decide(id, status, reason){
   const card = document.getElementById('c-'+id);
   card?.querySelectorAll('button').forEach(b=>b.disabled=true);
-  try{ await writeDecision(id, status, reason); toast(status==='approved'?'Goedgekeurd ✓':'Afgekeurd, de AI maakt een vervanger'); render(); }
+  try{ await writeDecision(id, status, reason); toast(status==='approved'?'Goedgekeurd ✓':'Afgekeurd: er springt een reserve in'); render(); }
   catch(e){ toast('Mislukt: '+e.message); card?.querySelectorAll('button').forEach(b=>b.disabled=false); }
 }
 function toggleReject(id){ document.getElementById('r-'+id).classList.toggle('open'); }

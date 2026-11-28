@@ -265,6 +265,57 @@
         "media/20261208-0745-motivatie-carousel/5.jpg",
         "media/20261208-0745-motivatie-carousel/6.jpg"
       ]
+    },
+    {
+      "id": "reserve-20261128-1",
+      "reserve": true,
+      "date": null,
+      "time": null,
+      "type": "Mix",
+      "format": "post",
+      "main": "Plan voor vandaag:|niet opgeven.",
+      "sub": "Plan B: eerst koffie.|Dan niet opgeven.",
+      "caption": "Altijd een plan B hebben. ☕💪\n\nWat is jouw plan B vandaag? 👇\n\n#opkikkr #motivatie #koffie",
+      "topic": "koffie/plan",
+      "created": "2026-11-28T20:18:10",
+      "source": "ai",
+      "media": [
+        "media/reserve-20261128-1/1.jpg"
+      ]
+    },
+    {
+      "id": "reserve-20261128-2",
+      "reserve": true,
+      "date": null,
+      "time": null,
+      "type": "Humor",
+      "format": "post",
+      "main": "Ik heb vandaag al veel gedaan.",
+      "sub": "Vooral nagedacht over|wat ik ga doen.",
+      "caption": "Denkwerk telt ook. Toch? 🤔😅\n\nTag iemand die dit herkent 👇\n\n#opkikkr #herkenbaar #nederlandsehumor",
+      "topic": "uitstellen/denken",
+      "created": "2026-11-28T20:18:10",
+      "source": "ai",
+      "media": [
+        "media/reserve-20261128-2/1.jpg"
+      ]
+    },
+    {
+      "id": "reserve-20261128-3",
+      "reserve": true,
+      "date": null,
+      "time": null,
+      "type": "Motivatie",
+      "format": "post",
+      "main": "Je hoeft het niet|alleen te doen.",
+      "sub": "Hulp vragen is ook doorzetten.",
+      "caption": "Sterk zijn is ook weten wanneer je hulp vraagt. 🧡\n\nStuur dit naar iemand die er voor jou is.\n\n#opkikkr #motivatie #samensterk",
+      "topic": "hulp vragen",
+      "created": "2026-11-28T20:18:10",
+      "source": "ai",
+      "media": [
+        "media/reserve-20261128-3/1.jpg"
+      ]
     }
   ]
 }

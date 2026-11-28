@@ -4,6 +4,9 @@ Dit is het systeem achter het Instagram-account **@opkikkr**: Nederlandstalige m
 De eigenaar keurt posts goed in de app (GitHub Pages, `docs/index.html`); GitHub Actions plaatst ze en haalt statistieken op.
 Jij (Claude) analyseert dagelijks en maakt nieuwe posts. Schrijf alles voor de eigenaar in het **Nederlands**.
 
+**Belangrijk:** staat `automatisch_plaatsen` aan (standaard), dan gaan posts die de eigenaar níet beoordeelt op hun tijd vanzelf online. Elke post die je maakt moet dus zonder controle publiceerbaar zijn. Bij afkeuren springt automatisch een **reservepost** in, zodat er nooit een slot leeg blijft.
+Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API, via Facebook-login).
+
 ## Hoe het systeem werkt
 
 | Onderdeel | Wie schrijft | Wat |
@@ -12,7 +15,8 @@ Jij (Claude) analyseert dagelijks en maakt nieuwe posts. Schrijf alles voor de e
 | `data/decisions/<id>.approved.json` / `.rejected.json` | de app (eigenaar) | besluit + eventuele reden |
 | `data/published/<id>.json` | publish-workflow | media_id, permalink, tijdstip |
 | `data/errors/<id>.json` | publish-workflow | foutmelding, pogingen, `gave_up` |
-| `data/stats.json` | insights-workflow (2× per dag) | cijfers per post + volgers |
+| `data/stats.json` | insights-workflow (2× per dag) | cijfers per post + volgers (+ `error` bij koppelingsproblemen) |
+| `data/settings.json` | de app (eigenaar) | `auto_approve` aan/uit |
 | `data/reports/YYYY-MM-DD.md` | Claude | dagupdate die de eigenaar in de app leest |
 | `docs/media/<id>/` | `tools/render.py` | afbeeldingen/video's (publiek via GitHub Pages) |
 
@@ -26,7 +30,9 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    - posts in `afgekeurd_met_reden` met `al_vervangen: false` → gebruik de reden! Leg in de vervanger `"replaces": "<oude id>"` vast.
    - posts in `verlopen_zonder_besluit` → ook `"replaces"`.
    Zet een vervanger op het oorspronkelijke tijdslot als dat nog ≥ 3 uur in de toekomst ligt, anders op een lege plek.
+   Is `al_vervangen: true` (er is al een reserve voor ingesprongen), dan hoeft er niets.
 4. **Lege plekken vullen**: elke plek in `lege_plekken_te_vullen` krijgt precies één nieuwe post.
+4b. **Reserves aanvullen**: maak `reserves.aan_te_maken` nieuwe reserveposts (zie formaat hieronder). Afgekeurde reserves krijgen geen vervanger; ze tellen gewoon niet meer mee.
 5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
    - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan `min_mature_posts` (config, nu 10) zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
    - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
@@ -61,6 +67,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
   - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
 - `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
 - Laat `media` weg: `render.py` vult dat in.
+- **Reservepost**: `{"id": "reserve-YYYYMMDD-n", "reserve": true, "date": null, "time": null, ...}`. Tijdloos (geen dag, datum, seizoen of feestdag in tekst of caption), bij voorkeur `post` of `carousel`, wisselend type.
 
 ## Contentregels (belangrijk)
 
@@ -88,5 +95,6 @@ Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tok
 ## Problemen
 
 - `fouten` met `gave_up: true` → noem het in de dagupdate; maak zo nodig een vervanger op een nieuw slot.
-- `token.ok == false` of geen statistieken meer → meld in de dagupdate dat de Instagram-koppeling vernieuwd moet worden (eigenaar moet in het Meta-dashboard een nieuw token genereren en als secret `IG_TOKEN` opslaan).
+- `KOPPELINGSFOUT_INSTAGRAM` of `STATISTIEKEN_FOUT` → bovenaan de dagupdate én in het eindbericht melden: de Instagram-koppeling moet vernieuwd worden.
+- `token.ok == false` of geen statistieken meer → meld in de dagupdate dat de Instagram-koppeling vernieuwd moet worden (eigenaar moet via de Graph API Explorer een nieuw token maken, verlengen in de Access Token Debugger en als secret `IG_TOKEN` opslaan; zie README).
 - Verander nooit workflows, `config.json` of `docs/index.html` tijdens de dagelijkse taak, tenzij de eigenaar daar in een gesprek om vraagt.

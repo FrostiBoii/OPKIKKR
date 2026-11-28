@@ -19,6 +19,8 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
         run: python3 tools/refresh_token.py
       - name: Opslaan
         run: tools/commit_data.sh "tokenstatus bijgewerkt"

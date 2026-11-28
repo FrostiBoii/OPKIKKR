@@ -5,7 +5,7 @@ Per post wordt elke metric los opgevraagd: niet elke metric bestaat voor elk for
 en één onbekende metric zou anders de hele aanvraag laten mislukken.
 """
 import datetime as dt, os
-from common import IGError, ig, load, now, published, save
+from common import IGError, ig, ig_user, load, now, published, save
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 METRICS = ["reach", "views", "likes", "comments", "shares", "saved", "total_interactions", "follows", "profile_visits"]
@@ -16,7 +16,14 @@ def main():
     q = load("data/queue.json", {"posts": []})
     stats = load("data/stats.json", {"posts": {}, "followers_history": []})
     t = now()
-    me = ig("GET", "me", TOKEN, fields="user_id,username,followers_count,media_count")
+    try:
+        me = ig("GET", ig_user(TOKEN), TOKEN, fields="username,followers_count,media_count")
+    except IGError as e:
+        stats["error"] = {"message": str(e), "at": t.isoformat(timespec="seconds")}
+        save("data/stats.json", stats)
+        print("statistieken ophalen mislukt:", e)
+        return
+    stats.pop("error", None)
     stats["account"] = {k: me.get(k) for k in ("username", "followers_count", "media_count")}
     today = t.date().isoformat()
     hist = [h for h in stats.get("followers_history", []) if h["date"] != today]
@@ -32,7 +39,8 @@ def main():
         if age > dt.timedelta(days=MAX_AGE_DAYS) and old:
             continue  # cijfers staan vast
         row = {"media_id": pub["media_id"], "permalink": pub.get("permalink"), "type": p["type"],
-               "format": p["format"], "date": p["date"], "time": p["time"],
+               "format": p["format"], "date": (pub.get("slot") or f"{p.get('date')} {p.get('time')}")[:10],
+               "time": (pub.get("slot") or f"{p.get('date')} {p.get('time')}")[11:16], "reserve": bool(p.get("reserve")),
                "age_hours": round(age.total_seconds() / 3600, 1), "updated": t.isoformat(timespec="seconds")}
         for m in METRICS:
             try:

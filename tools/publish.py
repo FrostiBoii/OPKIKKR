@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
-"""Plaatst goedgekeurde posts waarvan het tijdstip is aangebroken (draait elke 10 min via GitHub Actions).
+"""Plaatst posts op hun tijdslot (draait elke 10 min via GitHub Actions).
 
-Regels:
-- Alleen posts met data/decisions/<id>.approved.json en nog niet gepubliceerd.
+Per tijdslot (uit config.json + tijden van posts in de wachtrij) wordt bepaald wat er geplaatst wordt:
+1. de post die voor dat slot gepland staat, als die goedgekeurd is
+   (of nog geen besluit heeft en 'automatisch plaatsen' aan staat);
+2. anders (afgekeurd of geen post): een reservepost die goedgekeurd is
+   (of nog geen besluit heeft en 'automatisch plaatsen' aan staat).
+Zo wordt er nooit een slot overgeslagen.
+
+Verder:
 - Maximaal één post per run, en minimaal `min_gap_minutes` tussen twee posts.
-- Posts die meer dan `max_late_hours` te laat zijn goedgekeurd worden niet meer geplaatst
-  (die krijgen een foutmelding zodat de dagelijkse AI-taak een vervanger maakt).
-- Na 3 mislukte pogingen wordt het opgegeven en komt er een foutbestand in data/errors/.
+- Een slot dat meer dan `max_late_hours` geleden is, wordt niet meer ingehaald.
+- Elk slot krijgt een vaste kleine afwijking (`jitter_minutes`), zodat posts niet exact op de minuut komen.
+- Na 3 mislukte pogingen voor een post wordt die opgegeven (data/errors/<id>.json).
+- Koppelingsfouten (token) worden gemeld in data/errors/_auth.json; posts worden dan niet opgegeven.
 """
-import datetime as dt, os, sys, time
-from common import CONFIG, IGError, decision, ig, jitter, load, now, pages_url, published, save, scheduled, url_ok
+import datetime as dt, glob, os, sys, time
+import json
+from common import (CONFIG, DATA, ROOT, TZ, IGError, auto_approve, decision, eligible, ig, ig_user, jitter, load, now,
+                    pages_url, published, save, slots_for, url_ok)
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 DRY = "--dry-run" in sys.argv
@@ -28,7 +37,31 @@ def wait_ready(cid, max_wait=600):
         time.sleep(15)
 
 
-def create(uid, p, base):
+def recent_audio(n=15):
+    recs = []
+    for f in glob.glob(os.path.join(DATA, "published", "*.json")):
+        r = load(os.path.relpath(f, ROOT)) or {}
+        if r.get("audio_id"):
+            recs.append((r.get("published_at", ""), r["audio_id"]))
+    return {a for _, a in sorted(recs)[-n:]}
+
+
+def pick_audio(uid):
+    """Kies trending muziek die geschikt is voor gebruik via de API; liefst niet recent gebruikt."""
+    if not CONFIG.get("reel_music", True):
+        return None
+    try:
+        r = ig("GET", "ig_audio", TOKEN, audio_type="music", user_id=uid)
+    except IGError as e:
+        print("geen muzieklijst beschikbaar:", e)
+        return None
+    items = [a for a in r.get("data", []) if a.get("id")]
+    used = recent_audio()
+    fresh = [a for a in items if str(a["id"]) not in used] or items
+    return fresh[0] if fresh else None
+
+
+def create(uid, p, base, info):
     urls = [base + m for m in p["media"]]
     cap = p["caption"]
     if p["format"] == "post":
@@ -42,68 +75,113 @@ def create(uid, p, base):
         video = next(u for u in urls if u.endswith(".mp4"))
         cover = next((u for u in urls if u.endswith("cover.jpg")), None)
         extra = {"cover_url": cover} if cover else {}
-        try:
-            cid = ig("POST", f"{uid}/media", TOKEN, media_type="REELS", video_url=video, caption=cap,
-                     share_to_feed="true", **extra)["id"]
-        except IGError:
-            cid = ig("POST", f"{uid}/media", TOKEN, media_type="REELS", video_url=video, caption=cap)["id"]
+        audio = pick_audio(uid)
+        cid = None
+        if audio:
+            conf = {"audio_id": str(audio["id"]), "audio_volume": CONFIG.get("music_volume", 70), "video_volume": 1}
+            try:
+                cid = ig("POST", f"{uid}/media", TOKEN, media_type="REELS", video_url=video, caption=cap,
+                         share_to_feed="true", audio_configuration=json.dumps(conf), **extra)["id"]
+                info["audio_id"] = str(audio["id"])
+                info["audio_title"] = " – ".join(x for x in (audio.get("display_artist") or audio.get("artist"),
+                                                              audio.get("title")) if x) or None
+            except IGError as e:
+                print("muziek toevoegen lukte niet, zonder muziek verder:", e)
+        if not cid:
+            try:
+                cid = ig("POST", f"{uid}/media", TOKEN, media_type="REELS", video_url=video, caption=cap,
+                         share_to_feed="true", **extra)["id"]
+            except IGError:
+                cid = ig("POST", f"{uid}/media", TOKEN, media_type="REELS", video_url=video, caption=cap)["id"]
     wait_ready(cid)
     return cid
 
 
+def slot_dt(key):
+    return dt.datetime.fromisoformat(key.replace(" ", "T")).replace(tzinfo=TZ)
+
+
 def main():
-    q = load("data/queue.json", {"posts": []})
+    q = load("data/queue.json", {"posts": []})["posts"]
     t = now()
     gap = dt.timedelta(minutes=CONFIG.get("min_gap_minutes", 120))
     late = dt.timedelta(hours=CONFIG.get("max_late_hours", 12))
+    auto = auto_approve()
+    by_id = {p["id"]: p for p in q}
 
-    pubs = [published(p["id"]) for p in q["posts"]]
-    last = max((dt.datetime.fromisoformat(x["published_at"]) for x in pubs if x), default=None)
+    # wat is al geplaatst, en op welk slot?
+    used_slots, used_ids, last = set(), set(), None
+    for f in glob.glob(os.path.join(DATA, "published", "*.json")):
+        pid = os.path.basename(f)[:-5]
+        pub = load(os.path.relpath(f, ROOT))
+        used_ids.add(pid)
+        slot = pub.get("slot") or (f"{by_id[pid]['date']} {by_id[pid]['time']}" if pid in by_id and by_id[pid].get("date") else None)
+        if slot:
+            used_slots.add(slot)
+        pt = dt.datetime.fromisoformat(pub["published_at"])
+        last = pt if not last or pt > last else last
 
-    due = [p for p in q["posts"] if decision(p["id"]) == "approved" and not published(p["id"])
-           and scheduled(p) + dt.timedelta(minutes=jitter(p["id"])) <= t and p.get("media")]
-    due.sort(key=scheduled)
+    # alle slots die nu aan de beurt zijn
+    keys = set()
+    for d in (t.date() - dt.timedelta(days=1), t.date()):
+        keys |= {f"{d.isoformat()} {s}" for s in slots_for(d)}
+    keys |= {f"{p['date']} {p['time']}" for p in q if p.get("date")}
+    start = CONFIG.get("start_date", "0000-00-00")
+    due = sorted(k for k in keys if k not in used_slots and k[:10] >= start
+                 and slot_dt(k) + dt.timedelta(minutes=jitter(k)) <= t and t - slot_dt(k) <= late)
     if not due:
         print("niets te plaatsen")
         return
-    for p in due:
-        errf = f"data/errors/{p['id']}.json"
+
+    def gave_up(p):
+        return (load(f"data/errors/{p['id']}.json", {}) or {}).get("gave_up")
+
+    reserves = [p for p in q if p.get("reserve") and p["id"] not in used_ids and p.get("media") and not gave_up(p)]
+    for key in due:
+        planned_all = [p for p in q if p.get("date") and f"{p['date']} {p['time']}" == key and p["id"] not in used_ids]
+        planned = [p for p in planned_all if not gave_up(p)]
+        choice = next((p for p in planned if decision(p["id"]) == "approved" and p.get("media")), None) \
+            or next((p for p in planned if eligible(p, auto) and p.get("media")), None)
+        replaces = None
+        if not choice:
+            choice = next((r for r in reserves if decision(r["id"]) == "approved"), None) \
+                or next((r for r in reserves if eligible(r, auto)), None)
+            replaces = planned_all[0]["id"] if planned_all else None
+            if not choice:
+                print(f"slot {key}: niets beschikbaar (geen goedgekeurde post of reserve)")
+                continue
+            print(f"slot {key}: reservepost {choice['id']} wordt gebruikt")
+
+        errf = f"data/errors/{choice['id']}.json"
         err = load(errf, {"attempts": 0})
-        if err.get("gave_up"):
-            continue
-        if t - scheduled(p) > late:
-            save(errf, dict(err, gave_up=True, message=f"Te laat goedgekeurd (meer dan {CONFIG.get('max_late_hours', 12)} uur na het geplande tijdstip); niet meer geplaatst.",
-                            at=t.isoformat(timespec="seconds")))
-            print("te laat:", p["id"])
-            continue
         if last and t - last < gap:
             print(f"wacht: vorige post was {t - last} geleden")
             return
-        offline = [m for m in p["media"] if not url_ok(pages_url() + m)]
+        offline = [m for m in choice["media"] if not url_ok(pages_url() + m)]
         if offline:
             print("media nog niet online (GitHub Pages bouwt nog?), volgende run opnieuw:", offline[0])
             return
-        print("plaatsen:", p["id"])
+        how = "goedgekeurd" if decision(choice["id"]) == "approved" else "automatisch (geen besluit)"
+        print(f"plaatsen op slot {key}: {choice['id']} [{how}]")
         if DRY:
             return
         try:
-            me = ig("GET", "me", TOKEN, fields="user_id,username")
-            uid = me.get("user_id") or me["id"]
-            cid = create(uid, p, pages_url())
+            uid = ig_user(TOKEN)
+            extra_info = {}
+            cid = create(uid, choice, pages_url(), extra_info)
             mid = ig("POST", f"{uid}/media_publish", TOKEN, creation_id=cid)["id"]
             info = ig("GET", mid, TOKEN, fields="permalink,timestamp")
-            save(f"data/published/{p['id']}.json", dict(media_id=mid, permalink=info.get("permalink"),
-                                                         published_at=now().isoformat(timespec="seconds")))
-            errpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", errf)
-            if os.path.exists(errpath):
-                os.remove(errpath)
+            rec = dict(media_id=mid, permalink=info.get("permalink"), published_at=now().isoformat(timespec="seconds"),
+                       slot=key, how=how, **extra_info)
+            if replaces:
+                rec["replaces"] = replaces
+            save(f"data/published/{choice['id']}.json", rec)
+            for f in (os.path.join(ROOT, errf), os.path.join(DATA, "errors", "_auth.json")):
+                if os.path.exists(f):
+                    os.remove(f)
             print("geplaatst:", mid, info.get("permalink"))
-            authf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "errors", "_auth.json")
-            if os.path.exists(authf):
-                os.remove(authf)
         except IGError as e:
             if "OAuth" in str(e) or "access token" in str(e).lower():
-                # koppelingsprobleem: post niet opgeven, wel melden
                 save("data/errors/_auth.json", {"message": str(e), "at": now().isoformat(timespec="seconds")})
                 print("koppelingsfout:", e)
                 return

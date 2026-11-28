@@ -1,4 +1,4 @@
-"""Gedeelde hulpfuncties: Instagram-API, bestanden, tijd."""
+"""Gedeelde hulpfuncties: Instagram-API (via Facebook-login, graph.facebook.com), bestanden, tijd."""
 import datetime as dt, hashlib, json, os, time, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -7,7 +7,7 @@ DATA = os.path.join(ROOT, "data")
 CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
 TZ = ZoneInfo(CONFIG.get("timezone", "Europe/Amsterdam"))
 
-API = os.environ.get("IG_API_BASE", "https://graph.instagram.com")
+API = os.environ.get("IG_API_BASE", "https://graph.facebook.com")
 VERSION = os.environ.get("GRAPH_VERSION", CONFIG.get("graph_version", "v25.0"))
 
 
@@ -66,6 +66,22 @@ def jitter(pid):
     return lo + int(hashlib.md5(pid.encode()).hexdigest(), 16) % (hi - lo + 1) if hi > lo else 0
 
 
+def auto_approve():
+    """Instelling uit de app (data/settings.json); anders de standaard uit config.json."""
+    st = load("data/settings.json", {}) or {}
+    return st.get("auto_approve", CONFIG.get("auto_approve_default", True))
+
+
+def eligible(p, auto=None):
+    """Mag deze post geplaatst worden? Goedgekeurd, of nog geen besluit terwijl automatisch plaatsen aan staat."""
+    d = decision(p["id"])
+    if d == "approved":
+        return True
+    if d == "rejected":
+        return False
+    return auto_approve() if auto is None else auto
+
+
 def scheduled(p):
     return dt.datetime.fromisoformat(f"{p['date']}T{p['time']}").replace(tzinfo=TZ)
 
@@ -101,6 +117,33 @@ def ig(method, path, token, **params):
                 time.sleep(5)
                 continue
             raise IGError(str(e))
+
+
+_UID = {}
+
+
+def ig_user(token):
+    """Instagram-account-ID dat aan de Facebook-pagina gekoppeld is (eventueel vast via secret IG_USER_ID)."""
+    if os.environ.get("IG_USER_ID"):
+        return os.environ["IG_USER_ID"]
+    if token in _UID:
+        return _UID[token]
+    uid = None
+    try:
+        pages = ig("GET", "me/accounts", token, fields="name,instagram_business_account{id,username}").get("data", [])
+        want = CONFIG.get("account", "").lower()
+        accs = [p["instagram_business_account"] for p in pages if p.get("instagram_business_account")]
+        acc = next((a for a in accs if a.get("username", "").lower() == want), accs[0] if accs else None)
+        uid = acc and acc["id"]
+    except IGError:
+        pass
+    if not uid:  # misschien is het een pagina-token
+        me = ig("GET", "me", token, fields="instagram_business_account{id,username}")
+        uid = (me.get("instagram_business_account") or {}).get("id")
+    if not uid:
+        raise IGError("Geen Instagram-account gevonden dat aan een Facebook-pagina gekoppeld is (OAuth-koppeling controleren)")
+    _UID[token] = uid
+    return uid
 
 
 def url_ok(url):
