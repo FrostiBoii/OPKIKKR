@@ -92,7 +92,7 @@
 </nav>
 <div id="toast"></div>
 <script>
-const APP_VERSION = '944c57afda';
+const APP_VERSION = 'ca65af8737';
 async function checkUpdate(){
   try{
     const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
@@ -284,7 +284,7 @@ async function shareTikTok(id){
   try{
     let files = S.shareCache[id];
     if(!files){
-      const media = (p.media||[]).filter(m => p.format==='reel' ? m.endsWith('.mp4') : m.endsWith('.jpg'));
+      const media = p.tiktok_media ? [p.tiktok_media] : (p.media||[]).filter(m => p.format==='reel' ? m.endsWith('.mp4') : m.endsWith('.jpg'));
       files = await Promise.all(media.map(async (m,i) => {
         const b = await (await fetch(m)).blob();
         return new File([b], `opkikkr-${i+1}.${m.endsWith('.mp4')?'mp4':'jpg'}`, {type: m.endsWith('.mp4')?'video/mp4':'image/jpeg'});

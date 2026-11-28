@@ -67,7 +67,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
   - `carousel`: `slides` = lijst van `{"label": "cover"|"1/4"…"4/4"|"end", "main": …, "sub": …}` – cover + 4 inhoudsslides + afsluiter met oproep
   - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
 - `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
-- Laat `media` weg: `render.py` vult dat in. Vul altijd ook `caption_tiktok` in.
+- Laat `media` en `tiktok_media` weg: `render.py` vult die in (TikTok krijgt van elke post een videoversie). Vul altijd ook `caption_tiktok` in.
 - **Reservepost**: `{"id": "reserve-YYYYMMDD-n", "reserve": true, "date": null, "time": null, ...}`. Tijdloos (geen dag, datum, seizoen of feestdag in tekst of caption), bij voorkeur `post` of `carousel`, wisselend type.
 
 ## Contentregels (belangrijk)

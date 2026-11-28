@@ -8,6 +8,7 @@ Uitvoer per post in docs/media/<id>/ :
   post      -> 1.jpg
   carousel  -> 1.jpg ... n.jpg
   reel      -> reel.mp4 + cover.jpg
+Plus voor elke post een TikTok-video (tiktok.mp4; bij reels is dat reel.mp4) in het veld tiktok_media.
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -98,7 +99,7 @@ def card(main, sub="", label=None, W=1080, H=1350):
     return img
 
 
-def reel(lines, outdir, W=1080, H=1920, fps=30):
+def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
     fonts = [fit(probe, t, 92 if i < len(lines) - 1 else 100, 900, 3) for i, t in enumerate(lines)]
     gap = 70
@@ -123,6 +124,14 @@ def reel(lines, outdir, W=1080, H=1920, fps=30):
         put_logo(img, 320, H - 330)
         return img
 
+    encode(frame, n, fps, os.path.join(outdir, name + ".mp4"))
+    if cover:
+        frame(n / fps).save(os.path.join(outdir, "cover.jpg"), quality=92)
+        return [name + ".mp4", "cover.jpg"]
+    return [name + ".mp4"]
+
+
+def encode(frame, n, fps, path):
     tmp = tempfile.mkdtemp()
     try:
         for k in range(n):
@@ -130,12 +139,62 @@ def reel(lines, outdir, W=1080, H=1920, fps=30):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{tmp}/%04d.png",
                         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart",
-                        os.path.join(outdir, "reel.mp4")], check=True)
-        frame(n / fps).save(os.path.join(outdir, "cover.jpg"), quality=92)
+                        "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", path], check=True)
     finally:
         shutil.rmtree(tmp)
-    return ["reel.mp4", "cover.jpg"]
+
+
+def slideshow(slides, outdir, name="tiktok", W=1080, H=1920, fps=30, per=2.8):
+    """Carrousel als video: slide na slide met een zachte overgang (voor TikTok)."""
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    fs = ImageFont.truetype(MED, 54)
+    fl = ImageFont.truetype(BOLD, 44)
+    prepared = []
+    for s in slides:
+        fm, lm = fit(probe, s["main"], 92, 900, 4)
+        ls = wrap(probe, s.get("sub", ""), fs, 900) if s.get("sub") else []
+        prepared.append((s.get("label"), fm, lm, ls))
+    n = int(per * len(slides) * fps + fps)
+
+    def frame(t):
+        img = Image.new("RGB", (W, H), BG)
+        d = ImageDraw.Draw(img)
+        i = min(int(t / per), len(slides) - 1)
+        local = t - i * per
+        a = min(local / 0.4, 1) if i < len(slides) - 1 or local < per else 1
+        if i < len(slides) - 1 and local > per - 0.3:
+            a = max((per - local) / 0.3, 0)
+        label, fm, lm, ls = prepared[i]
+        lhm = int(fm.size * 1.24)
+        th = len(lm) * lhm + (80 + len(ls) * 72 if ls else 0)
+        y = (H - th) / 2 - 80
+        mix = lambda col: tuple(int(BG[c] + (col[c] - BG[c]) * a) for c in range(3))
+        if label and label not in ("cover", "end"):
+            d.text(((W - d.textlength(label, font=fl)) / 2, y - 110), label, font=fl, fill=mix(ORANGE))
+        for j, l in enumerate(lm):
+            d.text(((W - d.textlength(l, font=fm)) / 2, y + j * lhm), l, font=fm, fill=mix(INK))
+        y += len(lm) * lhm
+        d.rounded_rectangle(((W - 130) / 2, y + 26, (W + 130) / 2, y + 40), 7, fill=mix(ORANGE))
+        for j, l in enumerate(ls):
+            d.text(((W - d.textlength(l, font=fs)) / 2, y + 80 + j * 72), l, font=fs, fill=mix(SUBC))
+        put_logo(img, 320, H - 330)
+        return img
+
+    encode(frame, n, fps, os.path.join(outdir, name + ".mp4"))
+    return [name + ".mp4"]
+
+
+def tiktok_video(p):
+    """Videoversie voor TikTok (TikTok is video-first). Reels gebruiken gewoon reel.mp4."""
+    outdir = os.path.join(MEDIA, p["id"])
+    os.makedirs(outdir, exist_ok=True)
+    if p["format"] == "reel":
+        return f"media/{p['id']}/reel.mp4"
+    if p["format"] == "post":
+        reel([p["main"]] + ([p["sub"]] if p.get("sub") else []), outdir, name="tiktok", cover=False)
+    else:
+        slideshow(p["slides"], outdir)
+    return f"media/{p['id']}/tiktok.mp4"
 
 
 def render_post(p):
@@ -168,8 +227,14 @@ def main():
         if have and p["id"] not in force:
             continue
         p["media"] = render_post(p)
+        p.pop("tiktok_media", None)
         done += 1
         print("gerenderd:", p["id"])
+    for p in q["posts"]:
+        tm = p.get("tiktok_media")
+        if not tm or not os.path.exists(os.path.join(ROOT, "docs", tm)):
+            p["tiktok_media"] = tiktok_video(p)
+            print("TikTok-video:", p["id"])
     with open(QUEUE, "w") as fh:
         json.dump(q, fh, ensure_ascii=False, indent=2)
     print(f"{done} post(s) gerenderd")
