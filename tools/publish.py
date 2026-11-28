@@ -47,7 +47,8 @@ def recent_audio(n=15):
 
 
 # muziek die niet bij een Nederlands account/het moment past
-SKIP_WORDS = ("thanksgiving", "halloween", "4th of july", "independence")
+SKIP_WORDS = ("thanksgiving", "halloween", "4th of july", "independence",
+              "shit", "fuck", "bitch", "nigga", "dick", "pussy", "kill", "drug")
 
 
 def pick_audio(uid):
@@ -63,7 +64,8 @@ def pick_audio(uid):
     for a in (r.get("data") or r.get("audio") or []):
         aid = a.get("audio_id") or a.get("id")
         title = (a.get("title") or "").lower()
-        if aid and not any(w in title for w in SKIP_WORDS):
+        explicit = a.get("is_explicit") or a.get("explicit")
+        if aid and not explicit and not any(w in title for w in SKIP_WORDS):
             items.append(dict(a, id=str(aid)))
     used = recent_audio()
     fresh = [a for a in items if a["id"] not in used] or items
