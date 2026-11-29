@@ -11,8 +11,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: publish-window
-  cancel-in-progress: true
+  group: publish
+  cancel-in-progress: false
 jobs:
   window:
     runs-on: ubuntu-latest
