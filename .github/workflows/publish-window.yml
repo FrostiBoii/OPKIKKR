@@ -1,0 +1,36 @@
+name: Plaatsvenster (posts op tijd plaatsen)
+# Wordt gestart door de dagelijkse Claude-taken (06:23 en 18:41) en blijft dan
+# een aantal uur draaien: elke 2 minuten kijken of er een post aan de beurt is.
+# Betrouwbaarder dan GitHub's eigen planning, die vaak uren te laat draait.
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hoeveel uur blijven draaien (max 5.8)"
+        default: "5.8"
+permissions:
+  contents: write
+concurrency:
+  group: publish-window
+  cancel-in-progress: true
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Posts plaatsen zodra ze aan de beurt zijn
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          end=$(( $(date +%s) + $(python3 -c "print(int(float('${HOURS:-5.8}')*3600))") ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull --rebase --autostash -q origin main || true
+            python3 tools/publish.py || true
+            tools/commit_data.sh "post geplaatst / status bijgewerkt" || true
+            sleep 120
+          done

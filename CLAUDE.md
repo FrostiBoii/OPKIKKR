@@ -78,6 +78,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    git commit -m "Dagelijkse update <datum>: <n> nieuwe posts"
    git pull --rebase && git -c push.negotiate=true push
    ```
+8b. **Plaatsvenster starten** (altijd, ook als er verder niets te doen was): `gh api -X POST repos/FrostiBoii/OPKIKKR/actions/workflows/publish-window.yml/dispatches -f ref=main`. Dat houdt ± 6 uur een controle draaiend die posts precies op tijd plaatst (GitHub's eigen planning loopt vaak uren achter).
 9. Eindig met een kort bericht (dit wordt een pushmelding): wat er nieuw is ingepland of aangepast, plus één zin met het belangrijkste inzicht. **Vraag nooit om goedkeuring of "oordeel"** — de eigenaar hoeft niets te doen; hooguit "wil je iets niet, keur het af in de app". Voorbeeld:
    `2 nieuwe posts ingepland, ze gaan vanzelf online 👉 https://frostiboii.github.io/OPKIKKR/ · Reels werden gisteren 2× zo vaak gedeeld.`
 
