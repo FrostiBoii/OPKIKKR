@@ -1,7 +1,7 @@
 # OPKIKKR – instructies voor Claude
 
 Dit is het systeem achter het Instagram-account **@opkikkr**: Nederlandstalige motivatie met humor.
-De eigenaar keurt posts goed in de app (GitHub Pages, `docs/index.html`); GitHub Actions plaatst ze en haalt statistieken op.
+Posts gaan **automatisch** online; de eigenaar keurt niets goed, maar kan in de app (GitHub Pages, `docs/index.html`) een post **afkeuren**. GitHub Actions plaatst ze en haalt statistieken op.
 Jij (Claude) analyseert dagelijks en maakt nieuwe posts. Schrijf alles voor de eigenaar in het **Nederlands**.
 
 **Belangrijk:** staat `automatisch_plaatsen` aan (standaard), dan gaan posts die de eigenaar níet beoordeelt op hun tijd vanzelf online. Elke post die je maakt moet dus zonder controle publiceerbaar zijn. Bij afkeuren springt automatisch een **reservepost** in, zodat er nooit een slot leeg blijft.
@@ -67,7 +67,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
 5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
    - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan `min_mature_posts` (config, nu 10) zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
    - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
-   - Je mag posts die nog op goedkeuring wachten (`wacht_op_goedkeuring`) aanpassen als de cijfers daar duidelijk reden voor geven. Pas nooit goedgekeurde of geplaatste posts aan.
+   - Je mag geplande posts die niet expliciet zijn goedgekeurd (`wacht_op_goedkeuring` in analyse.py — dat zijn gewoon alle nog niet geplaatste posts) aanpassen als de cijfers daar duidelijk reden voor geven. Pas nooit goedgekeurde of geplaatste posts aan.
    - Score = (likes + 2×reacties + 3×gedeeld + 2×opgeslagen + 5×volgers) ÷ bereik. Delen en volgers zijn het belangrijkst.
 6. **Renderen**: `python3 tools/render.py`. Bekijk daarna **elke nieuwe afbeelding** met de Read-tool (bij reels `cover.jpg`): tekst mag niet buiten beeld vallen, geen rare afbrekingen, geen losse woorden op een regel. Pas zo nodig de tekst of `|`-afbrekingen aan en render opnieuw met `python3 tools/render.py --force <id>`.
 6b. **Kopieercheck**: `python3 tools/originality.py` moet eindigen met "Alles origineel ✓". Meldt hij een overeenkomst met een ander account, herschrijf die post volledig (ander idee, niet alleen andere woorden) en draai de check opnieuw. De publicatie-workflow blokkeert zo'n post anders alsnog (dan springt een reserve in).
@@ -78,8 +78,8 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    git commit -m "Dagelijkse update <datum>: <n> nieuwe posts"
    git pull --rebase && git -c push.negotiate=true push
    ```
-9. Eindig met een kort bericht (dit wordt een pushmelding): hoeveel posts klaar staan om goed te keuren, plus één zin met het belangrijkste inzicht. Voorbeeld:
-   `3 nieuwe posts klaar om goed te keuren 👉 https://frostiboii.github.io/OPKIKKR/ · Reels werden gisteren 2× zo vaak gedeeld.`
+9. Eindig met een kort bericht (dit wordt een pushmelding): wat er nieuw is ingepland of aangepast, plus één zin met het belangrijkste inzicht. **Vraag nooit om goedkeuring of "oordeel"** — de eigenaar hoeft niets te doen; hooguit "wil je iets niet, keur het af in de app". Voorbeeld:
+   `2 nieuwe posts ingepland, ze gaan vanzelf online 👉 https://frostiboii.github.io/OPKIKKR/ · Reels werden gisteren 2× zo vaak gedeeld.`
 
 Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen de dagupdate als er nieuwe cijfers zijn, en meld kort "Geen nieuwe posts nodig".
 
@@ -122,7 +122,7 @@ Kort en in gewone taal, voor iemand zonder marketingkennis. Maximaal ± 8 regels
 - **Gisteren**: humorpost bereikte 1.240 mensen, 19× gedeeld (beste tot nu toe).
 - **Wat we leren**: humor wordt vaker gedeeld dan motivatie; nog te vroeg voor harde conclusies.
 - **Aanpassing**: woensdagavond een extra humor-reel ingepland.
-- **Klaar voor jou**: 3 nieuwe posts om goed te keuren.
+- **Ingepland**: 3 nieuwe posts (gaan vanzelf online; afkeuren kan in de app).
 ```
 Noem ook kort welke trend je hebt gebruikt (of dat er vandaag niets bruikbaars was).
 
