@@ -57,8 +57,8 @@
     },
     {
       "id": "20261201-0745-mix-post",
-      "date": "2026-12-01",
-      "time": "07:45",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Mix",
@@ -70,7 +70,29 @@
         "media/20261201-0745-mix-post/1.jpg"
       ],
       "caption_tiktok": "Vooruit is vooruit. 🍕➡️💪\n\nTag je koelkastmaatje 👇\n\n#opkikkr #motivatiemethumor #herkenbaar #nederlands #fyp",
-      "tiktok_media": "media/20261201-0745-mix-post/tiktok.mp4"
+      "tiktok_media": "media/20261201-0745-mix-post/tiktok.mp4",
+      "reserve": true
+    },
+    {
+      "id": "20261201-0745-mix-reel",
+      "date": "2026-12-01",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "lines": [
+        "Het is december.",
+        "Je goede voornemens|van januari bellen.",
+        "Ze willen weten|hoe het gaat."
+      ],
+      "caption": "Nog 31 dagen. Genoeg voor één klein voornemen. 😅📞\n\nTag iemand die ook nog iets af wil maken dit jaar 👇\n\n#opkikkr #december #motivatiemethumor",
+      "topic": "start december / goede voornemens",
+      "trend": "Start van december: laatste maand van het jaar",
+      "created": "2026-11-29T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261201-0745-mix-reel/reel.mp4",
+        "media/20261201-0745-mix-reel/cover.jpg"
+      ]
     },
     {
       "id": "20261202-1930-humor-carousel",

@@ -1,4 +1,10 @@
 {
-  "accounts": ["rumag", "dumpert", "motivatiekoning"],
+  "accounts": [
+    "rumag",
+    "dumpert",
+    "motivatiekoning",
+    "voor_positiviteit",
+    "meditationmoments_nl"
+  ],
   "notes": "Startlijst. De dagelijkse taak vult deze op zondag aan met vergelijkbare Nederlandse humor-/motivatie-accounts (zakelijk of creator) en haalt accounts weg die niet werken."
 }
