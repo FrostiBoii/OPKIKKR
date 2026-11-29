@@ -43,6 +43,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
 ## Dagelijkse taak (stap voor stap)
 
 1. `git pull --rebase` (werk altijd op de nieuwste versie).
+1b. **Verse cijfers ophalen**: `gh api -X POST repos/FrostiBoii/OPKIKKR/actions/workflows/insights.yml/dispatches -f ref=main`, wacht ± 2 minuten tot de run klaar is (`gh api "repos/FrostiBoii/OPKIKKR/actions/workflows/insights.yml/runs?per_page=1" --jq '.workflow_runs[0].status'` = `completed`) en doe opnieuw `git pull --rebase`. (GitHub's eigen planning van deze workflow loopt vaak uren achter.)
 2. `python3 tools/analyse.py` – lees het overzicht goed.
 2b. **Trendonderzoek** (elke dag, ± 5–8 zoekopdrachten met WebSearch, Nederlandse bronnen):
    - Waar heeft Nederland het vandaag/deze week over? Denk aan: het weer (KNMI/Weeronline: hittegolf, eerste sneeuw, storm, regenweek), Google Trends NL / populaire zoektermen, grote sport- of tv-momenten, dagen en weken (Black Friday, Blue Monday, Week van de Werkstress, Dag van de Leraar, start schoolvakantie, zomertijd/wintertijd, salarisdag/eind van de maand), virale gewoontes en uitspraken.
