@@ -8,8 +8,8 @@
       "date": "2026-11-28",
       "time": "20:50",
       "reserve": false,
-      "age_hours": 33.3,
-      "updated": "2026-11-30T06:24:39+01:00",
+      "age_hours": 43.2,
+      "updated": "2026-11-30T16:16:50+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -28,8 +28,8 @@
       "date": "2026-11-29",
       "time": "10:00",
       "reserve": false,
-      "age_hours": 19.9,
-      "updated": "2026-11-30T06:24:39+01:00",
+      "age_hours": 29.8,
+      "updated": "2026-11-30T16:16:50+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -52,15 +52,15 @@
     },
     {
       "date": "2026-11-30",
-      "followers": 0
+      "followers": 1
     }
   ],
   "account": {
     "username": "opkikkr",
-    "followers_count": 0,
+    "followers_count": 1,
     "media_count": 2
   },
-  "updated": "2026-11-30T06:24:39+01:00",
+  "updated": "2026-11-30T16:16:50+01:00",
   "alerted": [],
   "alerts": []
 }
