@@ -148,8 +148,8 @@
     },
     {
       "id": "20261203-0745-mix-reel",
-      "date": "2026-12-03",
-      "time": "07:45",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Mix",
@@ -165,7 +165,29 @@
         "media/20261203-0745-mix-reel/cover.jpg"
       ],
       "caption_tiktok": "Discipline wint van motivatie. Meestal. 😉\n\nTag je sportmaatje 👇\n\n#opkikkr #motivatie #sporten #nederlands #fyp",
-      "tiktok_media": "media/20261203-0745-mix-reel/reel.mp4"
+      "tiktok_media": "media/20261203-0745-mix-reel/reel.mp4",
+      "reserve": true
+    },
+    {
+      "id": "20261203-0745-mix-reel-v2",
+      "date": "2026-12-03",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "lines": [
+        "Buiten:|donker en koud.",
+        "Binnen: een dekbed|dat smeekt of je blijft.",
+        "En toch sta je op.|Respect."
+      ],
+      "caption": "Voor iedereen die vanochtend in het donker opstond. 🥶🧡\n\nStuur dit naar je mede-vroege-vogel 👇\n\n#opkikkr #decemberochtend #motivatiemethumor",
+      "topic": "koude donkere ochtend / opstaan",
+      "trend": "Koude, donkere decemberochtenden",
+      "created": "2026-12-01T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261203-0745-mix-reel-v2/reel.mp4",
+        "media/20261203-0745-mix-reel-v2/cover.jpg"
+      ]
     },
     {
       "id": "20261204-1930-motivatie-post",
