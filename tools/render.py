@@ -105,8 +105,9 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
     gap = 70
     heights = [len(ls) * int(f.size * 1.24) for f, ls in fonts]
     y0 = (H - (sum(heights) + gap * (len(lines) - 1))) / 2 - 80
-    step, fade = 2.2, 0.5
-    n = int((step * len(lines) + 2.5) * fps)
+    # langere reels (± 13–14 s): meer leestijd en een rustig einde, zodat muziek niet abrupt afkapt
+    step, fade = 3.0, 0.6
+    n = int(max(13.0, step * len(lines) + 4.5) * fps)
 
     def frame(t):
         img = Image.new("RGB", (W, H), BG)
