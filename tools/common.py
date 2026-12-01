@@ -98,13 +98,15 @@ def ig(method, path, token, **params):
         url += "?" + urllib.parse.urlencode(params)
     else:
         data = urllib.parse.urlencode(params).encode()
+    # nooit automatisch herhalen bij plaatsen: Instagram geeft soms een fout terwijl de post wél online staat
+    safe_retry = not path.rstrip('/').endswith('media_publish')
     for attempt in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method), timeout=60) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             body = e.read().decode(errors="replace")
-            if e.code >= 500 and attempt < 2:
+            if e.code >= 500 and attempt < 2 and safe_retry:
                 time.sleep(5 * (attempt + 1))
                 continue
             try:
@@ -113,7 +115,7 @@ def ig(method, path, token, **params):
                 msg = body
             raise IGError(f"{e.code}: {msg}")
         except urllib.error.URLError as e:
-            if attempt < 2:
+            if attempt < 2 and safe_retry:
                 time.sleep(5)
                 continue
             raise IGError(str(e))

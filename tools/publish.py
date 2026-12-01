@@ -185,9 +185,26 @@ def main():
             return
         try:
             uid = ig_user(TOKEN)
+            # vangnet tegen dubbel plaatsen: staat deze caption de afgelopen 2 dagen al op Instagram?
+            recent = ig("GET", f"{uid}/media", TOKEN, fields="id,caption,timestamp,permalink", limit="15").get("data", [])
+            same = next((m for m in recent if (m.get("caption") or "").strip() == choice["caption"].strip()), None)
+            if same:
+                save(f"data/published/{choice['id']}.json", dict(media_id=same["id"], permalink=same.get("permalink"),
+                     published_at=now().isoformat(timespec="seconds"), slot=key, how="al geplaatst (dubbel voorkomen)"))
+                print("staat al online, niet opnieuw geplaatst:", same.get("permalink"))
+                return
             extra_info = {}
             cid = create(uid, choice, pages_url(), extra_info)
-            mid = ig("POST", f"{uid}/media_publish", TOKEN, creation_id=cid)["id"]
+            try:
+                mid = ig("POST", f"{uid}/media_publish", TOKEN, creation_id=cid)["id"]
+            except Exception:
+                time.sleep(20)
+                recent = ig("GET", f"{uid}/media", TOKEN, fields="id,caption", limit="5").get("data", [])
+                hit = next((m for m in recent if (m.get("caption") or "").strip() == choice["caption"].strip()), None)
+                if not hit:
+                    raise
+                mid = hit["id"]
+                print("melding van Instagram, maar post staat wel online:", mid)
             info = ig("GET", mid, TOKEN, fields="permalink,timestamp")
             rec = dict(media_id=mid, permalink=info.get("permalink"), published_at=now().isoformat(timespec="seconds"),
                        slot=key, how=how, **extra_info)
