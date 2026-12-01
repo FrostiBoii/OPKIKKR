@@ -8,8 +8,8 @@
       "date": "2026-11-28",
       "time": "20:50",
       "reserve": false,
-      "age_hours": 43.2,
-      "updated": "2026-11-30T16:16:50+01:00",
+      "age_hours": 57.3,
+      "updated": "2026-12-01T06:24:26+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -28,8 +28,8 @@
       "date": "2026-11-29",
       "time": "10:00",
       "reserve": false,
-      "age_hours": 29.8,
-      "updated": "2026-11-30T16:16:50+01:00",
+      "age_hours": 43.9,
+      "updated": "2026-12-01T06:24:26+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -39,6 +39,26 @@
       "total_interactions": 0,
       "follows": 0,
       "profile_visits": 0
+    },
+    "20261130-1930-motivatie-reel": {
+      "media_id": "18477853960140404",
+      "permalink": "https://www.instagram.com/reel/DgYEN1ekSo5/",
+      "type": "Motivatie",
+      "format": "reel",
+      "date": "2026-11-30",
+      "time": "19:30",
+      "reserve": false,
+      "age_hours": 10.8,
+      "updated": "2026-12-01T06:24:26+01:00",
+      "reach": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "follows": null,
+      "profile_visits": null
     }
   },
   "followers_history": [
@@ -53,14 +73,18 @@
     {
       "date": "2026-11-30",
       "followers": 1
+    },
+    {
+      "date": "2026-12-01",
+      "followers": 1
     }
   ],
   "account": {
     "username": "opkikkr",
     "followers_count": 1,
-    "media_count": 2
+    "media_count": 3
   },
-  "updated": "2026-11-30T16:16:50+01:00",
+  "updated": "2026-12-01T06:24:26+01:00",
   "alerted": [],
   "alerts": []
 }
