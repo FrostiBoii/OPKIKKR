@@ -190,8 +190,8 @@
     },
     {
       "id": "20261204-1930-motivatie-post",
-      "date": "2026-12-04",
-      "time": "19:30",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Motivatie",
@@ -203,7 +203,8 @@
         "media/20261204-1930-motivatie-post/1.jpg"
       ],
       "caption_tiktok": "Voor iedereen die stilletjes doorvecht. Je doet het goed. 🧡\n\nStuur dit naar iemand die het vandaag nodig heeft.\n\n#opkikkr #motivatie #doorzetten #nederlands #fyp",
-      "tiktok_media": "media/20261204-1930-motivatie-post/tiktok.mp4"
+      "tiktok_media": "media/20261204-1930-motivatie-post/tiktok.mp4",
+      "reserve": true
     },
     {
       "id": "20261205-1000-humor-post",
@@ -278,21 +279,22 @@
       "id": "20261207-1930-humor-reel",
       "date": "2026-12-07",
       "time": "19:30",
-      "source": "week1",
+      "source": "ai",
       "created": "2026-11-28T12:11:22",
       "type": "Humor",
       "format": "reel",
-      "caption": "Het was een verjaardag. Ik moest wel. 🎂\n\nTag die collega die altijd taart meeneemt 👇\n\n#opkikkr #herkenbaar #kantoorhumor",
+      "caption": "Eén maandag minder. Dat telt ook. 🛋️\n\nWat heb jij vandaag afgemaakt? 👇\n\n#opkikkr #maandag #herkenbaar",
       "lines": [
-        "Ik: vanaf maandag|ga ik gezond leven.",
-        "Ook ik, maandag 10:00:",
-        "Er is taart|op het werk."
+        "Het is|maandagavond.",
+        "Ik heb vandaag|één ding afgemaakt:",
+        "de maandag."
       ],
       "media": [
         "media/20261207-1930-humor-reel/reel.mp4",
         "media/20261207-1930-humor-reel/cover.jpg"
       ],
-      "caption_tiktok": "Het was een verjaardag. Ik moest wel. 🎂\n\nTag die collega die altijd taart meeneemt 👇\n\n#opkikkr #herkenbaar #kantoorhumor #nederlands #fyp"
+      "caption_tiktok": "Het was een verjaardag. Ik moest wel. 🎂\n\nTag die collega die altijd taart meeneemt 👇\n\n#opkikkr #herkenbaar #kantoorhumor #nederlands #fyp",
+      "topic": "maandag overleven"
     },
     {
       "id": "20261208-0745-motivatie-carousel",
@@ -402,6 +404,28 @@
       ],
       "caption_tiktok": "Sterk zijn is ook weten wanneer je hulp vraagt. 🧡\n\nStuur dit naar iemand die er voor jou is.\n\n#opkikkr #motivatie #samensterk #nederlands #fyp",
       "tiktok_media": "media/reserve-20261128-3/tiktok.mp4"
+    },
+    {
+      "id": "20261204-1930-mix-reel",
+      "date": "2026-12-04",
+      "time": "19:30",
+      "type": "Mix",
+      "format": "reel",
+      "lines": [
+        "Morgen is het|pakjesavond.",
+        "Mijn gedicht:|één regel en een koffievlek.",
+        "Gewoon beginnen.|Rijmen doe je onderweg."
+      ],
+      "caption": "Voor iedereen die vanavond nog moet rijmen. ✍️🎁\n\nTag je mede-laatkomer 👇\n\n#opkikkr #pakjesavond #uitstellen",
+      "topic": "sinterklaasgedicht last minute / uitstellen",
+      "trend": "Sinterklaasgedicht op het laatste moment",
+      "replaces": "20261204-1930-motivatie-post",
+      "created": "2026-12-02T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261204-1930-mix-reel/reel.mp4",
+        "media/20261204-1930-mix-reel/cover.jpg"
+      ]
     }
   ]
 }
