@@ -208,8 +208,8 @@
     },
     {
       "id": "20261205-1000-humor-post",
-      "date": "2026-12-05",
-      "time": "10:00",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Humor",
@@ -221,7 +221,9 @@
         "media/20261205-1000-humor-post/1.jpg"
       ],
       "caption_tiktok": "Fijne pakjesavond! 🎁🍫\n\nWelke letter krijg jij? 👇\n\n#opkikkr #pakjesavond #sinterklaas #nederlands #fyp",
-      "tiktok_media": "media/20261205-1000-humor-post/tiktok.mp4"
+      "tiktok_media": "media/20261205-1000-humor-post/tiktok.mp4",
+      "retired": true,
+      "replaced_by": "20261205-1000-humor-reel"
     },
     {
       "id": "20261206-1000-mix-carousel",
@@ -284,7 +286,7 @@
       "created": "2026-11-28T12:11:22",
       "type": "Humor",
       "format": "reel",
-      "caption": "Eén maandag minder. Dat telt ook. 🛋️\n\nWat heb jij vandaag afgemaakt? 👇\n\n#opkikkr #maandag #herkenbaar",
+      "caption": "Eén maandag minder. Dat telt ook. 🛋️\n\nStuur dit naar je maandagmaatje 👇\n\n#opkikkr #maandag #herkenbaar",
       "lines": [
         "Het is|maandagavond.",
         "Ik heb vandaag|één ding afgemaakt:",
@@ -299,8 +301,8 @@
     },
     {
       "id": "20261208-0745-motivatie-carousel",
-      "date": "2026-12-08",
-      "time": "07:45",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Motivatie",
@@ -347,7 +349,9 @@
         "media/20261208-0745-motivatie-carousel/6.jpg"
       ],
       "caption_tiktok": "Lees dit als je het even niet meer weet. 🧡\n\nSla op en stuur door naar iemand die dit nodig heeft.\n\n#opkikkr #motivatie #mentalegezondheid #nederlands #fyp",
-      "tiktok_media": "media/20261208-0745-motivatie-carousel/tiktok.mp4"
+      "tiktok_media": "media/20261208-0745-motivatie-carousel/tiktok.mp4",
+      "reserve": true,
+      "replaced_by": "20261208-0745-motivatie-reel"
     },
     {
       "id": "reserve-20261128-1",
@@ -447,6 +451,49 @@
       "media": [
         "media/20261206-1000-mix-reel/reel.mp4",
         "media/20261206-1000-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261205-1000-humor-reel",
+      "date": "2026-12-05",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "lines": [
+        "Lieve Sint, dit jaar|wil ik discipline.",
+        "Nee wacht.",
+        "Doe toch maar|een chocoladeletter."
+      ],
+      "caption": "Fijne pakjesavond! 🎁\n\nStuur dit naar degene die altijd jouw letter opeet 🍫\n\n#opkikkr #pakjesavond #sinterklaas",
+      "topic": "pakjesavond / goede voornemens",
+      "trend": "Pakjesavond 5 december",
+      "replaces": "20261205-1000-humor-post",
+      "created": "2026-12-04T23:55:00",
+      "source": "ai",
+      "media": [
+        "media/20261205-1000-humor-reel/reel.mp4",
+        "media/20261205-1000-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261208-0745-motivatie-reel",
+      "date": "2026-12-08",
+      "time": "07:45",
+      "type": "Motivatie",
+      "format": "reel",
+      "lines": [
+        "Dat ene klusje staat|al drie weken op je lijst.",
+        "Het kost tien minuten.",
+        "Vandaag mag het|eraf. Jij kan dit."
+      ],
+      "caption": "Welk klusje schuif jij al weken voor je uit? 👇\n\nStuur dit naar je mede-uitsteller.\n\n#opkikkr #uitstellen #motivatie",
+      "topic": "uitgestelde klusjes",
+      "replaces": "20261208-0745-motivatie-carousel",
+      "created": "2026-12-04T23:55:00",
+      "source": "ai",
+      "media": [
+        "media/20261208-0745-motivatie-reel/reel.mp4",
+        "media/20261208-0745-motivatie-reel/cover.jpg"
       ]
     }
   ]

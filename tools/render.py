@@ -114,7 +114,8 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
         d = ImageDraw.Draw(img)
         y = y0
         for i, (f, ls) in enumerate(fonts):
-            a = min(max((t - 0.3 - i * step) / fade, 0), 1)
+            # de eerste zin (de hook) staat er meteen vanaf het eerste beeld
+            a = 1 if i == 0 else min(max((t - i * step) / fade, 0), 1)
             if a > 0:
                 col = ORANGE if i == len(fonts) - 1 and len(fonts) > 1 else INK
                 col = tuple(int(BG[c] + (col[c] - BG[c]) * a) for c in range(3))
@@ -123,6 +124,11 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
                     d.text(((W - d.textlength(l, font=f)) / 2, y + (1 - a) * 30 + j * lh), l, font=f, fill=col)
             y += heights[i] + gap
         put_logo(img, 320, H - 330)
+        # rustige inzoom (1,00 → 1,05) zodat het beeld leeft en niet als een stilstaand plaatje voelt
+        z = 1 + 0.05 * min(t / (n / fps), 1)
+        if z > 1.001:
+            zw, zh = int(W * z), int(H * z)
+            img = img.resize((zw, zh), Image.BICUBIC).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         return img
 
     encode(frame, n, fps, os.path.join(outdir, name + ".mp4"))

@@ -114,7 +114,9 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
 - **Caption**: 1 korte openingszin + oproep (tag iemand / stuur door / sla op / vraag om reactie) + 3–5 hashtags, altijd `#opkikkr`.
 - **`caption_tiktok`** (alleen als `tiktok: true` in config; nu uit): dezelfde tekst, maar **precies 5 hashtags** (TikTok staat er niet meer toe): `#opkikkr` + 2–3 onderwerp-tags + brede tags zoals `#nederlands` / `#fyp`. De eigenaar zet posts zelf op TikTok via de app (met een TikTok-geluid).
 - **Opwarmperiode nieuw account** (tot `warmup_until` in config): max. 3 hashtags, geen agressieve oproepen (geen "volg voor meer"), rustige variatie. `analyse.py` toont dan `opwarmperiode` en levert automatisch maar 1 lege plek per dag.
-- **Reels voorrang in de opwarmperiode**: Reels bereiken het meest mensen die het account nog niet volgen. Plan tot `warmup_until` minstens **3 Reels per week** (van de ± 7 posts); zet zo nodig een geplande post die nog niet is goedgekeurd om naar een Reel.
+- **Reels eerst (groeifase, tot ± 1.000 volgers)**: alleen Reels worden aan mensen getoond die ons nog niet volgen; gewone posts en carousels bereiken nu bijna niemand. Plan **± 5 van de 7 posts per week als Reel** (max. 2 post/carousel). Zet zo nodig een geplande, niet-goedgekeurde post om naar een Reel (de oude post: tijdloos → reserve, anders `retired: true` met `date`/`time` null en `replaced_by`).
+- **Hook in de eerste seconde**: de eerste regel van een Reel staat direct in beeld en moet meteen pakken: een herkenbare situatie, een vraag of een "jij ook?"-moment, max. ± 8 woorden. Geen aanloop ("Weet je wat…", "Even iets…").
+- **Doorstuurbaar maken**: elke Reel moet iets zijn wat je naar een specifiek iemand wilt sturen (collega, huisgenoot, partner, die ene vriend). De caption eindigt bij Reels altijd met een concrete doorstuur-oproep: "Stuur dit naar …" (geen "volg voor meer").
 
 ## Dagupdate (`data/reports/YYYY-MM-DD.md`)
 
