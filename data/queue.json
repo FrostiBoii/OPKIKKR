@@ -225,8 +225,8 @@
     },
     {
       "id": "20261206-1000-mix-carousel",
-      "date": "2026-12-06",
-      "time": "10:00",
+      "date": null,
+      "time": null,
       "source": "week1",
       "created": "2026-11-28T12:11:22",
       "type": "Mix",
@@ -273,7 +273,8 @@
         "media/20261206-1000-mix-carousel/6.jpg"
       ],
       "caption_tiktok": "Klein is ook vooruit. 🏆\n\nWat is jouw kleine overwinning van vandaag? 👇\n\n#opkikkr #kleineoverwinningen #motivatie #nederlands #fyp",
-      "tiktok_media": "media/20261206-1000-mix-carousel/tiktok.mp4"
+      "tiktok_media": "media/20261206-1000-mix-carousel/tiktok.mp4",
+      "reserve": true
     },
     {
       "id": "20261207-1930-humor-reel",
@@ -425,6 +426,27 @@
       "media": [
         "media/20261204-1930-mix-reel/reel.mp4",
         "media/20261204-1930-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261206-1000-mix-reel",
+      "date": "2026-12-06",
+      "time": "10:00",
+      "type": "Mix",
+      "format": "reel",
+      "lines": [
+        "Gisteren:|pakjesavond.",
+        "Vandaag sleept half Nederland|een kerstboom naar binnen.",
+        "Door naar het volgende doel.|Zo hoort het."
+      ],
+      "caption": "Staat die van jou al, of wacht je nog even? 🎄\n\nTag degene die altijd de boom mag uitzoeken 👇\n\n#opkikkr #kerstboom #herkenbaar",
+      "topic": "kerstboom na Sinterklaas / doorschakelen",
+      "trend": "Kerstboomdrukte direct na Sinterklaas",
+      "created": "2026-12-04T06:35:00",
+      "source": "ai",
+      "media": [
+        "media/20261206-1000-mix-reel/reel.mp4",
+        "media/20261206-1000-mix-reel/cover.jpg"
       ]
     }
   ]
