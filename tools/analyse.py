@@ -37,6 +37,8 @@ def state(p, t):
         return d
     if p.get("reserve"):
         return "reserve"
+    if p.get("retired") or not p.get("date"):
+        return "retired"
     if t - scheduled(p) > dt.timedelta(hours=CONFIG.get("max_late_hours", 12)):
         return "expired"
     return "pending"
