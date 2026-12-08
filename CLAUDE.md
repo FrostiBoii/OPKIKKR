@@ -65,6 +65,7 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
    - Moet een geplande post na analyse of trendonderzoek worden aangepast, kies dan wat het beste past: (a) een nieuwe trend-/vervolgpost schrijven, of (b) een reserve die beter aansluit op dat slot zetten (geef de reserve `date`/`time`, haal `reserve` weg en zet `"from_reserve": true`). Een weggehaalde geplande post die tijdloos is, wordt zelf een reserve (`reserve: true`, `date`/`time` null) in plaats van te verdwijnen.
    - Reserves ouder dan 14 dagen (`reserves.leeftijd_dagen` in analyse.py) gebruik je bij voorkeur als vulling voor een lege plek, zodat goede content niet blijft liggen.
    - Vul daarna aan tot het doel: maak `reserves.aan_te_maken` nieuwe reserveposts (zie formaat hieronder). Afgekeurde reserves krijgen geen vervanger; ze tellen gewoon niet meer mee.
+4c. **Kijktijd lezen** (reels): `analyse.py` geeft per reel `kijktijd_sec`, `uitgekeken_pct` en `skip_rate_pct`, en `per_reelvorm`. Lage kijktijd (< 3 s of skip-rate hoog) = de opening pakt niet → sterkere eerste zin/andere vorm. Hoog uitgekeken maar geen likes/delen = de clou is te zwak. Noem dit in gewone taal in de dagupdate.
 5. **Bijsturen** (testfase, `config.json` → `test_phase: true`):
    - Tel alleen posts die ≥ 24 uur online zijn (`per_type`, `per_formaat`, …). Minder dan `min_mature_posts` (config, nu 10) zulke posts → nog geen conclusies; houd de mix gevarieerd (elk type × formaat komt terug).
    - Daarna: ± 60% van de nieuwe posts in de best scorende combinaties, ± 40% blijven testen (andere combinaties, nieuwe onderwerpen, tijdsloten).
@@ -99,6 +100,11 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
   - `post`: `main` (kern, max ± 12 woorden) + `sub` (punchline/aanvulling, max ± 12 woorden)
   - `carousel`: `slides` = lijst van `{"label": "cover"|"1/4"…"4/4"|"end", "main": …, "sub": …}` – cover + 4 inhoudsslides + afsluiter met oproep
   - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
+    **Reelvormen** (veld `style`, wissel ze af — doel: ± 1/3 tekst, 1/3 chat, 1/3 lijst, tot de cijfers anders zeggen):
+    - `"tekst"` (standaard): `lines`; optioneel `"kicker"` (klein oranje kopje boven de eerste zin, bv. `"POV:"`, `"Jij om 23:59:"`).
+    - `"chat"`: appgesprek met een ding of situatie. `"chat_name"` (bv. `"Wekker"`, `"Sporttas"`, `"Bank"`, `"Je to-dolijst"`) + `"chat"`: 4–5 berichten `{"van": "ander"|"ik", "tekst": …}`; het eerste bericht is de hook, het laatste de clou. Optioneel `"kicker"`.
+    - `"lijst"`: `"titel"` (hook, bv. `"3 soorten mensen|op maandagochtend"`) + `"items"`: precies 3, de laatste is de clou.
+    - Optioneel bij tekst/lijst: `"icon"`: `wekker`, `koffie`, `telefoon`, `kalender`, `bank`, `zon` of `wolk` (beweegt licht). Alleen als het echt bij het onderwerp past.
     Optioneel `"music": ["chill", "happy", …]` = 2–4 Engelse sfeerwoorden; bij het plaatsen krijgt een trending nummer met zo'n woord in titel/artiest voorrang. Seizoensmuziek (Sinterklaas, kerst, oud & nieuw) wordt automatisch alleen in de juiste periode gekozen.
 - `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
 - Laat `media` en `tiktok_media` weg: `render.py` vult die in. `caption_tiktok` alleen invullen als `tiktok` in config.json `true` is (nu uit: we richten ons alleen op Instagram).

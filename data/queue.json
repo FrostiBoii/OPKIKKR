@@ -524,11 +524,6 @@
       "time": "07:45",
       "type": "Mix",
       "format": "reel",
-      "lines": [
-        "Je sporttas staat|al klaar sinds oktober.",
-        "Hij wacht nog steeds|braaf bij de deur.",
-        "Eén keer gaan|is al een comeback."
-      ],
       "caption": "Eén training en je mag zeggen: ik ben terug. 💪\n\nStuur dit naar je sportmaatje dat al weken 'volgende week' zegt 👇\n\n#opkikkr #sporten #motivatie",
       "topic": "sporttas staat klaar / weer beginnen met sporten",
       "created": "2026-12-07T06:40:00",
@@ -536,6 +531,34 @@
       "media": [
         "media/20261210-0745-mix-reel/reel.mp4",
         "media/20261210-0745-mix-reel/cover.jpg"
+      ],
+      "style": "chat",
+      "chat_name": "Sporttas",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Hé. Ik sta nog steeds bij de deur."
+        },
+        {
+          "van": "ander",
+          "tekst": "Sinds oktober."
+        },
+        {
+          "van": "ik",
+          "tekst": "Volgende week echt!"
+        },
+        {
+          "van": "ander",
+          "tekst": "Dat zei je|in oktober ook."
+        },
+        {
+          "van": "ik",
+          "tekst": "...Oké. Vanavond."
+        }
+      ],
+      "music": [
+        "funny",
+        "upbeat"
       ]
     },
     {
@@ -544,11 +567,6 @@
       "time": "19:30",
       "type": "Mix",
       "format": "reel",
-      "lines": [
-        "Mijn persoonlijke|jaaroverzicht 2026:",
-        "214× op snooze gedrukt.|38× 'morgen begin ik'.",
-        "En toch elke dag opgestaan.|Top 1% doorzetter."
-      ],
       "caption": "Wat zou er in jouw jaaroverzicht staan? 👇\n\nStuur dit naar je vaste snooze-maatje.\n\n#opkikkr #jaaroverzicht #doorzetten",
       "topic": "eigen jaaroverzicht in cijfers / doorzetten",
       "trend": "Jaaroverzichten-seizoen: iedereen deelt zijn jaar in cijfers",
@@ -558,6 +576,18 @@
       "media": [
         "media/20261209-1930-mix-reel/reel.mp4",
         "media/20261209-1930-mix-reel/cover.jpg"
+      ],
+      "style": "lijst",
+      "icon": "kalender",
+      "titel": "Mijn jaaroverzicht|2026:",
+      "items": [
+        "214× op snooze gedrukt",
+        "38× 'morgen begin ik'",
+        "365× tóch opgestaan. Top 1% doorzetter."
+      ],
+      "music": [
+        "happy",
+        "upbeat"
       ]
     },
     {
@@ -579,6 +609,11 @@
       "media": [
         "media/20261211-1930-humor-reel/reel.mp4",
         "media/20261211-1930-humor-reel/cover.jpg"
+      ],
+      "icon": "bank",
+      "music": [
+        "chill",
+        "cozy"
       ]
     }
   ]

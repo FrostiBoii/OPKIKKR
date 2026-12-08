@@ -1,0 +1,215 @@
+"""Extra reelvormen in de OPKIKKR-huisstijl (beige, Poppins, oranje):
+
+  style "tekst" (standaard)  lines = 2–3 zinnen; optioneel "kicker" (bv. "POV:") en "icon"
+  style "chat"               chat_name + chat = [{"van": "ander"|"ik", "tekst": ...}, ...]
+  style "lijst"              titel + items (3 stuks); optioneel "icon"
+
+Iconen (zelf getekend, met een licht wiebeltje): wekker, koffie, telefoon, kalender, bank, zon, wolk.
+Alles blijft binnen de veilige zone van Instagram (niet onder de knoppen rechts of de caption onderin).
+"""
+import math
+from PIL import Image, ImageDraw, ImageFont
+
+WHITE = (255, 255, 255)
+CARD = (255, 255, 255)
+
+
+def mix(bg, col, a):
+    return tuple(int(bg[c] + (col[c] - bg[c]) * a) for c in range(3))
+
+
+# ---------------------------------------------------------------- iconen
+def make_icon(name, size, INK, ORANGE, BG):
+    """Tekent een eenvoudig plat icoon op 4× resolutie en schaalt terug (zachte randen)."""
+    S = size * 4
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = S // 22
+    c = S // 2
+    if name == "wekker":
+        for sx in (-1, 1):  # belletjes
+            bx = c + sx * S * 0.26
+            d.pieslice((bx - S * 0.17, S * 0.10, bx + S * 0.17, S * 0.44), 180, 360, fill=ORANGE)
+        for sx in (-1, 1):  # pootjes
+            d.line((c + sx * S * 0.22, S * 0.80, c + sx * S * 0.32, S * 0.93), fill=INK, width=lw)
+        r = S * 0.33
+        d.ellipse((c - r, S * 0.56 - r, c + r, S * 0.56 + r), fill=BG, outline=INK, width=lw)
+        d.line((c, S * 0.56, c, S * 0.56 - r * 0.62), fill=INK, width=lw)
+        d.line((c, S * 0.56, c + r * 0.45, S * 0.56 + r * 0.2), fill=ORANGE, width=lw)
+        d.ellipse((c - lw, S * 0.56 - lw, c + lw, S * 0.56 + lw), fill=INK)
+    elif name == "koffie":
+        d.rounded_rectangle((S * 0.18, S * 0.38, S * 0.70, S * 0.88), S // 14, fill=ORANGE)
+        d.ellipse((S * 0.60, S * 0.48, S * 0.86, S * 0.74), outline=ORANGE, width=lw)
+        d.rectangle((S * 0.12, S * 0.86, S * 0.78, S * 0.90), fill=INK)
+        for x in (0.32, 0.44, 0.56):  # stoom
+            pts = [(S * x + math.sin(k / 3) * S * 0.03, S * (0.32 - k * 0.022)) for k in range(10)]
+            d.line(pts, fill=INK, width=lw // 2 + 2, joint="curve")
+    elif name == "telefoon":
+        d.rounded_rectangle((S * 0.28, S * 0.08, S * 0.72, S * 0.92), S // 12, fill=INK)
+        d.rounded_rectangle((S * 0.32, S * 0.16, S * 0.68, S * 0.80), S // 30, fill=BG)
+        for k, w in enumerate((0.26, 0.20, 0.24)):
+            y = S * (0.26 + k * 0.12)
+            d.rounded_rectangle((S * 0.37, y, S * (0.37 + w), y + S * 0.06), S // 40, fill=ORANGE if k == 0 else (210, 190, 170))
+        d.ellipse((S * 0.62, S * 0.02, S * 0.80, S * 0.20), fill=ORANGE)
+    elif name == "kalender":
+        d.rounded_rectangle((S * 0.12, S * 0.18, S * 0.88, S * 0.88), S // 14, fill=BG, outline=INK, width=lw)
+        d.rounded_rectangle((S * 0.12, S * 0.18, S * 0.88, S * 0.36), S // 14, fill=ORANGE)
+        d.rectangle((S * 0.12, S * 0.30, S * 0.88, S * 0.36), fill=ORANGE)
+        for x in (0.32, 0.68):
+            d.line((S * x, S * 0.10, S * x, S * 0.26), fill=INK, width=lw)
+        for i in range(3):
+            for j in range(3):
+                x, y = S * (0.27 + i * 0.23), S * (0.48 + j * 0.13)
+                d.ellipse((x - S * 0.03, y - S * 0.03, x + S * 0.03, y + S * 0.03), fill=INK)
+        d.line((S * 0.66, S * 0.69, S * 0.80, S * 0.83), fill=ORANGE, width=lw)
+        d.line((S * 0.80, S * 0.69, S * 0.66, S * 0.83), fill=ORANGE, width=lw)
+    elif name == "bank":
+        d.rounded_rectangle((S * 0.14, S * 0.30, S * 0.86, S * 0.62), S // 12, fill=ORANGE)
+        d.rounded_rectangle((S * 0.06, S * 0.48, S * 0.94, S * 0.76), S // 14, fill=(230, 95, 0))
+        d.rounded_rectangle((S * 0.20, S * 0.50, S * 0.80, S * 0.62), S // 30, fill=ORANGE)
+        for x in (0.14, 0.86):
+            d.line((S * x, S * 0.76, S * x, S * 0.88), fill=INK, width=lw)
+    elif name == "zon":
+        r = S * 0.20
+        for k in range(8):
+            a = k * math.pi / 4
+            d.line((c + math.cos(a) * S * 0.28, c + math.sin(a) * S * 0.28,
+                    c + math.cos(a) * S * 0.42, c + math.sin(a) * S * 0.42), fill=ORANGE, width=lw)
+        d.ellipse((c - r, c - r, c + r, c + r), fill=ORANGE)
+    elif name == "wolk":
+        g = (120, 110, 105)
+        for (x, y, r) in ((0.34, 0.50, 0.17), (0.54, 0.40, 0.22), (0.70, 0.54, 0.15)):
+            d.ellipse((S * (x - r), S * (y - r), S * (x + r), S * (y + r)), fill=g)
+        d.rounded_rectangle((S * 0.17, S * 0.50, S * 0.85, S * 0.69), S // 10, fill=g)
+        for x in (0.32, 0.50, 0.68):
+            d.line((S * x, S * 0.76, S * (x - 0.04), S * 0.90), fill=ORANGE, width=lw)
+    else:
+        return None
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def paste_icon(img, icon, cx, cy, t, appear=1.0):
+    """Icoon met een rustig wiebeltje (± 6°) en een klein sprongetje bij het verschijnen."""
+    if icon is None:
+        return
+    ang = 6 * math.sin(t * 2 * math.pi / 1.6)
+    sc = 0.6 + 0.4 * min(appear, 1) + 0.08 * math.sin(min(appear, 1) * math.pi)
+    ic = icon.resize((max(1, int(icon.width * sc)), max(1, int(icon.height * sc))), Image.LANCZOS)
+    ic = ic.rotate(ang, resample=Image.BICUBIC, expand=True)
+    if appear < 1:
+        a = ic.split()[3].point(lambda v: int(v * appear))
+        ic.putalpha(a)
+    img.paste(ic, (int(cx - ic.width / 2), int(cy - ic.height / 2)), ic)
+
+
+# ---------------------------------------------------------------- chat
+def chat_frames(p, R):
+    """Geeft (frame(t), aantal_seconden) voor een appgesprek-reel. R = render-module (kleuren, fonts, helpers)."""
+    W, H = 1080, 1920
+    fm = ImageFont.truetype(R.MED, 60)
+    fb = ImageFont.truetype(R.BOLD, 46)
+    fs = ImageFont.truetype(R.MED, 32)
+    fk = ImageFont.truetype(R.BOLD, 58)
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    msgs = []
+    for m in p["chat"]:
+        lines = R.wrap(probe, m["tekst"], fm, 640)
+        w = max(probe.textlength(l, font=fm) for l in lines) + 72
+        h = len(lines) * 80 + 48
+        msgs.append(dict(ik=m.get("van") == "ik", lines=lines, w=w, h=h))
+    gap = 30
+    top, bottom = 500, H - 470
+    total = sum(m["h"] for m in msgs) + gap * (len(msgs) - 1)
+    y = top + max(0, (bottom - top - total) / 2)
+    times = [0.0]
+    for m in msgs[:-1]:
+        times.append(times[-1] + 1.1 + 0.04 * sum(len(l) for l in m["lines"]))
+    for m, t0 in zip(msgs, times):
+        m["y"], m["t"] = y, t0
+        y += m["h"] + gap
+    dur = max(12.0, times[-1] + 4.5)
+    name = R.clean(p.get("chat_name") or "")
+    kicker = R.clean(p.get("kicker") or "")
+
+    def frame(t):
+        img = Image.new("RGB", (W, H), R.BG)
+        d = ImageDraw.Draw(img)
+        if kicker:
+            d.text(((W - d.textlength(kicker, font=fk)) / 2, 230), kicker, font=fk, fill=R.ORANGE)
+        hy = 320
+        d.rounded_rectangle((70, hy, W - 70, hy + 120), 36, fill=CARD)
+        d.ellipse((100, hy + 20, 180, hy + 100), fill=R.ORANGE)
+        ini = name[:1].upper() or "?"
+        d.text((140 - d.textlength(ini, font=fb) / 2, hy + 30), ini, font=fb, fill=WHITE)
+        d.text((205, hy + 16), name, font=fb, fill=R.INK)
+        typing = any(m["t"] - 0.9 < t < m["t"] and not m["ik"] for m in msgs)
+        d.text((205, hy + 72), "typt..." if typing else "online", font=fs, fill=R.ORANGE if typing else R.SUBC)
+        for i, m in enumerate(msgs):
+            a = 1 if i == 0 else min(max((t - m["t"]) / 0.25, 0), 1)
+            if not m["ik"] and i > 0 and m["t"] - 0.9 < t < m["t"]:  # typ-bolletjes
+                by = m["y"]
+                d.rounded_rectangle((90, by, 90 + 150, by + 84), 40, fill=CARD)
+                for k in range(3):
+                    off = 8 * math.sin((t * 6) - k * 0.9)
+                    cx = 125 + k * 40
+                    d.ellipse((cx - 11, by + 42 - 11 - off, cx + 11, by + 42 + 11 - off), fill=R.SUBC)
+                continue
+            if a <= 0:
+                continue
+            last = i == len(msgs) - 1
+            fill = R.ORANGE if m["ik"] else CARD
+            tcol = WHITE if m["ik"] else (R.ORANGE if last else R.INK)
+            x = (W - 150 - m["w"]) if m["ik"] else 90
+            yy = m["y"] + (1 - a) * 24
+            d.rounded_rectangle((x, yy, x + m["w"], yy + m["h"]), 40, fill=mix(R.BG, fill, a))
+            for j, l in enumerate(m["lines"]):
+                d.text((x + 36, yy + 18 + j * 80), l, font=fm, fill=mix(fill if a < 1 else fill, tcol, a))
+        R.put_logo(img, 260, H - 300)
+        return img
+
+    return frame, dur
+
+
+# ---------------------------------------------------------------- lijst
+def list_frames(p, R, icon=None):
+    W, H = 1080, 1920
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    ft, tl = R.fit(probe, p["titel"], 84, 880, 3)
+    fi = ImageFont.truetype(R.BOLD, 60)
+    fn = ImageFont.truetype(R.BOLD, 50)
+    items = [R.wrap(probe, it, fi, 720) for it in p["items"]]
+    lht, lhi = int(ft.size * 1.22), 78
+    ih = [max(len(ls) * lhi, 96) for ls in items]
+    icon_h = 300 if icon else 0
+    block = icon_h + len(tl) * lht + 70 + sum(ih) + 44 * (len(items) - 1)
+    y0 = max(300, (H - block) / 2 - 60)
+    step = 2.6
+    times = [1.0 + i * step for i in range(len(items))]
+    dur = max(12.0, times[-1] + 4.5)
+
+    def frame(t):
+        img = Image.new("RGB", (W, H), R.BG)
+        d = ImageDraw.Draw(img)
+        y = y0
+        if icon:
+            paste_icon(img, icon, W / 2, y + 120, t)
+            y += icon_h
+        y = R.center(d, tl, ft, y, R.INK, lht, W)
+        d.rounded_rectangle(((W - 120) / 2, y + 18, (W + 120) / 2, y + 30), 6, fill=R.ORANGE)
+        y += 70
+        for i, (ls, t0) in enumerate(zip(items, times)):
+            a = min(max((t - t0) / 0.4, 0), 1)
+            if a > 0:
+                last = i == len(items) - 1
+                yy = y + (1 - a) * 26
+                d.ellipse((90, yy, 186, yy + 96), fill=mix(R.BG, R.ORANGE, a))
+                num = str(i + 1)
+                d.text((138 - d.textlength(num, font=fn) / 2, yy + 14), num, font=fn, fill=mix(R.BG, WHITE, a))
+                col = R.ORANGE if last else R.INK
+                for j, l in enumerate(ls):
+                    d.text((220, yy + 8 + j * lhi), l, font=fi, fill=mix(R.BG, col, a))
+            y += ih[i] + 44
+        R.put_logo(img, 260, H - 300)
+        return img
+
+    return frame, dur

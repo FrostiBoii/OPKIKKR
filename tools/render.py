@@ -13,6 +13,8 @@ Plus voor elke post een TikTok-video (tiktok.mp4; bij reels is dat reel.mp4) in 
 import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from reel_styles import chat_frames, list_frames, make_icon, paste_icon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "data", "queue.json")
@@ -99,12 +101,16 @@ def card(main, sub="", label=None, W=1080, H=1350):
     return img
 
 
-def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
+def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=None, icon=None):
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
-    fonts = [fit(probe, t, 92 if i < len(lines) - 1 else 100, 900, 3) for i, t in enumerate(lines)]
+    fonts = [fit(probe, t, 92 if i < len(lines) - 1 else 100, 880, 3) for i, t in enumerate(lines)]
     gap = 70
     heights = [len(ls) * int(f.size * 1.24) for f, ls in fonts]
-    y0 = (H - (sum(heights) + gap * (len(lines) - 1))) / 2 - 80
+    icon_img = make_icon(icon, 260, INK, ORANGE, BG) if icon else None
+    extra = (300 if icon_img else 0) + (110 if kicker else 0)
+    y0 = (H - (sum(heights) + gap * (len(lines) - 1) + extra)) / 2 - 80 + extra
+    fk = ImageFont.truetype(BOLD, 62)
+    kicker = clean(kicker) if kicker else None
     # langere reels (± 13–14 s): meer leestijd en een rustig einde, zodat muziek niet abrupt afkapt
     step, fade = 3.0, 0.6
     n = int(max(13.0, step * len(lines) + 4.5) * fps)
@@ -113,6 +119,10 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
         y = y0
+        if kicker:
+            d.text(((W - d.textlength(kicker, font=fk)) / 2, y0 - 110), kicker, font=fk, fill=ORANGE)
+        if icon_img:
+            paste_icon(img, icon_img, W / 2, y0 - (110 if kicker else 0) - 170, t)
         for i, (f, ls) in enumerate(fonts):
             # de eerste zin (de hook) staat er meteen vanaf het eerste beeld
             a = 1 if i == 0 else min(max((t - i * step) / fade, 0), 1)
@@ -123,17 +133,30 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True):
                 for j, l in enumerate(ls):
                     d.text(((W - d.textlength(l, font=f)) / 2, y + (1 - a) * 30 + j * lh), l, font=f, fill=col)
             y += heights[i] + gap
-        put_logo(img, 320, H - 330)
-        # rustige inzoom (1,00 → 1,05) zodat het beeld leeft en niet als een stilstaand plaatje voelt
-        z = 1 + 0.05 * min(t / (n / fps), 1)
+        put_logo(img, 260, H - 300)
+        return img
+
+    return video(frame, n / fps, outdir, name, cover, fps)
+
+
+def zoomed(frame, dur, W=1080, H=1920):
+    """Rustige inzoom (1,00 → 1,05) zodat het beeld leeft en niet als een stilstaand plaatje voelt."""
+    def f(t):
+        img = frame(t)
+        z = 1 + 0.05 * min(t / dur, 1)
         if z > 1.001:
             zw, zh = int(W * z), int(H * z)
             img = img.resize((zw, zh), Image.BICUBIC).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         return img
+    return f
 
-    encode(frame, n, fps, os.path.join(outdir, name + ".mp4"))
+
+def video(frame, dur, outdir, name="reel", cover=True, fps=30):
+    f = zoomed(frame, dur)
+    n = int(dur * fps)
+    encode(f, n, fps, os.path.join(outdir, name + ".mp4"))
     if cover:
-        frame(n / fps).save(os.path.join(outdir, "cover.jpg"), quality=92)
+        f(dur).save(os.path.join(outdir, "cover.jpg"), quality=92)
         return [name + ".mp4", "cover.jpg"]
     return [name + ".mp4"]
 
@@ -218,7 +241,17 @@ def render_post(p):
             card(s["main"], s.get("sub", ""), s.get("label")).save(os.path.join(outdir, f"{i}.jpg"), quality=92)
             files.append(f"{i}.jpg")
     elif fmt == "reel":
-        files = reel(p["lines"], outdir)
+        style = p.get("style", "tekst")
+        R = sys.modules[__name__]
+        if style == "chat":
+            fr, dur = chat_frames(p, R)
+            files = video(fr, dur, outdir)
+        elif style == "lijst":
+            icon = make_icon(p["icon"], 240, INK, ORANGE, BG) if p.get("icon") else None
+            fr, dur = list_frames(p, R, icon)
+            files = video(fr, dur, outdir)
+        else:
+            files = reel(p["lines"], outdir, kicker=p.get("kicker"), icon=p.get("icon"))
     else:
         raise ValueError(f"onbekend formaat {fmt}")
     return [f"media/{p['id']}/{f}" for f in files]

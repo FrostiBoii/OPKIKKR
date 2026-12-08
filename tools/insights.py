@@ -9,6 +9,7 @@ from common import IGError, ig, ig_user, load, now, published, save
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 METRICS = ["reach", "views", "likes", "comments", "shares", "saved", "total_interactions", "follows", "profile_visits"]
+REEL_METRICS = ["ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "reels_skip_rate"]  # kijktijd in ms, skip-rate in %
 MAX_AGE_DAYS = 30
 
 
@@ -42,7 +43,7 @@ def main():
                "format": p["format"], "date": (pub.get("slot") or f"{p.get('date')} {p.get('time')}")[:10],
                "time": (pub.get("slot") or f"{p.get('date')} {p.get('time')}")[11:16], "reserve": bool(p.get("reserve")),
                "age_hours": round(age.total_seconds() / 3600, 1), "updated": t.isoformat(timespec="seconds")}
-        for m in METRICS:
+        for m in METRICS + (REEL_METRICS if p["format"] == "reel" else []):
             try:
                 r = ig("GET", f"{pub['media_id']}/insights", TOKEN, metric=m)
                 row[m] = r["data"][0]["values"][0]["value"] if r.get("data") else None

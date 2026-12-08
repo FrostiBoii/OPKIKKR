@@ -4,12 +4,36 @@
 Gebruik: python3 tools/analyse.py           (overzicht)
          python3 tools/analyse.py --texts   (alle eerdere teksten, om herhaling te voorkomen)
 """
+import subprocess
 import datetime as dt, json, sys
 from collections import defaultdict
 import glob, os
 from common import CONFIG, DATA, DAYS, ROOT, auto_approve, decision, load, now, published, scheduled, slots_for
 
 W = CONFIG.get("score_weights", {"likes": 1, "comments": 2, "shares": 3, "saved": 2, "follows": 5})
+
+
+def video_seconds(p):
+    for m in p.get("media") or []:
+        if m.endswith(".mp4"):
+            try:
+                out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                      os.path.join(ROOT, "docs", m)], capture_output=True, text=True).stdout
+                return float(out.strip())
+            except Exception:
+                return None
+
+
+def reel_watch(p, s):
+    """Kijktijd van een reel: gemiddeld aantal seconden en welk deel van de video dat is."""
+    if p["format"] != "reel":
+        return {}
+    avg = s.get("ig_reels_avg_watch_time")
+    out = {"kijktijd_sec": round(avg / 1000, 1) if avg else None, "skip_rate_pct": s.get("reels_skip_rate")}
+    dur = video_seconds(p)
+    if avg and dur:
+        out["uitgekeken_pct"] = round(min(avg / 1000 / dur, 1) * 100)
+    return out
 
 
 def score(s):
@@ -73,6 +97,8 @@ def main():
                              tekst=text_of(p).replace("|", " "), uren_online=s.get("age_hours"),
                              reach=s.get("reach"), likes=s.get("likes"), comments=s.get("comments"),
                              shares=s.get("shares"), saved=s.get("saved"), follows=s.get("follows"),
+                             stijl=(p.get("style") or "tekst") if p["format"] == "reel" else None,
+                             **reel_watch(p, s),
                              score=round(score(s), 4) if score(s) is not None else None))
     out["posts_met_cijfers"] = sorted(rows, key=lambda r: r["score"] or 0, reverse=True)
 
@@ -89,6 +115,17 @@ def main():
     out["per_type_en_formaat"] = group(lambda r: f"{r['type']} + {r['format']}")
     out["per_tijdslot"] = group(lambda r: r["slot"])
     out["per_trend"] = group(lambda r: "met trend" if r.get("trend") else "zonder trend")
+    # reels per vorm (tekst / chat / lijst), met gemiddelde kijktijd: zegt of de opening pakt
+    rs = defaultdict(list)
+    for r in mature:
+        if r["format"] == "reel":
+            rs[r.get("stijl") or "tekst"].append(r)
+    def avg(v, k):
+        xs = [x[k] for x in v if x.get(k) is not None]
+        return round(sum(xs) / len(xs), 1) if xs else None
+    out["per_reelvorm"] = {k: {"posts": len(v), "gem_bereik": avg(v, "reach"), "gem_kijktijd_sec": avg(v, "kijktijd_sec"),
+                               "gem_uitgekeken_pct": avg(v, "uitgekeken_pct"), "gem_score": avg(v, "score")}
+                           for k, v in rs.items()}
     need = CONFIG.get("min_mature_posts", 10)
     out["let_op"] = (f"{len(mature)} posts zijn >= 24 uur online en tellen mee in de groepen; jongere posts nog niet. "
                      + ("Genoeg data om bij te sturen." if len(mature) >= need else f"Nog geen conclusies trekken (minimaal {need} nodig)."))
