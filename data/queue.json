@@ -498,8 +498,8 @@
     },
     {
       "id": "20261209-1930-humor-reel",
-      "date": "2026-12-09",
-      "time": "19:30",
+      "date": null,
+      "time": null,
       "type": "Humor",
       "format": "reel",
       "lines": [
@@ -514,7 +514,9 @@
       "media": [
         "media/20261209-1930-humor-reel/reel.mp4",
         "media/20261209-1930-humor-reel/cover.jpg"
-      ]
+      ],
+      "retired": true,
+      "replaced_by": "20261211-1930-humor-reel"
     },
     {
       "id": "20261210-0745-mix-reel",
@@ -534,6 +536,49 @@
       "media": [
         "media/20261210-0745-mix-reel/reel.mp4",
         "media/20261210-0745-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261209-1930-mix-reel",
+      "date": "2026-12-09",
+      "time": "19:30",
+      "type": "Mix",
+      "format": "reel",
+      "lines": [
+        "Mijn persoonlijke|jaaroverzicht 2026:",
+        "214× op snooze gedrukt.|38× 'morgen begin ik'.",
+        "En toch elke dag opgestaan.|Top 1% doorzetter."
+      ],
+      "caption": "Wat zou er in jouw jaaroverzicht staan? 👇\n\nStuur dit naar je vaste snooze-maatje.\n\n#opkikkr #jaaroverzicht #doorzetten",
+      "topic": "eigen jaaroverzicht in cijfers / doorzetten",
+      "trend": "Jaaroverzichten-seizoen: iedereen deelt zijn jaar in cijfers",
+      "replaces": "20261209-1930-humor-reel",
+      "created": "2026-12-08T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261209-1930-mix-reel/reel.mp4",
+        "media/20261209-1930-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261211-1930-humor-reel",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "lines": [
+        "Mijn decemberagenda|zit propvol.",
+        "Kerstdiner, verjaardag,|nóg een kerstdiner.",
+        "Mijn bank heeft me|als vermist opgegeven."
+      ],
+      "caption": "Hoeveel avonden ben jij deze maand nog gewoon thuis? 🛋️\n\nStuur dit naar die vriend die overal ja op zegt 👇\n\n#opkikkr #december #herkenbaar",
+      "topic": "volle decemberagenda / nooit thuis",
+      "created": "2026-12-08T06:40:00",
+      "source": "ai",
+      "moved_from": "20261209-1930-humor-reel",
+      "media": [
+        "media/20261211-1930-humor-reel/reel.mp4",
+        "media/20261211-1930-humor-reel/cover.jpg"
       ]
     }
   ]
