@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-08T05:59:20+01:00",
+  "updated": "2026-12-08T06:24:23+01:00",
   "accounts": {
     "rumag": {
       "ok": true,
-      "followers": 1083774,
+      "followers": 1083775,
       "media_count": 14771,
       "median_engagement": 0.00057,
       "posts": [
         {
           "caption": "Tag iemand die altijd de eieren onderin legt.\n\nDit tegeltje shop je via de link in bio.",
-          "likes": 459,
+          "likes": 473,
           "comments": 8,
           "type": "FEED",
           "timestamp": "2026-12-07T21:00:31+0000",
           "permalink": "https://www.instagram.com/p/DgqWF6ujtP7/",
-          "engagement": 0.00043,
-          "x_gemiddeld": 0.75
+          "engagement": 0.00044,
+          "x_gemiddeld": 0.77
         },
         {
           "caption": "Sommige tradities blijven in de familie.\n\nDeze sweater shop je via de link in bio.",
-          "likes": 302,
+          "likes": 306,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-07T19:00:22+0000",
@@ -29,7 +29,7 @@
         },
         {
           "caption": "Tag die vriendin die dit na elk weekend is.\n\nDit spel shop je via de link in bio.",
-          "likes": 235,
+          "likes": 236,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-07T17:00:31+0000",
@@ -39,7 +39,7 @@
         },
         {
           "caption": "Klopt het of klopt het?\n\nDeze sweater shop je via de link in bio.",
-          "likes": 1383,
+          "likes": 1388,
           "comments": 35,
           "type": "FEED",
           "timestamp": "2026-12-07T14:00:22+0000",
@@ -69,7 +69,7 @@
         },
         {
           "caption": "Wie wint er bij jou?\n\nDeze kerstkaarten shop je via de link in bio.",
-          "likes": 884,
+          "likes": 887,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-07T08:00:22+0000",
@@ -79,7 +79,7 @@
         },
         {
           "caption": "Tag je persoon die je gek maakt.\n\nDit tegeltje shop je via de link in bio.",
-          "likes": 1017,
+          "likes": 1021,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-07T06:00:22+0000",
@@ -109,13 +109,13 @@
         },
         {
           "caption": "Tag iemand die precies zo naar je luistert.\n\nDeze hoodie shop je via de link in bio.",
-          "likes": 1030,
+          "likes": 1031,
           "comments": 5,
           "type": "FEED",
           "timestamp": "2026-12-06T17:00:21+0000",
           "permalink": "https://www.instagram.com/p/DgnVz8KjOkj/",
-          "engagement": 0.00095,
-          "x_gemiddeld": 1.67
+          "engagement": 0.00096,
+          "x_gemiddeld": 1.68
         },
         {
           "caption": "Tag iemand die dit zegt.\n\nDeze ballon shop je via de link in bio.",
@@ -129,17 +129,17 @@
         },
         {
           "caption": "We kennen er allemaal een.\n\nDeze deurmat shop je via de link in bio.",
-          "likes": 572,
+          "likes": 573,
           "comments": 29,
           "type": "FEED",
           "timestamp": "2026-12-06T12:00:25+0000",
           "permalink": "https://www.instagram.com/p/DgmzfLnEqQ0/",
-          "engagement": 0.00055,
-          "x_gemiddeld": 0.96
+          "engagement": 0.00056,
+          "x_gemiddeld": 0.98
         },
         {
           "caption": "Een succesvolle dag, zeg ik.\n\nDit schort shop je via de link in bio.",
-          "likes": 404,
+          "likes": 405,
           "comments": 3,
           "type": "FEED",
           "timestamp": "2026-12-06T10:00:28+0000",
@@ -149,7 +149,7 @@
         },
         {
           "caption": "Tag iemand die nog steeds in maanden telt.\n\nDit rompertje shop je via de link in bio.",
-          "likes": 3648,
+          "likes": 3650,
           "comments": 48,
           "type": "FEED",
           "timestamp": "2026-12-06T08:00:21+0000",
@@ -159,13 +159,13 @@
         },
         {
           "caption": "Mexico of Frankrijk dichter bij Spanje? Zo hadden we vroeger allemaal onze favoriete vak op school. De 1 is een kei in Engels, de ander heeft een wiskundeknobbel en nog een ander kan iedere plek aanwijzen op de wereldbol🌎 … #straatinterview #raadsel #grappig #humor #lachen",
-          "likes": 3381,
+          "likes": 3382,
           "comments": 363,
           "type": "REELS",
           "timestamp": "2026-12-06T07:26:19+0000",
           "permalink": "https://www.instagram.com/reel/DgmTWoMgmPi/",
-          "engagement": 0.00345,
-          "x_gemiddeld": 6.05
+          "engagement": 0.00346,
+          "x_gemiddeld": 6.07
         },
         {
           "caption": "Tag iemand die dit ook af en toe doet.\n\nDeze mok shop je via de link in bio.",
@@ -179,7 +179,7 @@
         },
         {
           "caption": "Eerlijk is eerlijk, honger wint het van alles. Tag iemand die dit ook doet.\n\nDeze hoodie shop je via de link in bio.",
-          "likes": 588,
+          "likes": 590,
           "comments": 11,
           "type": "FEED",
           "timestamp": "2026-12-05T21:00:24+0000",
@@ -189,7 +189,7 @@
         },
         {
           "caption": "Antwoord maar gewoon: goed, hoor.\n\nDeze deurmat shop je via de link in bio.",
-          "likes": 1519,
+          "likes": 1520,
           "comments": 6,
           "type": "FEED",
           "timestamp": "2026-12-05T19:00:22+0000",
@@ -229,7 +229,7 @@
         },
         {
           "caption": "Tag iemand die dit weet uit ervaring.\n\nDeze hoodie shop je via de link in bio.",
-          "likes": 666,
+          "likes": 667,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-05T10:00:26+0000",
@@ -239,7 +239,7 @@
         },
         {
           "caption": "De gasten komen om 15:00. Het huis is sinds donderdag klaar.\n\nDeze draagtas shop je via de link in bio.",
-          "likes": 740,
+          "likes": 741,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-05T08:00:28+0000",
@@ -261,43 +261,43 @@
     },
     "dumpert": {
       "ok": true,
-      "followers": 2942218,
+      "followers": 2942216,
       "media_count": 8033,
       "median_engagement": 0.00276,
       "posts": [
         {
           "caption": "Boompje omzagen gaat fout! Wie wil er een boomhut maken, kinders?",
-          "likes": 2173,
-          "comments": 22,
+          "likes": 2231,
+          "comments": 23,
           "type": "REELS",
           "timestamp": "2026-12-07T20:15:45+0000",
           "permalink": "https://www.instagram.com/reel/DgqQ8HgASVO/",
-          "engagement": 0.00075,
-          "x_gemiddeld": 0.27
+          "engagement": 0.00077,
+          "x_gemiddeld": 0.28
         },
         {
           "caption": "Frustratie kwijt in de horeca... mag wat kosten! (PS Nieuwe medewerkers gezocht!)",
-          "likes": 10924,
+          "likes": 10953,
           "comments": 44,
           "type": "REELS",
           "timestamp": "2026-12-07T16:13:21+0000",
           "permalink": "https://www.instagram.com/reel/Dgp1MRQj3Vl/",
-          "engagement": 0.00373,
-          "x_gemiddeld": 1.35
+          "engagement": 0.00374,
+          "x_gemiddeld": 1.36
         },
         {
           "caption": "Was weer een mooi weekend! Nu hoofdpijn",
-          "likes": 5836,
+          "likes": 5849,
           "comments": 87,
           "type": "REELS",
           "timestamp": "2026-12-07T09:44:58+0000",
           "permalink": "https://www.instagram.com/reel/DgpIw9JMmvd/",
-          "engagement": 0.00201,
+          "engagement": 0.00202,
           "x_gemiddeld": 0.73
         },
         {
           "caption": "Hier geen vuurwerk!",
-          "likes": 17355,
+          "likes": 17363,
           "comments": 440,
           "type": "FEED",
           "timestamp": "2026-12-06T18:48:40+0000",
@@ -307,7 +307,7 @@
         },
         {
           "caption": "Nederlandse mariniers in Noorwegen vieren ook sinterklaas",
-          "likes": 22667,
+          "likes": 22668,
           "comments": 112,
           "type": "REELS",
           "timestamp": "2026-12-06T09:38:34+0000",
@@ -317,28 +317,28 @@
         },
         {
           "caption": "Iets klopt er niet in de meterkast....",
-          "likes": 17811,
+          "likes": 17819,
           "comments": 413,
           "type": "REELS",
           "timestamp": "2026-12-06T07:39:11+0000",
           "permalink": "https://www.instagram.com/reel/DgmVkDYjKla/",
-          "engagement": 0.00619,
-          "x_gemiddeld": 2.24
+          "engagement": 0.0062,
+          "x_gemiddeld": 2.25
         },
         {
           "caption": "Daar wordt aan de deur geklopt, HARD geklopt, iets te hard geklopt.... #kloppiet #ramenzetterpiet",
-          "likes": 7629,
+          "likes": 7631,
           "comments": 93,
           "type": "REELS",
           "timestamp": "2026-12-05T19:39:43+0000",
           "permalink": "https://www.instagram.com/reel/DglDOAUHC2R/",
-          "engagement": 0.00262,
+          "engagement": 0.00263,
           "x_gemiddeld": 0.95
         },
         {
           "caption": "GLS bezorger heeft hele slechte ochtend",
-          "likes": 8802,
-          "comments": 162,
+          "likes": 8807,
+          "comments": 163,
           "type": "REELS",
           "timestamp": "2026-12-05T14:06:01+0000",
           "permalink": "https://www.instagram.com/reel/DgkdBz2DtbG/",
@@ -347,7 +347,7 @@
         },
         {
           "caption": "Hoe moeten ze nou naar School?",
-          "likes": 11327,
+          "likes": 11328,
           "comments": 896,
           "type": "FEED",
           "timestamp": "2026-12-05T10:46:05+0000",
@@ -357,7 +357,7 @@
         },
         {
           "caption": "Hoe goed kent planner Stan zijn chauffeur Anne? Gina test zijn kennis in de grote \"Hoe goed ken jij jouw chauffeur\"-quiz! | ad #tempoteam #quiz #maakwerkvanwerkplezier",
-          "likes": 2844,
+          "likes": 2845,
           "comments": 26,
           "type": "REELS",
           "timestamp": "2026-12-04T15:05:06+0000",
@@ -367,7 +367,7 @@
         },
         {
           "caption": "De trap af met de elegantie van een prinses.",
-          "likes": 6927,
+          "likes": 6928,
           "comments": 108,
           "type": "REELS",
           "timestamp": "2026-12-04T11:31:12+0000",
@@ -407,7 +407,7 @@
         },
         {
           "caption": "Paardon, meneer, is dit toevallig een Mustang? ?Zou vervelend zijn als er iets mee zou gebeuren.....",
-          "likes": 7380,
+          "likes": 7381,
           "comments": 180,
           "type": "REELS",
           "timestamp": "2026-12-03T08:29:42+0000",
@@ -417,7 +417,7 @@
         },
         {
           "caption": "Goaltje van de week",
-          "likes": 10451,
+          "likes": 10454,
           "comments": 43,
           "type": "REELS",
           "timestamp": "2026-12-02T20:37:53+0000",
@@ -427,7 +427,7 @@
         },
         {
           "caption": "En welke voetbalcub is het?",
-          "likes": 23096,
+          "likes": 23099,
           "comments": 390,
           "type": "REELS",
           "timestamp": "2026-12-02T19:03:20+0000",
@@ -437,7 +437,7 @@
         },
         {
           "caption": "Pats! Tijd voor een nieuwe DUMPERTREETEN met kevin_hazeleger94 sjoerdjanssen en renevanleeuwen !! #linkinbioo",
-          "likes": 7576,
+          "likes": 7577,
           "comments": 75,
           "type": "REELS",
           "timestamp": "2026-12-02T16:04:07+0000",
@@ -447,7 +447,7 @@
         },
         {
           "caption": "Steigertje moet weer plat, zeg je? Ajeto, komt voor de bakker!",
-          "likes": 19139,
+          "likes": 19140,
           "comments": 743,
           "type": "REELS",
           "timestamp": "2026-12-02T14:26:32+0000",
@@ -467,7 +467,7 @@
         },
         {
           "caption": "De Haagse Sint heb spaceciaâhlu Pépâhnootûh",
-          "likes": 3560,
+          "likes": 3561,
           "comments": 40,
           "type": "REELS",
           "timestamp": "2026-12-01T20:32:18+0000",
@@ -477,7 +477,7 @@
         },
         {
           "caption": "Oh das nie best nie…",
-          "likes": 4316,
+          "likes": 4317,
           "comments": 19,
           "type": "REELS",
           "timestamp": "2026-12-01T13:48:48+0000",
@@ -487,7 +487,7 @@
         },
         {
           "caption": "Die staat straks mooi in de woonkamer..",
-          "likes": 10538,
+          "likes": 10539,
           "comments": 178,
           "type": "REELS",
           "timestamp": "2026-12-01T08:05:49+0000",
@@ -497,7 +497,7 @@
         },
         {
           "caption": "Wedstrijdje! Wie zakt als eerste door het ijs?",
-          "likes": 6524,
+          "likes": 6526,
           "comments": 121,
           "type": "REELS",
           "timestamp": "2026-11-30T14:38:52+0000",
@@ -507,7 +507,7 @@
         },
         {
           "caption": "Sorry, no speak Inglish! Fransoos rijdt schade en smeert ‘m..",
-          "likes": 13250,
+          "likes": 13253,
           "comments": 255,
           "type": "REELS",
           "timestamp": "2026-11-30T09:30:45+0000",
@@ -519,19 +519,19 @@
     },
     "motivatiekoning": {
       "ok": true,
-      "followers": 201233,
+      "followers": 201232,
       "media_count": 4108,
       "median_engagement": 0.00193,
       "posts": [
         {
           "caption": "Eurostat zette per land het aantal scheidingen naast het aantal huwelijken in hetzelfde jaar. In Nederland waren er in 2024 op elke 100 huwelijken 37 scheidingen.\n\nIn Finland en Litouwen ligt dat boven de 55. Het laagst is het in Roemenië en Malta, met ongeveer 20 scheidingen op 100 huwelijken. Swipe voor de hele lijst.",
-          "likes": 307,
+          "likes": 313,
           "comments": 6,
           "type": "FEED",
           "timestamp": "2026-12-07T18:55:02+0000",
           "permalink": "https://www.instagram.com/p/DgqH1mfCJQV/",
-          "engagement": 0.00156,
-          "x_gemiddeld": 0.81
+          "engagement": 0.00159,
+          "x_gemiddeld": 0.82
         },
         {
           "caption": "Drie studenten in New York kochten in 2014 voor $20 een oude bank bij een kringloopwinkel. In de kussens vonden ze enveloppen met in totaal $40.800.\n\nOp een bankafschrift stond een naam. Het geld bleek van een weduwe van 91 die banken niet vertrouwde. De studenten brachten alles terug en kregen $1000 als bedankje.",
@@ -585,13 +585,13 @@
         },
         {
           "caption": "Eurostat telt per land hoeveel mensen in een woning wonen met te weinig kamers voor het aantal bewoners. In Roemenië en Letland is dat bijna 40 procent.\n\nNederland staat met 4,1 procent onderaan: nergens in Europa wonen mensen zo zelden te krap. Dat zegt alleen niets over hoe moeilijk het is om aan een woning te komen. De hele lijst staat op de volgende slide.\n\nBron: Eurostat (2025)",
-          "likes": 253,
+          "likes": 254,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-04T16:45:01+0000",
           "permalink": "https://www.instagram.com/p/DgiKimkCK4b/",
-          "engagement": 0.0013,
-          "x_gemiddeld": 0.67
+          "engagement": 0.00131,
+          "x_gemiddeld": 0.68
         },
         {
           "caption": "Met de regeling Our Living Islands krijg je in Ierland tot €84.000 subsidie als je een vervallen huis op een van de eilanden voor de kust opknapt en er gaat wonen. Voor een leegstaand huis is het tot €60.000.\n\nHet huis moet minstens twee jaar leeg staan en je moet er echt wonen of het verhuren. Toch kwamen er in de eerste twee jaar maar zo’n 35 aanvragen binnen. Aanvragen kan tot 2033.",
@@ -605,7 +605,7 @@
         },
         {
           "caption": "Nederlanders worden gemiddeld 81,9 jaar, maar leven daarvan maar 59,5 jaar zonder beperkingen door hun gezondheid. Dat is een van de laagste cijfers van Europa en bijna 6 jaar onder het Europese gemiddelde van 65,2.\n\nItalianen leven het langst gezond: 73,4 jaar. Het cijfer is gebaseerd op hoe mensen zelf hun gezondheid ervaren, dus ook op wat ze zelf een beperking vinden.\n\nBron: Eurostat (2024)",
-          "likes": 341,
+          "likes": 342,
           "comments": 5,
           "type": "FEED",
           "timestamp": "2026-12-03T15:24:47+0000",
@@ -725,13 +725,13 @@
         },
         {
           "caption": "John de Mol heeft zijn Falcon 7X privéjet verkocht, bevestigt luchtvaartjournalist Menno Swart aan Quote. Nieuw kostte zo’n toestel $52 miljoen (€45 miljoen). Vergelijkbare jets uit die tijd gaan nu voor ongeveer $25 miljoen weg.\n\nDe Mol kocht hem in 2015 nieuw en vloog er ruim tien jaar mee. Voor welke prijs en aan wie hij is verkocht, is niet bekend. Quote schat zijn vermogen op €2,1 miljard.\n\nB",
-          "likes": 838,
+          "likes": 839,
           "comments": 10,
           "type": "FEED",
           "timestamp": "2026-11-28T09:41:38+0000",
           "permalink": "https://www.instagram.com/p/DgR9OAPoo1T/",
-          "engagement": 0.00421,
-          "x_gemiddeld": 2.18
+          "engagement": 0.00422,
+          "x_gemiddeld": 2.19
         },
         {
           "caption": "Onderzoekers van UC Berkeley gaven kleuters en studenten een doosje dat licht en muziek gaf als je de juiste blokjes erop zette. Ze lieten zien hoe het werkte en vroegen iedereen het zelf uit te zoeken. De kinderen probeerden gewoon iets nieuws, de studenten hielden vast aan de regel die het meest voor de hand lag.\n\nIn een vervolgonderzoek uit 2017 lukte het 92 procent van de kinderen van 4, 56 pr",
@@ -783,23 +783,23 @@
       "posts": [
         {
           "caption": "",
-          "likes": 572,
+          "likes": 579,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-07T18:06:51+0000",
           "permalink": "https://www.instagram.com/p/DgqCDpYDBdk/",
-          "engagement": 0.00276,
+          "engagement": 0.00279,
           "x_gemiddeld": 0.69
         },
         {
           "caption": "",
-          "likes": 880,
+          "likes": 882,
           "comments": 7,
           "type": "FEED",
           "timestamp": "2026-12-07T06:01:18+0000",
           "permalink": "https://www.instagram.com/p/DgovIv0DS8g/",
-          "engagement": 0.00424,
-          "x_gemiddeld": 1.05
+          "engagement": 0.00425,
+          "x_gemiddeld": 1.06
         },
         {
           "caption": "",
@@ -813,7 +813,7 @@
         },
         {
           "caption": "",
-          "likes": 1161,
+          "likes": 1162,
           "comments": 13,
           "type": "FEED",
           "timestamp": "2026-12-06T08:03:22+0000",
@@ -833,7 +833,7 @@
         },
         {
           "caption": "",
-          "likes": 722,
+          "likes": 723,
           "comments": 7,
           "type": "FEED",
           "timestamp": "2026-12-05T08:03:16+0000",
@@ -853,12 +853,12 @@
         },
         {
           "caption": "",
-          "likes": 736,
+          "likes": 737,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-04T06:03:36+0000",
           "permalink": "https://www.instagram.com/p/DghA6fHjfUz/",
-          "engagement": 0.00356,
+          "engagement": 0.00357,
           "x_gemiddeld": 0.89
         },
         {
@@ -1295,18 +1295,18 @@
   "top_recent": [
     {
       "caption": "Mexico of Frankrijk dichter bij Spanje? Zo hadden we vroeger allemaal onze favoriete vak op school. De 1 is een kei in Engels, de ander heeft een wiskundeknobbel en nog een ander kan iedere plek aanwijzen op de wereldbol🌎 … #straatinterview #raadsel #grappig #humor #lachen",
-      "likes": 3381,
+      "likes": 3382,
       "comments": 363,
       "type": "REELS",
       "timestamp": "2026-12-06T07:26:19+0000",
       "permalink": "https://www.instagram.com/reel/DgmTWoMgmPi/",
-      "engagement": 0.00345,
-      "x_gemiddeld": 6.05,
+      "engagement": 0.00346,
+      "x_gemiddeld": 6.07,
       "account": "rumag"
     },
     {
       "caption": "Tag iemand die nog steeds in maanden telt.\n\nDit rompertje shop je via de link in bio.",
-      "likes": 3648,
+      "likes": 3650,
       "comments": 48,
       "type": "FEED",
       "timestamp": "2026-12-06T08:00:21+0000",
@@ -1339,7 +1339,7 @@
     },
     {
       "caption": "En welke voetbalcub is het?",
-      "likes": 23096,
+      "likes": 23099,
       "comments": 390,
       "type": "REELS",
       "timestamp": "2026-12-02T19:03:20+0000",
@@ -1350,7 +1350,7 @@
     },
     {
       "caption": "Nederlandse mariniers in Noorwegen vieren ook sinterklaas",
-      "likes": 22667,
+      "likes": 22668,
       "comments": 112,
       "type": "REELS",
       "timestamp": "2026-12-06T09:38:34+0000",
@@ -1361,7 +1361,7 @@
     },
     {
       "caption": "Antwoord maar gewoon: goed, hoor.\n\nDeze deurmat shop je via de link in bio.",
-      "likes": 1519,
+      "likes": 1520,
       "comments": 6,
       "type": "FEED",
       "timestamp": "2026-12-05T19:00:22+0000",
@@ -1372,7 +1372,7 @@
     },
     {
       "caption": "Steigertje moet weer plat, zeg je? Ajeto, komt voor de bakker!",
-      "likes": 19139,
+      "likes": 19140,
       "comments": 743,
       "type": "REELS",
       "timestamp": "2026-12-02T14:26:32+0000",
@@ -1383,7 +1383,7 @@
     },
     {
       "caption": "Klopt het of klopt het?\n\nDeze sweater shop je via de link in bio.",
-      "likes": 1383,
+      "likes": 1388,
       "comments": 35,
       "type": "FEED",
       "timestamp": "2026-12-07T14:00:22+0000",
@@ -1394,18 +1394,18 @@
     },
     {
       "caption": "Iets klopt er niet in de meterkast....",
-      "likes": 17811,
+      "likes": 17819,
       "comments": 413,
       "type": "REELS",
       "timestamp": "2026-12-06T07:39:11+0000",
       "permalink": "https://www.instagram.com/reel/DgmVkDYjKla/",
-      "engagement": 0.00619,
-      "x_gemiddeld": 2.24,
+      "engagement": 0.0062,
+      "x_gemiddeld": 2.25,
       "account": "dumpert"
     },
     {
       "caption": "Hier geen vuurwerk!",
-      "likes": 17355,
+      "likes": 17363,
       "comments": 440,
       "type": "FEED",
       "timestamp": "2026-12-06T18:48:40+0000",
@@ -1416,13 +1416,13 @@
     },
     {
       "caption": "John de Mol heeft zijn Falcon 7X privéjet verkocht, bevestigt luchtvaartjournalist Menno Swart aan Quote. Nieuw kostte zo’n toestel $52 miljoen (€45 miljoen). Vergelijkbare jets uit die tijd gaan nu voor ongeveer $25 miljoen weg.\n\nDe Mol kocht hem in 2015 nieuw en vloog er ruim tien jaar mee. Voor welke prijs en aan wie hij is verkocht, is niet bekend. Quote schat zijn vermogen op €2,1 miljard.\n\nB",
-      "likes": 838,
+      "likes": 839,
       "comments": 10,
       "type": "FEED",
       "timestamp": "2026-11-28T09:41:38+0000",
       "permalink": "https://www.instagram.com/p/DgR9OAPoo1T/",
-      "engagement": 0.00421,
-      "x_gemiddeld": 2.18,
+      "engagement": 0.00422,
+      "x_gemiddeld": 2.19,
       "account": "motivatiekoning"
     },
     {
