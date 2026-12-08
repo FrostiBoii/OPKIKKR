@@ -8,8 +8,8 @@
       "date": "2026-11-28",
       "time": "20:50",
       "reserve": false,
-      "age_hours": 241.9,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 242.0,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -28,8 +28,8 @@
       "date": "2026-11-29",
       "time": "10:00",
       "reserve": false,
-      "age_hours": 228.5,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 228.7,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 3,
       "views": 4,
       "likes": 0,
@@ -48,8 +48,8 @@
       "date": "2026-11-30",
       "time": "19:30",
       "reserve": false,
-      "age_hours": 195.4,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 195.5,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 1,
       "views": 2,
       "likes": 0,
@@ -58,7 +58,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 3435,
+      "ig_reels_video_view_total_time": 24051,
+      "reels_skip_rate": 100
     },
     "20261201-0745-mix-reel": {
       "media_id": "18345181630277806",
@@ -68,8 +71,8 @@
       "date": "2026-12-01",
       "time": "07:45",
       "reserve": false,
-      "age_hours": 183.2,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 183.3,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 38,
       "views": 41,
       "likes": 0,
@@ -78,7 +81,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 1534,
+      "ig_reels_video_view_total_time": 70580,
+      "reels_skip_rate": 100
     },
     "20261202-1930-humor-carousel": {
       "media_id": "18120966914126635",
@@ -88,8 +94,8 @@
       "date": "2026-12-02",
       "time": "19:30",
       "reserve": false,
-      "age_hours": 147.5,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 147.7,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 0,
       "views": 0,
       "likes": 0,
@@ -108,8 +114,8 @@
       "date": "2026-12-03",
       "time": "07:45",
       "reserve": false,
-      "age_hours": 135.1,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 135.2,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 35,
       "views": 38,
       "likes": 0,
@@ -118,7 +124,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 1786,
+      "ig_reels_video_view_total_time": 69680,
+      "reels_skip_rate": 94.3
     },
     "20261204-1930-mix-reel": {
       "media_id": "17971453818220041",
@@ -128,8 +137,8 @@
       "date": "2026-12-04",
       "time": "19:30",
       "reserve": false,
-      "age_hours": 99.5,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 99.6,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 23,
       "views": 25,
       "likes": 0,
@@ -138,7 +147,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 2147,
+      "ig_reels_video_view_total_time": 55835,
+      "reels_skip_rate": 87
     },
     "20261205-1000-humor-reel": {
       "media_id": "18393594097230663",
@@ -148,8 +160,8 @@
       "date": "2026-12-05",
       "time": "10:00",
       "reserve": false,
-      "age_hours": 84.9,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 85.0,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 18,
       "views": 19,
       "likes": 0,
@@ -158,7 +170,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 2076,
+      "ig_reels_video_view_total_time": 43604,
+      "reels_skip_rate": 88.9
     },
     "20261206-1000-mix-reel": {
       "media_id": "18276201337307139",
@@ -168,8 +183,8 @@
       "date": "2026-12-06",
       "time": "10:00",
       "reserve": false,
-      "age_hours": 60.9,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 61.1,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 17,
       "views": 19,
       "likes": 0,
@@ -178,7 +193,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 2940,
+      "ig_reels_video_view_total_time": 52928,
+      "reels_skip_rate": 94.1
     },
     "20261207-1930-humor-reel": {
       "media_id": "18119728310030110",
@@ -188,8 +206,8 @@
       "date": "2026-12-07",
       "time": "19:30",
       "reserve": false,
-      "age_hours": 27.5,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 27.7,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 23,
       "views": 24,
       "likes": 0,
@@ -198,7 +216,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 899,
+      "ig_reels_video_view_total_time": 20689,
+      "reels_skip_rate": 100
     },
     "20261208-0745-motivatie-reel": {
       "media_id": "18140802532631426",
@@ -208,8 +229,8 @@
       "date": "2026-12-08",
       "time": "07:45",
       "reserve": false,
-      "age_hours": 15.1,
-      "updated": "2026-12-08T23:01:27+01:00",
+      "age_hours": 15.2,
+      "updated": "2026-12-08T23:09:21+01:00",
       "reach": 4,
       "views": 5,
       "likes": 0,
@@ -218,7 +239,10 @@
       "saved": 0,
       "total_interactions": 0,
       "follows": null,
-      "profile_visits": null
+      "profile_visits": null,
+      "ig_reels_avg_watch_time": 1117,
+      "ig_reels_video_view_total_time": 5587,
+      "reels_skip_rate": 100
     }
   },
   "followers_history": [
@@ -272,7 +296,7 @@
     "followers_count": 1,
     "media_count": 11
   },
-  "updated": "2026-12-08T23:01:27+01:00",
+  "updated": "2026-12-08T23:09:21+01:00",
   "alerted": [],
   "alerts": []
 }
