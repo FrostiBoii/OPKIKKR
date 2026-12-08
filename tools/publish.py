@@ -48,12 +48,37 @@ def recent_audio(n=15):
 
 
 # muziek die niet bij een Nederlands account/het moment past
-SKIP_WORDS = ("thanksgiving", "halloween", "4th of july", "independence",
+SKIP_WORDS = ("thanksgiving", "halloween", "4th of july", "independence", "birthday", "verjaardag",
+              "valentine", "easter", "pasen", "wedding",
               "shit", "fuck", "bitch", "nigga", "dick", "pussy", "kill", "drug")
 
+# Seizoensmuziek alleen binnen het eigen venster (maand, dag) t/m (maand, dag)
+SEASONAL = [
+    (("sinterklaas", "sint ", "sint-", "piet", "pakjes", "hij komt", "zie ginds", "schoentje", "stoomboot"), (11, 10), (12, 5)),
+    (("christmas", "kerst", "xmas", "x-mas", "santa", "jingle", "sleigh", "mistletoe", "noel", "navidad",
+      "rudolph", "reindeer", "holly", "jolly", "feliz"), (12, 6), (12, 26)),
+    (("new year", "nieuwjaar", "auld lang", "oud en nieuw", "oudejaar"), (12, 27), (1, 2)),
+]
 
-def pick_audio(uid):
-    """Kies trending muziek die geschikt is voor gebruik via de API; liefst niet recent gebruikt."""
+
+def in_window(today, start, end):
+    t = (today.month, today.day)
+    return start <= t <= end if start <= end else (t >= start or t <= end)
+
+
+def audio_ok(a, today):
+    text = f" {(a.get('title') or '')} {(a.get('display_artist') or a.get('artist') or '')} ".lower()
+    if any(w in text for w in SKIP_WORDS):
+        return False
+    for words, start, end in SEASONAL:
+        if any(w in text for w in words) and not in_window(today, start, end):
+            return False
+    return True
+
+
+def pick_audio(uid, post=None):
+    """Kies trending muziek die bij de datum past (geen Sinterklaas na 5 december e.d.),
+    liefst passend bij de sfeer van de post (veld "music": trefwoorden) en niet recent gebruikt."""
     if not CONFIG.get("reel_music", True):
         return None
     try:
@@ -61,16 +86,26 @@ def pick_audio(uid):
     except IGError as e:
         print("geen muzieklijst beschikbaar:", e)
         return None
+    today = now().date()
     items = []
     for a in (r.get("data") or r.get("audio") or []):
         aid = a.get("audio_id") or a.get("id")
-        title = (a.get("title") or "").lower()
         explicit = a.get("is_explicit") or a.get("explicit")
-        if aid and not explicit and not any(w in title for w in SKIP_WORDS):
+        if aid and not explicit and audio_ok(a, today):
             items.append(dict(a, id=str(aid)))
+        elif aid:
+            print("muziek overgeslagen:", a.get("display_artist") or a.get("artist"), "–", a.get("title"))
     used = recent_audio()
-    fresh = [a for a in items if a["id"] not in used] or items
-    return fresh[0] if fresh else None
+    hints = [h.lower() for h in ((post or {}).get("music") or [])]
+
+    def score(a):
+        text = f"{a.get('title') or ''} {a.get('display_artist') or a.get('artist') or ''}".lower()
+        return (sum(h in text for h in hints), a["id"] not in used)
+
+    if not items:
+        return None
+    best = max(items, key=score)  # bij gelijke score blijft de volgorde van Instagram (meest trending eerst)
+    return best
 
 
 def create(uid, p, base, info):
@@ -87,7 +122,7 @@ def create(uid, p, base, info):
         video = next(u for u in urls if u.endswith(".mp4"))
         cover = next((u for u in urls if u.endswith("cover.jpg")), None)
         extra = {"cover_url": cover} if cover else {}
-        audio = pick_audio(uid)
+        audio = pick_audio(uid, p)
         cid = None
         if audio:
             conf = {"audio_id": str(audio["id"]), "audio_volume": CONFIG.get("music_volume", 70), "video_volume": 1}

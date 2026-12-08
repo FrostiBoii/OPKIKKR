@@ -99,6 +99,7 @@ Als er niets te doen is (geen lege plekken, geen vervangers), schrijf dan alleen
   - `post`: `main` (kern, max ± 12 woorden) + `sub` (punchline/aanvulling, max ± 12 woorden)
   - `carousel`: `slides` = lijst van `{"label": "cover"|"1/4"…"4/4"|"end", "main": …, "sub": …}` – cover + 4 inhoudsslides + afsluiter met oproep
   - `reel`: `lines` = 2 of 3 korte zinnen die na elkaar verschijnen; de laatste is de clou (oranje)
+    Optioneel `"music": ["chill", "happy", …]` = 2–4 Engelse sfeerwoorden; bij het plaatsen krijgt een trending nummer met zo'n woord in titel/artiest voorrang. Seizoensmuziek (Sinterklaas, kerst, oud & nieuw) wordt automatisch alleen in de juiste periode gekozen.
 - `|` = handmatige regelafbreking. Emoji's worden in beeld weggelaten (alleen in captions gebruiken).
 - Laat `media` en `tiktok_media` weg: `render.py` vult die in. `caption_tiktok` alleen invullen als `tiktok` in config.json `true` is (nu uit: we richten ons alleen op Instagram).
 - **Reservepost**: `{"id": "reserve-YYYYMMDD-n", "reserve": true, "date": null, "time": null, ...}`. Tijdloos (geen dag, datum, seizoen of feestdag in tekst of caption), bij voorkeur `post` of `carousel`, wisselend type.
