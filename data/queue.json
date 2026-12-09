@@ -615,6 +615,35 @@
         "chill",
         "cozy"
       ]
+    },
+    {
+      "id": "20261212-1000-mix-reel",
+      "date": "2026-12-12",
+      "time": "10:00",
+      "type": "Mix",
+      "format": "reel",
+      "style": "lijst",
+      "icon": "zon",
+      "titel": "Wanneer zag jij|voor het laatst de zon?",
+      "items": [
+        "Maandag: donker|naar je werk.",
+        "Vrijdag: donker|naar huis.",
+        "Zaterdag: nu.|Jas aan, naar buiten."
+      ],
+      "caption": "Wie gaat er vandaag even naar buiten? ☀️\n\nStuur dit naar die vriend die het hele weekend binnen blijft 👇\n\n#opkikkr #weekend #buitenlucht",
+      "topic": "donkere dagen / weekend naar buiten",
+      "trend": "Donkere dagen voor kerst: zon pas rond 8:45 op, rond 16:30 weg",
+      "music": [
+        "happy",
+        "sunny",
+        "chill"
+      ],
+      "created": "2026-12-09T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261212-1000-mix-reel/reel.mp4",
+        "media/20261212-1000-mix-reel/cover.jpg"
+      ]
     }
   ]
 }
