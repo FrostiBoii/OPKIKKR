@@ -644,6 +644,51 @@
         "media/20261212-1000-mix-reel/reel.mp4",
         "media/20261212-1000-mix-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261213-1000-mix-reel",
+      "date": "2026-12-13",
+      "time": "10:00",
+      "type": "Mix",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Kerstvakantie",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Nog 6 nachtjes|en ik ben er."
+        },
+        {
+          "van": "ik",
+          "tekst": "Kom gewoon nu!"
+        },
+        {
+          "van": "ander",
+          "tekst": "Eerst één werkweek.|Jij kan dat."
+        },
+        {
+          "van": "ik",
+          "tekst": "Vijf dagen?!|Dat is een héle week."
+        },
+        {
+          "van": "ander",
+          "tekst": "Ja. Zo werkt|een week."
+        }
+      ],
+      "caption": "Nog één weekje doorbijten, dan mag de bank weer. 🎄\n\nStuur dit naar die collega die nu al aan het aftellen is 👇\n\n#opkikkr #kerstvakantie #maandag",
+      "topic": "laatste werkweek voor de kerstvakantie / aftellen",
+      "trend": "Kerstvakantie begint za 19 december: nog één werk-/schoolweek",
+      "music": [
+        "funny",
+        "upbeat",
+        "christmas"
+      ],
+      "created": "2026-12-10T06:50:00",
+      "source": "ai",
+      "media": [
+        "media/20261213-1000-mix-reel/reel.mp4",
+        "media/20261213-1000-mix-reel/cover.jpg"
+      ]
     }
   ]
 }

@@ -46,7 +46,11 @@ def text_of(p):
     if p["format"] == "post":
         return f"{p['main']} / {p.get('sub', '')}"
     if p["format"] == "reel":
-        return " / ".join(p["lines"])
+        if p.get("style") == "chat":
+            return " / ".join(m["tekst"] for m in p.get("chat", []))
+        if p.get("style") == "lijst":
+            return " / ".join([p.get("titel", "")] + list(p.get("items", [])))
+        return " / ".join(p.get("lines", []))
     return " / ".join(s["main"] for s in p["slides"])
 
 
