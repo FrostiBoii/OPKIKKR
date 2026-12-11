@@ -689,6 +689,62 @@
         "media/20261213-1000-mix-reel/reel.mp4",
         "media/20261213-1000-mix-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261214-0745-mix-reel",
+      "date": "2026-12-14",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "tekst",
+      "kicker": "Maandagvraag:",
+      "icon": "kalender",
+      "lines": [
+        "Hoe lang duurt|een maandagochtend?",
+        "Op de klok:|vier uur.",
+        "Gevoelsmatig: een week.|Hou vol, de lunch komt eraan."
+      ],
+      "caption": "Hoe lang duurt jouw maandagochtend al? ⏰\n\nStuur dit naar die collega met wie je om 12:00 stipt gaat lunchen 👇\n\n#opkikkr #maandag #maandagochtend",
+      "topic": "maandagochtend duurt eindeloos / volhouden tot de lunch",
+      "music": [
+        "upbeat",
+        "happy",
+        "morning"
+      ],
+      "created": "2026-12-11T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261214-0745-mix-reel/reel.mp4",
+        "media/20261214-0745-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261214-1930-humor-reel",
+      "date": "2026-12-14",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "icon": "telefoon",
+      "titel": "3 fases van|'vanavond ga ik vroeg slapen'",
+      "items": [
+        "Om 22:00: telefoon|aan de lader.",
+        "Om 23:40: nog één|filmpje dan.",
+        "Om 01:15: morgen ga ik|écht vroeg slapen."
+      ],
+      "caption": "Hoe laat lag jij gisteren écht te slapen? 📱\n\nStuur dit naar je huisgenoot die om 01:00 nog filmpjes doorstuurt 👇\n\n#opkikkr #herkenbaar #slapen",
+      "topic": "vroeg naar bed willen / toch laat op telefoon",
+      "music": [
+        "chill",
+        "funny",
+        "night"
+      ],
+      "created": "2026-12-11T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261214-1930-humor-reel/reel.mp4",
+        "media/20261214-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
