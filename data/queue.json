@@ -692,8 +692,8 @@
     },
     {
       "id": "20261214-0745-mix-reel",
-      "date": "2026-12-14",
-      "time": "07:45",
+      "date": null,
+      "time": null,
       "type": "Mix",
       "format": "reel",
       "style": "tekst",
@@ -716,6 +716,38 @@
       "media": [
         "media/20261214-0745-mix-reel/reel.mp4",
         "media/20261214-0745-mix-reel/cover.jpg"
+      ],
+      "retired": true,
+      "replaced_by": "20261214-0745-mix-reel-v2"
+    },
+    {
+      "id": "20261214-0745-mix-reel-v2",
+      "date": "2026-12-14",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "tekst",
+      "kicker": "Maandagvraag:",
+      "icon": "wekker",
+      "lines": [
+        "Hoeveel vallende sterren|zag jij vannacht?",
+        "Er vielen er tientallen|per uur.",
+        "Ik zag er nul. Ik sliep.|Ook een wens die uitkwam."
+      ],
+      "caption": "Vannacht was de piek van de vallende sterren ✨ Heb jij de wekker gezet of lekker doorgeslapen?\n\nStuur dit naar die vriend die zei dat hij om 4 uur naar buiten zou gaan 👇\n\n#opkikkr #vallendesterren #maandag",
+      "topic": "vallende sterren gemist omdat je sliep / uitgerust de week in",
+      "trend": "Geminiden: piek vallende sterren in de nacht van 13 op 14 december",
+      "music": [
+        "dreamy",
+        "chill",
+        "happy"
+      ],
+      "replaces": "20261214-0745-mix-reel",
+      "created": "2026-12-12T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261214-0745-mix-reel-v2/reel.mp4",
+        "media/20261214-0745-mix-reel-v2/cover.jpg"
       ]
     },
     {
@@ -744,6 +776,51 @@
       "media": [
         "media/20261214-1930-humor-reel/reel.mp4",
         "media/20261214-1930-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261215-0745-mix-reel",
+      "date": "2026-12-15",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Je cadeaulijstje",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Hoi. Ik ben nog|helemaal leeg."
+        },
+        {
+          "van": "ik",
+          "tekst": "Rustig. Er is nog|tijd zat."
+        },
+        {
+          "van": "ander",
+          "tekst": "Het is over tien|dagen kerst."
+        },
+        {
+          "van": "ik",
+          "tekst": "TIEN?!"
+        },
+        {
+          "van": "ander",
+          "tekst": "Vandaag één.|Morgen weer één."
+        }
+      ],
+      "caption": "Staat jouw cadeaulijstje ook nog op nul? 🎁\n\nStuur dit naar die vriend die op 24 december nog in de rij staat 👇\n\n#opkikkr #kerstcadeaus #uitstellen",
+      "topic": "kerstcadeaus uitstellen / vandaag één ding doen",
+      "trend": "Nog tien dagen tot kerst: cadeaus op het laatste moment",
+      "music": [
+        "funny",
+        "upbeat",
+        "christmas"
+      ],
+      "created": "2026-12-12T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261215-0745-mix-reel/reel.mp4",
+        "media/20261215-0745-mix-reel/cover.jpg"
       ]
     }
   ]
