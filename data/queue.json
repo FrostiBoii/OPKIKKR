@@ -726,21 +726,14 @@
       "time": "07:45",
       "type": "Mix",
       "format": "reel",
-      "style": "tekst",
-      "kicker": "Maandagvraag:",
+      "style": "knal",
       "icon": "wekker",
-      "lines": [
-        "Hoeveel vallende sterren|zag jij vannacht?",
-        "Er vielen er tientallen|per uur.",
-        "Ik zag er nul. Ik sliep.|Ook een wens die uitkwam."
-      ],
       "caption": "Vannacht was de piek van de vallende sterren ✨ Heb jij de wekker gezet of lekker doorgeslapen?\n\nStuur dit naar die vriend die zei dat hij om 4 uur naar buiten zou gaan 👇\n\n#opkikkr #vallendesterren #maandag",
       "topic": "vallende sterren gemist omdat je sliep / uitgerust de week in",
       "trend": "Geminiden: piek vallende sterren in de nacht van 13 op 14 december",
       "music": [
         "dreamy",
-        "chill",
-        "happy"
+        "chill"
       ],
       "replaces": "20261214-0745-mix-reel",
       "created": "2026-12-12T06:45:00",
@@ -748,6 +741,11 @@
       "media": [
         "media/20261214-0745-mix-reel-v2/reel.mp4",
         "media/20261214-0745-mix-reel-v2/cover.jpg"
+      ],
+      "scenes": [
+        "Vannacht:|tientallen vallende sterren.",
+        "Iedereen mocht|een *wens* doen.",
+        "Ik sliep.|Wens vervuld."
       ]
     },
     {
@@ -895,6 +893,56 @@
       "media": [
         "media/20261216-1930-humor-reel/reel.mp4",
         "media/20261216-1930-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261213-1930-humor-reel",
+      "date": "2026-12-13",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Zondagavond.|Was nog niet gedaan.",
+        "Mail niet *gecheckt*.|Tas niet *ingepakt*.",
+        "Ik noem het:|Opladen."
+      ],
+      "caption": "Iedereen laadt anders op. 🔋\n\nStuur dit naar je zondagavond-maatje 👇\n\n#opkikkr #zondag #herkenbaar",
+      "topic": "zondagavond niks gedaan / opladen",
+      "music": [
+        "chill",
+        "lazy"
+      ],
+      "created": "2026-12-13T10:15:00",
+      "source": "ai",
+      "media": [
+        "media/20261213-1930-humor-reel/reel.mp4",
+        "media/20261213-1930-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261215-1930-mix-reel",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "type": "Mix",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Je zegt al weken:|'even een rustig dagje'.",
+        "Agenda: *vol*.|Telefoon: *vol*.",
+        "Plan het in:|Niks."
+      ],
+      "caption": "Wanneer stond 'niks' voor het laatst in jouw agenda? 🛋️\n\nStuur dit naar iemand die echt even pauze nodig heeft 👇\n\n#opkikkr #rust #december",
+      "topic": "volle agenda / rust inplannen",
+      "music": [
+        "chill",
+        "calm"
+      ],
+      "created": "2026-12-13T10:15:00",
+      "source": "ai",
+      "media": [
+        "media/20261215-1930-mix-reel/reel.mp4",
+        "media/20261215-1930-mix-reel/cover.jpg"
       ]
     }
   ]

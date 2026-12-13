@@ -14,7 +14,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel_styles import chat_frames, list_frames, make_icon, paste_icon
+from reel_styles import chat_frames, list_frames, knal_frames, make_icon, paste_icon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "data", "queue.json")
@@ -151,8 +151,8 @@ def zoomed(frame, dur, W=1080, H=1920):
     return f
 
 
-def video(frame, dur, outdir, name="reel", cover=True, fps=30):
-    f = zoomed(frame, dur)
+def video(frame, dur, outdir, name="reel", cover=True, fps=30, zoom=True):
+    f = zoomed(frame, dur) if zoom else frame
     n = int(dur * fps)
     encode(f, n, fps, os.path.join(outdir, name + ".mp4"))
     if cover:
@@ -243,7 +243,10 @@ def render_post(p):
     elif fmt == "reel":
         style = p.get("style", "tekst")
         R = sys.modules[__name__]
-        if style == "chat":
+        if style == "knal":
+            fr, dur = knal_frames(p, R)
+            files = video(fr, dur, outdir, zoom=False)
+        elif style == "chat":
             fr, dur = chat_frames(p, R)
             files = video(fr, dur, outdir)
         elif style == "lijst":

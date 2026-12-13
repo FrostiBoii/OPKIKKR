@@ -213,3 +213,144 @@ def list_frames(p, R, icon=None):
         return img
 
     return frame, dur
+
+
+# ---------------------------------------------------------------- knal (kinetische tekst)
+DARK = (43, 26, 15)
+
+
+def knal_frames(p, R):
+    """Strakke, volwassen kinetische tekst. p["scenes"] = lijst met teksten ('|' = nieuwe regel,
+    *woord* = accent). Scène 1 = oranje opener (staat er vanaf het eerste beeld), middenscènes op beige
+    (woord voor woord), laatste scène = de clou op donker."""
+    W, H = 1080, 1920
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    scenes = p["scenes"]
+    n = len(scenes)
+
+    def parse(text):
+        lines = []
+        for raw in R.clean(text).split("|"):
+            words = []
+            for w in raw.split():
+                acc = w.startswith("*") and w.rstrip(".,!?:;").endswith("*") or (w.startswith("*") and w.endswith("*"))
+                words.append((w.replace("*", ""), acc))
+            lines.append(words)
+        return lines
+
+    def fit_size(lines, maxs, width=920, maxlines=4, mins=96, keep_min=120):
+        """Grootste letter waarbij de tekst (zo nodig automatisch afgebroken) in max. `maxlines` regels past.
+        Eigen regelafbrekingen ('|') gaan voor, zolang de letter dan nog groot genoeg is (≥ 120)."""
+        for sz in range(maxs, max(mins, keep_min) - 1, -4):
+            f = ImageFont.truetype(R.BOLD, sz)
+            if all(probe.textlength(" ".join(x[0] for x in ln), font=f) <= width for ln in lines):
+                return f, lines
+        for sz in range(maxs, mins - 1, -4):
+            f = ImageFont.truetype(R.BOLD, sz)
+            sp = probe.textlength(" ", font=f)
+            out = []
+            for ln in lines:
+                cur, w = [], 0
+                for word in ln:
+                    ww = probe.textlength(word[0], font=f)
+                    if cur and w + sp + ww > width:
+                        out.append(cur); cur, w = [], 0
+                    w = w + (sp if cur else 0) + ww
+                    cur.append(word)
+                out.append(cur)
+            if len(out) <= maxlines and all(sum(probe.textlength(x[0], font=f) for x in l) + sp * (len(l) - 1) <= width for l in out):
+                return f, out
+        return f, out
+
+    plan, t = [], 0.0
+    for i, txt in enumerate(scenes):
+        lines = parse(txt)
+        nw = sum(len(l) for l in lines)
+        kind = "open" if i == 0 else ("clou" if i == n - 1 else "mid")
+        if kind == "clou" and len(lines) > 1:
+            f, top = fit_size(lines[:-1], 150, maxlines=3)
+            f2, last = fit_size(lines[-1:], 280, maxlines=2, mins=120, keep_min=200)
+            lines = top + last
+            nlast = len(last)
+        else:
+            f, lines = fit_size(lines, 170)
+            f2, nlast = None, 0
+        if kind == "open":
+            d = 2.3
+        elif kind == "mid":
+            d = 1.3 + 0.16 * nw
+        else:
+            d = 3.2
+        plan.append(dict(lines=lines, kind=kind, font=f, font2=f2, nlast=nlast, t0=t, dur=d))
+        t += d
+    total = t
+    kicker = R.clean(p.get("kicker") or "")
+    fk = ImageFont.truetype(R.BOLD, 54)
+
+    def draw_scene(img, d, sc, lt):
+        f = sc["font"]
+        f2 = sc.get("font2")
+        lh = int(f.size * 1.08)
+        nl = sc.get("nlast", 0)
+        bh = (len(sc["lines"]) - nl) * lh + (nl * int(f2.size * 1.05) if f2 else 0)
+        y0 = (H - bh) / 2 - 120
+        bg, ink, acc = {"open": (R.ORANGE, WHITE, DARK), "mid": (R.BG, DARK, R.ORANGE), "clou": (DARK, R.BG, R.ORANGE)}[sc["kind"]]
+        # binnenkomst: korte 'klap' (schaal) en daarna woord voor woord (alleen middenscènes)
+        slam = 1 + 0.06 * max(0, 1 - lt / 0.18) if sc["kind"] != "open" or lt > 0 else 1.0
+        if kicker and sc["kind"] == "open":
+            d.text((80, y0 - 100), kicker, font=fk, fill=DARK)
+        k = 0
+        for li, ln in enumerate(sc["lines"]):
+            x = 80
+            big_last = f2 is not None and li >= len(sc["lines"]) - nl
+            if big_last:
+                y = y0 + (len(sc["lines"]) - nl) * lh + (li - (len(sc["lines"]) - nl)) * int(f2.size * 1.05) + int(f.size * 0.15)
+            else:
+                y = y0 + li * lh
+            for w, is_acc in ln:
+                show = True
+                if sc["kind"] == "mid":
+                    show = lt >= k * 0.16
+                elif sc["kind"] == "clou":
+                    show = lt >= (0.55 if big_last else 0)
+                k += 1
+                ww = d.textlength(w, font=f2 if big_last else f)
+                if show and big_last:
+                    pl = lt - 0.55
+                    sc_ = 1 + 0.3 * max(0, 1 - pl / 0.16)
+                    fs = ImageFont.truetype(R.BOLD, int(f2.size * sc_))
+                    d.text((x, y - (fs.size - f2.size) * 0.5), w, font=fs, fill=acc)
+                elif show:
+                    if is_acc and sc["kind"] == "mid":  # markeerstift die erachter schuift
+                        grow = min(max((lt - (k - 1) * 0.16) / 0.25, 0), 1)
+                        d.rectangle((x - 10, y + f.size * 0.18, x - 10 + (ww + 20) * grow, y + f.size * 1.02), fill=acc)
+                        col = WHITE if grow > 0.6 else ink
+                    else:
+                        col = acc if is_acc else ink
+                    d.text((x, y), w, font=f, fill=col)
+                x += ww + d.textlength(" ", font=f2 if big_last else f)
+        return bg
+
+    def frame(tt):
+        sc = next((s for s in plan if s["t0"] <= tt < s["t0"] + s["dur"]), plan[-1])
+        lt = tt - sc["t0"]
+        bg = {"open": R.ORANGE, "mid": R.BG, "clou": DARK}[sc["kind"]]
+        img = Image.new("RGB", (W, H), bg)
+        d = ImageDraw.Draw(img)
+        # klein schokje bij elke scènewissel
+        if 0 < lt < 0.12 and sc["kind"] != "open":
+            dx = int(10 * math.sin(lt * 120))
+        else:
+            dx = 0
+        draw_scene(img, d, sc, lt)
+        if dx:
+            img = img.transform(img.size, Image.AFFINE, (1, 0, dx, 0, 1, 0), fillcolor=bg)
+        # voortgangsbalkje onderaan houdt de kijker vast
+        prog = min(tt / total, 1)
+        d = ImageDraw.Draw(img)
+        d.rectangle((80, H - 470, 80 + (W - 160) * prog, H - 462), fill=(DARK if bg == R.ORANGE else R.ORANGE))
+        if sc["kind"] != "open":
+            R.put_logo(img, 200, H - 400)
+        return img
+
+    return frame, total
