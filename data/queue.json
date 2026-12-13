@@ -822,6 +822,80 @@
         "media/20261215-0745-mix-reel/reel.mp4",
         "media/20261215-0745-mix-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261216-0745-mix-reel",
+      "date": "2026-12-16",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "lijst",
+      "icon": "kalender",
+      "titel": "Wist je dat woensdag|stiekem de beste dag is?",
+      "items": [
+        "Maandag ligt|al ver achter je.",
+        "Vrijdag kun je|bijna ruiken.",
+        "En kijk jou: nog gewoon|overeind. Halverwege!"
+      ],
+      "caption": "Halverwege de week en nog steeds overeind 💪\n\nStuur dit naar die collega die er vanochtend een beetje doorheen zit 👇\n\n#opkikkr #woensdag #doorzetten",
+      "topic": "woensdag = halverwege de week / doorzetten",
+      "music": [
+        "upbeat",
+        "happy",
+        "good"
+      ],
+      "created": "2026-12-13T06:50:00",
+      "source": "ai",
+      "media": [
+        "media/20261216-0745-mix-reel/reel.mp4",
+        "media/20261216-0745-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261216-1930-humor-reel",
+      "date": "2026-12-16",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Kerstpakket",
+      "kicker": "Jij, deze week:",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Hoi! Ik sta beneden|bij de receptie."
+        },
+        {
+          "van": "ik",
+          "tekst": "Yes! Wat zit erin?"
+        },
+        {
+          "van": "ander",
+          "tekst": "Een puzzel van|1000 stukjes."
+        },
+        {
+          "van": "ik",
+          "tekst": "Oké… en verder?"
+        },
+        {
+          "van": "ander",
+          "tekst": "Niks. Ik ben je|hele kerstvakantie."
+        }
+      ],
+      "caption": "Wie krijgt er dit jaar óók weer een puzzel? 🧩\n\nStuur dit naar die collega die er vorig jaar nog steeds niet aan begonnen is 👇\n\n#opkikkr #kerstpakket #herkenbaar",
+      "topic": "kerstpakket met puzzel / hele vakantie puzzelen",
+      "trend": "Kerstpakkettijd: deze weken krijgen werknemers hun kerstpakket",
+      "music": [
+        "funny",
+        "christmas",
+        "upbeat"
+      ],
+      "created": "2026-12-13T06:50:00",
+      "source": "ai",
+      "media": [
+        "media/20261216-1930-humor-reel/reel.mp4",
+        "media/20261216-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
