@@ -823,8 +823,8 @@
     },
     {
       "id": "20261216-0745-mix-reel",
-      "date": "2026-12-16",
-      "time": "07:45",
+      "date": null,
+      "time": null,
       "type": "Mix",
       "format": "reel",
       "style": "lijst",
@@ -847,7 +847,9 @@
       "media": [
         "media/20261216-0745-mix-reel/reel.mp4",
         "media/20261216-0745-mix-reel/cover.jpg"
-      ]
+      ],
+      "retired": true,
+      "replaced_by": "20261216-0745-mix-reel-v2"
     },
     {
       "id": "20261216-1930-humor-reel",
@@ -943,6 +945,87 @@
       "media": [
         "media/20261215-1930-mix-reel/reel.mp4",
         "media/20261215-1930-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261216-0745-mix-reel-v2",
+      "date": "2026-12-16",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Woensdag.|Precies halverwege.",
+        "Maandag: *klaar*.|Dinsdag: *klaar*.",
+        "Nog twee dagen:|Makkie."
+      ],
+      "caption": "Halverwege de week en je staat er nog gewoon 💪\n\nStuur dit naar die collega die er vanochtend een beetje doorheen zit 👇\n\n#opkikkr #woensdag #doorzetten",
+      "topic": "woensdag = halverwege de week / doorzetten",
+      "music": [
+        "upbeat",
+        "happy"
+      ],
+      "replaces": "20261216-0745-mix-reel",
+      "created": "2026-12-14T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261216-0745-mix-reel-v2/reel.mp4",
+        "media/20261216-0745-mix-reel-v2/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261217-0745-humor-reel",
+      "date": "2026-12-17",
+      "time": "07:45",
+      "type": "Humor",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Kerstkaarten gekocht.|Begin november.",
+        "Nog *nul* geschreven.|Pen *kwijt*.",
+        "Dit jaar wordt het:|Een appje."
+      ],
+      "caption": "Ligt jouw stapel kerstkaarten er ook nog blanco bij? ✉️\n\nStuur dit naar degene van wie je wél elk jaar een kaart krijgt 👇\n\n#opkikkr #kerstkaarten #uitstellen",
+      "topic": "kerstkaarten uitstellen / toch maar een appje",
+      "trend": "Drukste postweken van het jaar: kerstkaarten",
+      "music": [
+        "funny",
+        "christmas",
+        "upbeat"
+      ],
+      "created": "2026-12-14T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261217-0745-humor-reel/reel.mp4",
+        "media/20261217-0745-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261217-1930-humor-reel",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Kerstborrel-bingo:|hoeveel heb jij er?",
+      "items": [
+        "Iemand vraagt:|'En, nog leuke plannen?'",
+        "Twintig minuten praten met|iemand van een andere afdeling.",
+        "'Ik blijf niet lang'|en als laatste weggaan."
+      ],
+      "caption": "Hoeveel kun jij er straks afstrepen? 🎄\n\nStuur dit naar de collega met wie je naar de kerstborrel gaat 👇\n\n#opkikkr #kerstborrel #collegas",
+      "topic": "kerstborrel op het werk / herkenbare momenten",
+      "trend": "Kerstborrelweek: laatste werkweek voor de kerstvakantie",
+      "music": [
+        "funny",
+        "christmas",
+        "party"
+      ],
+      "created": "2026-12-14T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261217-1930-humor-reel/reel.mp4",
+        "media/20261217-1930-humor-reel/cover.jpg"
       ]
     }
   ]
