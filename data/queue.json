@@ -1027,6 +1027,74 @@
         "media/20261217-1930-humor-reel/reel.mp4",
         "media/20261217-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261218-0745-mix-reel",
+      "date": "2026-12-18",
+      "time": "07:45",
+      "type": "Mix",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Laatste werkdag|voor de kerstvakantie.",
+        "Lijf: op *kantoor*.|Hoofd: al op de *bank*.",
+        "Nog één dag:|Eindsprint."
+      ],
+      "caption": "Vandaag nog even knallen, morgen mag alles uit 🎄\n\nStuur dit naar de collega die vandaag samen met jou de laatste loodjes draagt 👇\n\n#opkikkr #kerstvakantie #vrijdag",
+      "topic": "laatste werkdag voor de kerstvakantie / eindsprint",
+      "trend": "Laatste werk-/schooldag voor de kerstvakantie (vakantie vanaf za 19 december)",
+      "music": [
+        "upbeat",
+        "happy",
+        "christmas"
+      ],
+      "created": "2026-12-15T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261218-0745-mix-reel/reel.mp4",
+        "media/20261218-0745-mix-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261218-1930-humor-reel",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Tweede kerstdag",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Slecht nieuws:|ik val op zaterdag."
+        },
+        {
+          "van": "ik",
+          "tekst": "Dus géén extra|vrije dag?!"
+        },
+        {
+          "van": "ander",
+          "tekst": "Klopt. En volgend|jaar op zondag."
+        },
+        {
+          "van": "ik",
+          "tekst": "Dan zaterdag extra|hard niks doen."
+        }
+      ],
+      "caption": "Dit jaar geen extra vrije dag van de kalender. Dan maar zelf de bank claimen 🛋️\n\nStuur dit naar die collega die al weken met vakantiedagen zit te puzzelen 👇\n\n#opkikkr #kerst #vrijedagen",
+      "topic": "tweede kerstdag valt op zaterdag / geen extra vrije dag",
+      "trend": "Kerst 2026 valt deels in het weekend: tweede kerstdag op zaterdag, geen extra vrije dag",
+      "music": [
+        "funny",
+        "christmas",
+        "chill"
+      ],
+      "created": "2026-12-15T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261218-1930-humor-reel/reel.mp4",
+        "media/20261218-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
