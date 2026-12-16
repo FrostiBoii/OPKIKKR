@@ -45,13 +45,21 @@ Schrijf nooit in bestanden van een ander (decisions, published, errors, stats).
 1. `git pull --rebase` (werk altijd op de nieuwste versie).
 1b. **Verse cijfers ophalen**: `gh api -X POST repos/FrostiBoii/OPKIKKR/actions/workflows/insights.yml/dispatches -f ref=main`, wacht ± 2 minuten tot de run klaar is (`gh api "repos/FrostiBoii/OPKIKKR/actions/workflows/insights.yml/runs?per_page=1" --jq '.workflow_runs[0].status'` = `completed`) en doe opnieuw `git pull --rebase`. (GitHub's eigen planning van deze workflow loopt vaak uren achter.)
 2. `python3 tools/analyse.py` – lees het overzicht goed.
-2b. **Trendonderzoek** (elke dag, ± 5–8 zoekopdrachten met WebSearch, Nederlandse bronnen):
+2b. **Trendonderzoek — dit is de belangrijkste stap van de dag** (eigenaar: "kijk echt goed naar wat er op dat moment actueel, hyped en trending is, daar moeten we op inspelen"). Doe ± 8–12 zoekopdrachten met WebSearch (standaard; `extended` als het mager is), Nederlandse bronnen, en lees de beste 1–2 pagina's met WebFetch. Zoek altijd in deze 6 hoeken:
+   1. **Social**: wat gaat nú viraal op TikTok/Instagram in Nederland (formats, uitspraken, straattaal, memes-als-idee, trending geluiden) — bv. zoek "trend TikTok Nederland deze week", "viraal Nederland vandaag".
+   2. **Tv & streaming**: waar praat heel Nederland over (finales, realityshows, kerst-/oudejaarsprogramma's, nieuwe Netflix-hit).
+   3. **Sport**: grote wedstrijden en momenten (Oranje, schaatsen, darts, F1) — alleen het moment, nooit spot met spelers.
+   4. **Weer**: KNMI/Weeronline/Weerplaza — eerste sneeuw, grijze weken, storm, hitte.
+   5. **Kalender**: feest-, gedenk- en themadagen, vakanties, salarisdag, jaaroverzichten (Google Year in Search, Spotify Wrapped), Black Friday, Blue Monday, Serious Request, Top 2000.
+   6. **Google Trends NL / populaire zoektermen** van vandaag.
+   Doel: **minstens 2 van de 3 posts haken in op iets actueels** (trend, moment of seizoen), de rest is tijdloos herkenbaar. Een sterke trend van vandaag gaat vóór een al geplande post: pas de eerstvolgende niet-goedgekeurde post aan (≥ 3 uur vooruit), ook als die al gerenderd is.
+   Werkwijze per trend:
    - Waar heeft Nederland het vandaag/deze week over? Denk aan: het weer (KNMI/Weeronline: hittegolf, eerste sneeuw, storm, regenweek), Google Trends NL / populaire zoektermen, grote sport- of tv-momenten, dagen en weken (Black Friday, Blue Monday, Week van de Werkstress, Dag van de Leraar, start schoolvakantie, zomertijd/wintertijd, salarisdag/eind van de maand), virale gewoontes en uitspraken.
    - Kies **1–2 bruikbare trends** die passen bij motivatie met humor en bij het dagelijks leven.
    - **Niet gebruiken**: rampen, ongelukken, misdaad, overlijdens, oorlog, politiek, religie, ziektes, of grappen over echte (bekende) personen. Geen merknamen in een negatieve context. Geen songteksten of citaten.
    - Leg vast in `data/trends/<vandaag>.md`: per trend 1 regel + de bron-URL, en welke je gebruikt (en waarom niet als je niets bruikbaars vond).
    - Gebruik een trend in **de eerstvolgende post die nog op goedkeuring wacht** (≥ 3 uur in de toekomst) door die aan te passen, of in een nieuwe post op een lege plek. Trends zijn kortlevend: niet verder dan 2 dagen vooruit plannen. Zet in die post `"trend": "<korte omschrijving>"`.
-   - Doel in de testfase: ± 1 trendpost per 2 dagen; `analyse.py` vergelijkt `per_trend` (met vs. zonder trend). Scoren trendposts duidelijk beter, dan vaker.
+   - Meet het effect: `analyse.py` vergelijkt `per_trend` (met vs. zonder trend). Scoren trendposts duidelijk beter, dan vaker.
 2c. **Hook Lab (concurrenten)**: bekijk `concurrenten_top` (posts die ≥ 2× beter deden dan normaal voor dat account). Bepaal per post *waarom* het werkte: openingszin/hook, formaat, onderwerp, toon, lengte, oproep. Schrijf 1–3 lessen onder "Wat werkt bij anderen" in `data/trends/<vandaag>.md` en pas het **patroon** toe in nieuwe posts. **Nooit tekst, grap, beeld of opmaak overnemen** — alleen het principe (bv. "vraag in de openingszin", "lijstje van 3", "herkenbare maandagsituatie").
    Op **zondag**: onderhoud `data/competitors_list.json` — accounts met een fout (niet zakelijk/bestaat niet) eruit, en zoek met WebSearch 1–2 nieuwe Nederlandse humor-/motivatie-/quote-accounts erbij (max. 10 in totaal).
 2d. **Uitschieters**: staat er iets in `uitschieters_nieuw`, noem het bovenaan de dagupdate en in het eindbericht ("🚀 je post van … doet het 3× beter dan normaal"), plan zo mogelijk een vervolgpost in dezelfde lijn, en voeg de id's toe aan `data/alerts_sent.json`.
