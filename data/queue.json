@@ -1095,6 +1095,62 @@
         "media/20261218-1930-humor-reel/reel.mp4",
         "media/20261218-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261219-1000-humor-reel",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "icon": "wekker",
+      "titel": "Eerste vakantieochtend:|je lijf weet het nog niet",
+      "items": [
+        "07:00: klaarwakker.|Uit pure gewoonte.",
+        "07:01: o wacht.|Het is vakantie.",
+        "07:02: omdraaien.|Mooiste minuut|van het jaar."
+      ],
+      "caption": "Hoe laat werd jij vanochtend wakker zonder wekker? 😴\n\nStuur dit naar wie vanaf vandaag ook twee weken vrij is 👇\n\n#opkikkr #kerstvakantie #uitslapen",
+      "topic": "eerste ochtend kerstvakantie / uit gewoonte vroeg wakker, dan omdraaien",
+      "trend": "Eerste dag van de kerstvakantie (za 19 december)",
+      "music": [
+        "chill",
+        "happy",
+        "morning"
+      ],
+      "created": "2026-12-16T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261219-1000-humor-reel/reel.mp4",
+        "media/20261219-1000-humor-reel/cover.jpg"
+      ]
+    },
+    {
+      "id": "20261219-1930-mix-reel",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "type": "Mix",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Laatste zaterdag|voor kerst.",
+        "Rij: *lang*.|Geduld: *kort*.",
+        "En tóch alles binnen:|Kerstheld."
+      ],
+      "caption": "Ben jij vandaag ook door de kerstdrukte heen gekomen? 🛍️\n\nStuur dit naar degene die vandaag met jou in de rij stond 👇\n\n#opkikkr #kerstinkopen #doorzetten",
+      "topic": "laatste zaterdag voor kerst / drukte doorstaan en toch klaar",
+      "trend": "Laatste zaterdag voor kerst: drukste winkeldag voor de kerstinkopen",
+      "music": [
+        "christmas",
+        "upbeat",
+        "happy"
+      ],
+      "created": "2026-12-16T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261219-1930-mix-reel/reel.mp4",
+        "media/20261219-1930-mix-reel/cover.jpg"
+      ]
     }
   ]
 }
