@@ -975,8 +975,8 @@
     },
     {
       "id": "20261217-0745-humor-reel",
-      "date": "2026-12-17",
-      "time": "12:30",
+      "date": "2026-12-20",
+      "time": "10:00",
       "type": "Humor",
       "format": "reel",
       "style": "knal",
@@ -1031,7 +1031,7 @@
     {
       "id": "20261218-0745-mix-reel",
       "date": "2026-12-18",
-      "time": "12:30",
+      "time": "19:30",
       "type": "Mix",
       "format": "reel",
       "style": "knal",
@@ -1057,7 +1057,7 @@
     },
     {
       "id": "20261218-1930-humor-reel",
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "time": "19:30",
       "type": "Humor",
       "format": "reel",
@@ -1094,7 +1094,8 @@
       "media": [
         "media/20261218-1930-humor-reel/reel.mp4",
         "media/20261218-1930-humor-reel/cover.jpg"
-      ]
+      ],
+      "_note": "verschoven: 1 post per dag"
     },
     {
       "id": "20261219-1000-humor-reel",
@@ -1127,8 +1128,8 @@
     },
     {
       "id": "20261219-1930-mix-reel",
-      "date": "2026-12-19",
-      "time": "19:30",
+      "date": null,
+      "time": null,
       "type": "Mix",
       "format": "reel",
       "style": "knal",
@@ -1150,7 +1151,9 @@
       "media": [
         "media/20261219-1930-mix-reel/reel.mp4",
         "media/20261219-1930-mix-reel/cover.jpg"
-      ]
+      ],
+      "retired": true,
+      "retired_reason": "terug naar 1 post per dag"
     }
   ]
 }
