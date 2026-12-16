@@ -190,6 +190,10 @@ def main():
         choice = next((p for p in planned if decision(p["id"]) == "approved" and p.get("media")), None) \
             or next((p for p in planned if eligible(p, auto) and p.get("media")), None)
         replaces = None
+        if not choice and not planned_all and t - slot_dt(key) > dt.timedelta(minutes=90):
+            # leeg slot dat al lang voorbij is (bv. na een roosterwijziging): niet alsnog vullen met een reserve
+            print(f"slot {key}: leeg en al voorbij, overgeslagen")
+            continue
         if not choice:
             choice = next((r for r in reserves if decision(r["id"]) == "approved"), None) \
                 or next((r for r in reserves if eligible(r, auto)), None)
