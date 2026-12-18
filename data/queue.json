@@ -1036,12 +1036,12 @@
       "format": "reel",
       "style": "knal",
       "scenes": [
-        "Laatste werkdag|voor de kerstvakantie.",
-        "Lijf: op *kantoor*.|Hoofd: al op de *bank*.",
-        "Nog één dag:|Eindsprint."
+        "Laatste werkdag:|klaar.",
+        "Laptop *dicht*.|Mail op *afwezig*.",
+        "Heel jaar volgehouden.|Verdiend."
       ],
-      "caption": "Vandaag nog even knallen, morgen mag alles uit 🎄\n\nStuur dit naar de collega die vandaag samen met jou de laatste loodjes draagt 👇\n\n#opkikkr #kerstvakantie #vrijdag",
-      "topic": "laatste werkdag voor de kerstvakantie / eindsprint",
+      "caption": "Laptop dicht, afwezigheidsmelding aan. Je hebt het een heel jaar volgehouden 🎄\n\nStuur dit naar de collega die nu óók eindelijk z'n laptop dichtklapt 👇\n\n#opkikkr #kerstvakantie #vrijdag",
+      "topic": "laatste werkdag voor de kerstvakantie / laptop dicht, verdiende rust",
       "trend": "Laatste werk-/schooldag voor de kerstvakantie (vakantie vanaf za 19 december)",
       "music": [
         "upbeat",
@@ -1053,7 +1053,8 @@
       "media": [
         "media/20261218-0745-mix-reel/reel.mp4",
         "media/20261218-0745-mix-reel/cover.jpg"
-      ]
+      ],
+      "_note": "18-12: aangepast naar avondmoment (19:30 = werkdag al voorbij)"
     },
     {
       "id": "20261218-1930-humor-reel",
