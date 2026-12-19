@@ -1155,6 +1155,35 @@
       ],
       "retired": true,
       "retired_reason": "terug naar 1 post per dag"
+    },
+    {
+      "id": "20261222-1930-humor-reel",
+      "date": "2026-12-22",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "icon": "kalender",
+      "titel": "Kerstdiner plannen|in 3 fases",
+      "items": [
+        "Oktober: vijf gangen,|alles zelfgemaakt.",
+        "20 december: drie|gangen is ook prima.",
+        "22 december:|gourmetten."
+      ],
+      "caption": "Kerst hoeft niet perfect, gezellig is genoeg 🍽️ Wat wordt het bij jou: vijf gangen of gourmet?\n\nStuur dit naar wie dit jaar het kerstdiner regelt 👇\n\n#opkikkr #kerstdiner #gourmetten",
+      "topic": "kerstmenu plannen / ambitie zakt tot gourmetten",
+      "trend": "Laatste dagen voor kerst: kerstmenu en kerstboodschappen (drukste winkelweek)",
+      "music": [
+        "funny",
+        "christmas",
+        "upbeat"
+      ],
+      "created": "2026-12-19T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261222-1930-humor-reel/reel.mp4",
+        "media/20261222-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
