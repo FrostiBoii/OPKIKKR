@@ -1184,6 +1184,33 @@
         "media/20261222-1930-humor-reel/reel.mp4",
         "media/20261222-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261223-1930-humor-reel",
+      "date": "2026-12-23",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "knal",
+      "scenes": [
+        "Cadeaus inpakken.|Hoe moeilijk kan het zijn?",
+        "*Plakband* kwijt.|Papier te *kort*.",
+        "Mijn inpakstijl:|Abstract."
+      ],
+      "caption": "Morgen kerstavond en de cadeaus liggen nog naakt op tafel 🎁 Hoe pak jij in: strak of 'het gaat om het gebaar'?\n\nStuur dit naar degene die elk jaar perfecte hoekjes vouwt 👇\n\n#opkikkr #cadeausinpakken #kerst",
+      "topic": "cadeaus inpakken op het laatste moment / plakband kwijt, papier te kort",
+      "trend": "23 december: laatste avond voor kerstavond, topdrukte en cadeaus op het laatste moment",
+      "music": [
+        "funny",
+        "christmas",
+        "upbeat"
+      ],
+      "created": "2026-12-20T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261223-1930-humor-reel/reel.mp4",
+        "media/20261223-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
