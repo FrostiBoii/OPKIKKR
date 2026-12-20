@@ -155,7 +155,7 @@ Kort en in gewone taal, voor iemand zonder marketingkennis. Maximaal ± 8 regels
 Noem ook kort welke trend je hebt gebruikt (of dat er vandaag niets bruikbaars was).
 
 **Op zondag wordt de dagupdate een weekrapport** (titel `# Weekrapport <week>`, max. ± 15 regels): volgers deze week (+/−), beste en slechtste post met cijfers, wat werkt per type/formaat/trend, lessen van concurrenten, en het plan voor volgende week.
-Noem echte cijfers uit `analyse.py`, verzin niets. Meld fouten (`fouten`) en tokenproblemen (`token.ok == false`) bovenaan.
+Noem echte cijfers uit `analyse.py`, verzin niets. Noem bij reels **altijd weergaven én bereik** ("117 weergaven, 102 mensen bereikt"): de eigenaar ziet in Instagram de weergaven, dus anders lijken de cijfers niet te kloppen (`views` staat in `data/stats.json`). Meld fouten (`fouten`) en tokenproblemen (`token.ok == false`) bovenaan.
 
 ## Problemen
 
