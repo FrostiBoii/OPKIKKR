@@ -9,7 +9,14 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
 
 ## OPKIKKR-identiteit (toets elke post hieraan)
 
-- **Wie we zijn**: de vriend die je een duwtje geeft én je laat lachen. *Motivatie met een knipoog.*
+- **Wie we zijn** (koers vanaf 20 december, besluit eigenaar: "meer richting humor"): **herkenbare humor over het gewone Nederlandse leven**, af en toe met een duwtje in de rug. Humor eerst, motivatie als knipoog.
+- **Mix per week**: ± 80% `Humor`, ± 20% `Mix`; pure `Motivatie` alleen bij een écht passend moment (bereik tot nu toe: Humor gem. 49, Mix 23, Motivatie 2).
+- **Zo schrijf je humor die werkt**:
+  - **Specifiek > algemeen**: echte Nederlandse details (kantine, NS-vertraging, fietsen in de regen, verjaardag in de kring, gourmetten, groepsapp, Albert Heijn-bonus-jacht, buurman met de bladblazer). "Ik ben moe" is niks; "je fiets staat bij het station en jij thuis" is wél iets.
+  - **Herkenning in de eerste seconde**, dan **escalatie**, dan een **twist** die je niet zag aankomen.
+  - Formats die het best deden: **tijdstempels** ("07:00 … 07:01 … 07:02"), **lijstje met clou als laatste**, appgesprek met een ding.
+  - Brutaal mag (een droge prik naar jezelf, je baas-in-het-algemeen, de maandag), plat of gemeen nooit.
+  - Toets: zou iemand dit naar één specifieke persoon sturen met "dit ben jij"? Zo niet, herschrijf.
 - **Toon**: warm, eerlijk, licht en met zelfspot — **een beetje brutaal mag** (een eerlijke prik, een droge sneer naar de maandag of je eigen luiheid). Nooit gemeen, plat of kwetsend; we lachen mét mensen, nooit óm ze. Spreektaal, kort, herkenbaar.
 - **Onderwerpen**: het gewone leven — ochtenden, maandagen, uitstellen, "morgen begin ik", werk, sporten, kleine overwinningen, doorzetten als het tegenzit.
 - **Vorm**: eigen beige huisstijl, Poppins, oranje accent, OPKIKKR-logo. Geen foto's of memes van anderen.
