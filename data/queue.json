@@ -1211,6 +1211,34 @@
         "media/20261223-1930-humor-reel/reel.mp4",
         "media/20261223-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261224-1930-humor-reel",
+      "date": "2026-12-24",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Top 2000-planning:|ik laat niks aan|het toeval over",
+      "items": [
+        "Lijst uitgeprint.|Markeerstift erbij.",
+        "Mijn nummer: 1.096.|Zondagnacht, 04:12.",
+        "Wekker gezet.|Voor een nummer|dat ik ook gewoon|zelf kan opzetten."
+      ],
+      "caption": "Op welk nummer zit jij dit jaar te wachten? 📻\n\nStuur dit naar wie de Top 2000-lijst al met markeerstift heeft uitgeplozen 👇\n\n#opkikkr #top2000 #kerstavond",
+      "topic": "Top 2000 / wekker zetten voor je favoriete nummer",
+      "trend": "Top 2000 op NPO Radio 2 begint eerste kerstdag (nacht van kerstavond)",
+      "music": [
+        "happy",
+        "retro",
+        "upbeat"
+      ],
+      "created": "2026-12-21T06:50:00",
+      "source": "ai",
+      "media": [
+        "media/20261224-1930-humor-reel/reel.mp4",
+        "media/20261224-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
