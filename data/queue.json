@@ -1239,6 +1239,34 @@
         "media/20261224-1930-humor-reel/reel.mp4",
         "media/20261224-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261225-1930-humor-reel",
+      "date": "2026-12-25",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Kerstfilm kijken|met de hele familie",
+      "items": [
+        "20:30: 'Ssst!|Hij begint!'",
+        "20:45: Oom vertelt|hoe hij afloopt.",
+        "21:40: Hele bank|in slaap. Gelukkig|weet je het einde al."
+      ],
+      "caption": "Die ene kerstfilm die elk jaar weer op tv komt, en toch zit iedereen er weer klaar voor 🎄 Wie valt bij jullie als eerste in slaap?\n\nStuur dit naar degene die altijd het einde verklapt 👇\n\n#opkikkr #kerstfilm #eerstekerstdag",
+      "topic": "kerstfilm kijken op eerste kerstdag / iemand verklapt het einde, iedereen valt in slaap",
+      "trend": "Eerste kerstdag: de vaste kerstfilms op tv vanaf 20:30",
+      "music": [
+        "christmas",
+        "funny",
+        "cozy"
+      ],
+      "created": "2026-12-22T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261225-1930-humor-reel/reel.mp4",
+        "media/20261225-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
