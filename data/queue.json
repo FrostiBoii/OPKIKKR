@@ -1267,6 +1267,34 @@
         "media/20261225-1930-humor-reel/reel.mp4",
         "media/20261225-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261226-1000-humor-reel",
+      "date": "2026-12-26",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Kerstrestjes krijgen|elke dag een|nieuwe naam",
+      "items": [
+        "Vrijdag:|Kerstdiner.",
+        "Zaterdag: 'Brunch.'|Zelfde schalen,|nu met een eitje.",
+        "Zondag: 'Verrassings-|ovenschotel.'|De verrassing: alles."
+      ],
+      "caption": "De koelkast zit nog vol en niemand durft het te zeggen 🍽️ Wat eten jullie vandaag: restjes of 'brunch'?\n\nStuur dit naar degene die zondag alles in één ovenschaal gooit 👇\n\n#opkikkr #tweedekerstdag #kerstrestjes",
+      "topic": "kerstrestjes die elke dag een nieuwe naam krijgen (diner → brunch → ovenschotel)",
+      "trend": "Tweede kerstdag (za 26/12): de koelkast vol restjes van het kerstdiner",
+      "music": [
+        "funny",
+        "christmas",
+        "cozy"
+      ],
+      "created": "2026-12-23T06:40:00",
+      "source": "ai",
+      "media": [
+        "media/20261226-1000-humor-reel/reel.mp4",
+        "media/20261226-1000-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
