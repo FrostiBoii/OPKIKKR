@@ -1295,6 +1295,52 @@
         "media/20261226-1000-humor-reel/reel.mp4",
         "media/20261226-1000-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261227-1000-humor-reel",
+      "date": "2026-12-27",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Kalender",
+      "kicker": "Tussen kerst en oud & nieuw:",
+      "chat": [
+        {
+          "van": "ik",
+          "tekst": "Welke dag is het?"
+        },
+        {
+          "van": "ander",
+          "tekst": "Zondag. De 27e."
+        },
+        {
+          "van": "ik",
+          "tekst": "Ik weet alleen dat|er nog kerststol ligt."
+        },
+        {
+          "van": "ander",
+          "tekst": "Morgen is het|maandag. Werkdag."
+        },
+        {
+          "van": "ik",
+          "tekst": "Werkdag? Nooit|van gehoord."
+        }
+      ],
+      "caption": "Die week waarin niemand meer weet welke dag het is, behalve je kalender 📅 Werk jij morgen of ben je nog in de kerstbubbel?\n\nStuur dit naar die collega die morgen gewoon weer moet 👇\n\n#opkikkr #tussenkerstenoudennieuw #kerstvakantie",
+      "topic": "tussen kerst en oud & nieuw / niemand weet welke dag het is, werken op 28 december",
+      "trend": "Week tussen kerst en oud & nieuw: kerstvakantie, veel mensen vrij, besef van dagen kwijt",
+      "music": [
+        "funny",
+        "chill",
+        "cozy"
+      ],
+      "created": "2026-12-24T06:50:00",
+      "source": "ai",
+      "media": [
+        "media/20261227-1000-humor-reel/reel.mp4",
+        "media/20261227-1000-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
