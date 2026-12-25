@@ -1341,6 +1341,34 @@
         "media/20261227-1000-humor-reel/reel.mp4",
         "media/20261227-1000-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261228-1930-humor-reel",
+      "date": "2026-12-28",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Oliebollen halen|voor de hele familie",
+      "items": [
+        "17:30: Zak van twintig.|Voor iedereen.",
+        "17:36: Eentje proeven.|Kwaliteitscontrole.",
+        "17:52: Thuis.|'Ze hadden er|nog maar dertien.'"
+      ],
+      "caption": "Het oliebollenseizoen is begonnen en sommige oliebollen halen de voordeur nooit 😇 Hoeveel 'proef' jij er onderweg?\n\nStuur dit naar degene die altijd vrijwillig de oliebollen gaat halen 👇\n\n#opkikkr #oliebollen #oudennieuw",
+      "topic": "oliebollen halen voor de familie en onderweg al de helft opeten",
+      "trend": "Start oliebollenseizoen: landelijke winnaar Beste Oliebol van Nederland bekend op ma 28/12",
+      "music": [
+        "funny",
+        "happy",
+        "upbeat"
+      ],
+      "created": "2026-12-25T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261228-1930-humor-reel/reel.mp4",
+        "media/20261228-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
