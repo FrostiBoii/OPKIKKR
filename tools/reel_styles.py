@@ -106,28 +106,34 @@ def paste_icon(img, icon, cx, cy, t, appear=1.0):
 def chat_frames(p, R):
     """Geeft (frame(t), aantal_seconden) voor een appgesprek-reel. R = render-module (kleuren, fonts, helpers)."""
     W, H = 1080, 1920
-    fm = ImageFont.truetype(R.MED, 60)
     fb = ImageFont.truetype(R.BOLD, 46)
     fs = ImageFont.truetype(R.MED, 32)
     fk = ImageFont.truetype(R.BOLD, 58)
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
-    msgs = []
-    for m in p["chat"]:
-        lines = R.wrap(probe, m["tekst"], fm, 640)
-        w = max(probe.textlength(l, font=fm) for l in lines) + 72
-        h = len(lines) * 80 + 48
-        msgs.append(dict(ik=m.get("van") == "ik", lines=lines, w=w, h=h))
     gap = 30
-    top, bottom = 500, H - 470
-    total = sum(m["h"] for m in msgs) + gap * (len(msgs) - 1)
+    top, bottom = 500, 1320
+    for fsz in range(60, 40, -4):
+        fm = ImageFont.truetype(R.MED, fsz)
+        lh = int(fsz * 1.33)
+        msgs = []
+        for m in p["chat"]:
+            lines = R.wrap(probe, m["tekst"], fm, 640)
+            w = max(probe.textlength(l, font=fm) for l in lines) + 72
+            msgs.append(dict(ik=m.get("van") == "ik", lines=lines, w=w, h=len(lines) * lh + 48))
+        total = sum(m["h"] for m in msgs) + gap * (len(msgs) - 1)
+        if total <= bottom - top:
+            break
     y = top + max(0, (bottom - top - total) / 2)
     times = [0.0]
     for m in msgs[:-1]:
         times.append(times[-1] + 1.1 + 0.04 * sum(len(l) for l in m["lines"]))
+    times[-1] += CLOU_PAUSE
     for m, t0 in zip(msgs, times):
         m["y"], m["t"] = y, t0
         y += m["h"] + gap
-    dur = max(12.0, times[-1] + 4.5)
+    deel = p.get("deel")
+    t_deel = times[-1] + CLOU_HOLD
+    dur = t_deel + (DEEL_HOLD if deel else 0.8)
     name = R.clean(p.get("chat_name") or "")
     kicker = R.clean(p.get("kicker") or "")
 
@@ -163,55 +169,87 @@ def chat_frames(p, R):
             yy = m["y"] + (1 - a) * 24
             d.rounded_rectangle((x, yy, x + m["w"], yy + m["h"]), 40, fill=mix(R.BG, fill, a))
             for j, l in enumerate(m["lines"]):
-                d.text((x + 36, yy + 18 + j * 80), l, font=fm, fill=mix(fill if a < 1 else fill, tcol, a))
+                d.text((x + 36, yy + 18 + j * lh), l, font=fm, fill=mix(fill if a < 1 else fill, tcol, a))
+        draw_deel(img, R, deel, t, t_deel, 1370)
         R.put_logo(img, 260, H - 300)
         return img
 
+    frame.cover_t = 0.2
     return frame, dur
+
+
+# ---------------------------------------------------------------- deel-regel
+CLOU_PAUSE = 1.0   # extra pauze vóór de clou (bovenop de normale tussenpauze)
+CLOU_HOLD = 3.6    # zo lang staat de clou alleen in beeld (twee keer lezen)
+DEEL_HOLD = 2.6    # daarna verschijnt de deel-regel ("Stuur dit naar die oom.")
+
+
+def draw_deel(img, R, text, t, t0, y, col=None, bg=None):
+    """Korte deel-regel die pas ná de clou verschijnt, rustig infadend."""
+    if not text or t < t0:
+        return
+    a = min((t - t0) / 0.4, 1)
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype(R.MED, 50)
+    bg = bg or R.BG
+    col = col or R.INK
+    for j, l in enumerate(R.wrap(d, R.clean(text), f, 860)):
+        d.text((90, y + j * 64), l, font=f, fill=mix(bg, col, a * 0.85))
 
 
 # ---------------------------------------------------------------- lijst
 def list_frames(p, R, icon=None):
+    """Titel (staat er meteen) + 3 regels die één voor één verschijnen; vóór de laatste (de clou) een
+    langere pauze. Links uitgelijnd, groot, zonder bolletjes of streepjes. Binnen de veilige zone."""
     W, H = 1080, 1920
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
-    ft, tl = R.fit(probe, p["titel"], 84, 880, 3)
-    fi = ImageFont.truetype(R.BOLD, 60)
-    fn = ImageFont.truetype(R.BOLD, 50)
-    items = [R.wrap(probe, it, fi, 720) for it in p["items"]]
-    lht, lhi = int(ft.size * 1.22), 78
-    ih = [max(len(ls) * lhi, 96) for ls in items]
-    icon_h = 300 if icon else 0
-    block = icon_h + len(tl) * lht + 70 + sum(ih) + 44 * (len(items) - 1)
-    y0 = max(300, (H - block) / 2 - 60)
-    step = 2.6
+    items = p["items"]
+    top, bottom = 280, 1320           # veilige zone; daaronder komt de deel-regel (1370) en het logo
+    for tsz in (100, 88, 76):
+        ft, tl = R.fit(probe, p["titel"], tsz, 860, 3)
+        done = False
+        for sz in range(80, 50, -4):
+            fi = ImageFont.truetype(R.BOLD, sz)
+            wrapped = [R.wrap(probe, it, fi, 840) for it in items]
+            lht, lhi = int(ft.size * 1.15), int(fi.size * 1.22)
+            ih = [len(w) * lhi for w in wrapped]
+            gap = 56
+            block = len(tl) * lht + 80 + sum(ih) + gap * (len(items) - 1)
+            if block <= bottom - top:
+                done = True
+                break
+        if done:
+            break
+    deel = p.get("deel")
+    y0 = top + max(0, (bottom - top - block) / 2)
+    step = 2.4
     times = [1.0 + i * step for i in range(len(items))]
-    dur = max(12.0, times[-1] + 4.5)
+    times[-1] += CLOU_PAUSE
+    t_deel = times[-1] + CLOU_HOLD
+    dur = t_deel + (DEEL_HOLD if deel else 0.8)
+    cover_t = 0.2
 
     def frame(t):
         img = Image.new("RGB", (W, H), R.BG)
         d = ImageDraw.Draw(img)
         y = y0
-        if icon:
-            paste_icon(img, icon, W / 2, y + 120, t)
-            y += icon_h
-        y = R.center(d, tl, ft, y, R.INK, lht, W)
-        d.rounded_rectangle(((W - 120) / 2, y + 18, (W + 120) / 2, y + 30), 6, fill=R.ORANGE)
-        y += 70
-        for i, (ls, t0) in enumerate(zip(items, times)):
-            a = min(max((t - t0) / 0.4, 0), 1)
+        for j, l in enumerate(tl):
+            d.text((90, y + j * lht), l, font=ft, fill=R.INK)
+        y += len(tl) * lht + 80
+        for i, (ls, t0) in enumerate(zip(wrapped, times)):
+            a = min(max((t - t0) / 0.35, 0), 1)
             if a > 0:
                 last = i == len(items) - 1
-                yy = y + (1 - a) * 26
-                d.ellipse((90, yy, 186, yy + 96), fill=mix(R.BG, R.ORANGE, a))
-                num = str(i + 1)
-                d.text((138 - d.textlength(num, font=fn) / 2, yy + 14), num, font=fn, fill=mix(R.BG, WHITE, a))
                 col = R.ORANGE if last else R.INK
+                yy = y + (1 - a) * 22
                 for j, l in enumerate(ls):
-                    d.text((220, yy + 8 + j * lhi), l, font=fi, fill=mix(R.BG, col, a))
-            y += ih[i] + 44
-        R.put_logo(img, 260, H - 300)
+                    d.text((90, yy + j * lhi), l, font=fi, fill=mix(R.BG, col, a))
+            y += ih[i] + gap
+        draw_deel(img, R, deel, t, t_deel, 1370)
+        R.put_logo(img, 240, H - 300)
         return img
 
+    frame.cover_t = cover_t
     return frame, dur
 
 
@@ -280,7 +318,7 @@ def knal_frames(p, R):
         elif kind == "mid":
             d = 1.3 + 0.16 * nw
         else:
-            d = 3.2
+            d = 0.55 + CLOU_HOLD + (DEEL_HOLD if p.get("deel") else 0.6)
         plan.append(dict(lines=lines, kind=kind, font=f, font2=f2, nlast=nlast, t0=t, dur=d))
         t += d
     total = t
@@ -349,8 +387,11 @@ def knal_frames(p, R):
         prog = min(tt / total, 1)
         d = ImageDraw.Draw(img)
         d.rectangle((80, H - 470, 80 + (W - 160) * prog, H - 462), fill=(DARK if bg == R.ORANGE else R.ORANGE))
+        if sc["kind"] == "clou":
+            draw_deel(img, R, p.get("deel"), lt, 0.55 + CLOU_HOLD, 1370, col=R.BG, bg=DARK)
         if sc["kind"] != "open":
             R.put_logo(img, 200, H - 400)
         return img
 
+    frame.cover_t = 0.2
     return frame, total

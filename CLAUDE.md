@@ -27,6 +27,20 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
   - geen zakelijke succes-/hustle-/"rijk worden"-motivatie of quotes van bekende mensen (stijl Motivatiekoning)
 - Twijfel je of een post "OPKIKKR" is? Dan is hij het niet: schrijf een andere.
 
+## Presentatie & tekst (brief eigenaar 26 december — verplicht)
+
+- **Deel-regel in beeld (`"deel"`)**: elke reel krijgt een korte regel die pas ná de clou verschijnt en past bij de grap, bv. `"Stuur dit naar die oom."`, `"Stuur dit naar wie altijd de oliebollen haalt."`. **Elke keer anders** (check de laatste 10 in queue.json), max. ± 10 woorden, droog. De caption mag ook een doorstuur-oproep hebben, maar niet dezelfde zin.
+- **Automatisch geregeld door render.py** (niet zelf aan sleutelen): omslag = eerste beeld (titel/eerste regel, nooit de clou); titel staat vanaf de eerste seconde; extra pauze vóór de clou; clou ± 3,6 s alleen in beeld; daarna de deel-regel; tekst blijft binnen de veilige zone (niet onder de Instagram-knoppen/caption).
+- **Lijst-vorm**: geen bolletjes/nummers/streepjes meer, gewoon grote tekst. Tijdstempels ("20:30: …") zijn het sterkste format; gebruik het vaak.
+- **Tekst**: een herkenbare situatie, géén advies of les. Begint gewoon, loopt net anders af; **de clou grijpt terug op iets eerder in de post** (zoals "oom vertelt hoe hij afloopt" → "gelukkig weet je het einde al"). Droog en kort, geen emoji in beeld, weinig uitroeptekens.
+- **Vermijd deze woorden**: geloof, droom, kracht, reis, strijd (en ander zweverig coach-taalgebruik: "jij kan dit", "elke stap telt", "jouw journey").
+
+## Anonimiteit (harde regel)
+
+- Het account is **anoniem**. Gebruik nooit foto's, naam, woonplaats, huisdieren, auto of andere pagina's van de eigenaar — ook niet in bijschriften, hashtags, locatietags of bestandsnamen. Nooit een locatietag.
+- Nooit automatisch reageren, liken of volgen, en zeker niet richting andere accounts van de eigenaar.
+- Beeld: alleen eigen tekenstijl/eigen gemaakte graphics. Een vaste tekenstijl of eigen figuurtje alleen na overleg met de eigenaar.
+
 ## Hoe het systeem werkt
 
 | Onderdeel | Wie schrijft | Wat |

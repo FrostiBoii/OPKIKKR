@@ -14,7 +14,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel_styles import chat_frames, list_frames, knal_frames, make_icon, paste_icon
+from reel_styles import chat_frames, list_frames, knal_frames, make_icon, paste_icon, CLOU_PAUSE, CLOU_HOLD, DEEL_HOLD
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "data", "queue.json")
@@ -101,7 +101,7 @@ def card(main, sub="", label=None, W=1080, H=1350):
     return img
 
 
-def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=None, icon=None):
+def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=None, icon=None, deel=None):
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
     fonts = [fit(probe, t, 92 if i < len(lines) - 1 else 100, 880, 3) for i, t in enumerate(lines)]
     gap = 70
@@ -113,7 +113,9 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=
     kicker = clean(kicker) if kicker else None
     # langere reels (± 13–14 s): meer leestijd en een rustig einde, zodat muziek niet abrupt afkapt
     step, fade = 3.0, 0.6
-    n = int(max(13.0, step * len(lines) + 4.5) * fps)
+    starts = [i * step + (CLOU_PAUSE if i == len(lines) - 1 and i > 0 else 0) for i in range(len(lines))]
+    t_deel = starts[-1] + CLOU_HOLD
+    n = int((t_deel + (DEEL_HOLD if deel else 0.8)) * fps)
 
     def frame(t):
         img = Image.new("RGB", (W, H), BG)
@@ -125,7 +127,7 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=
             paste_icon(img, icon_img, W / 2, y0 - (110 if kicker else 0) - 170, t)
         for i, (f, ls) in enumerate(fonts):
             # de eerste zin (de hook) staat er meteen vanaf het eerste beeld
-            a = 1 if i == 0 else min(max((t - i * step) / fade, 0), 1)
+            a = 1 if i == 0 else min(max((t - starts[i]) / fade, 0), 1)
             if a > 0:
                 col = ORANGE if i == len(fonts) - 1 and len(fonts) > 1 else INK
                 col = tuple(int(BG[c] + (col[c] - BG[c]) * a) for c in range(3))
@@ -133,6 +135,13 @@ def reel(lines, outdir, W=1080, H=1920, fps=30, name="reel", cover=True, kicker=
                 for j, l in enumerate(ls):
                     d.text(((W - d.textlength(l, font=f)) / 2, y + (1 - a) * 30 + j * lh), l, font=f, fill=col)
             y += heights[i] + gap
+        if deel and t >= t_deel:
+            dd = ImageDraw.Draw(img)
+            fdl = ImageFont.truetype(MED, 50)
+            a2 = min((t - t_deel) / 0.4, 1)
+            for j, l in enumerate(wrap(dd, clean(deel), fdl, 860)):
+                dd.text(((W - dd.textlength(l, font=fdl)) / 2, 1370 + j * 64), l, font=fdl,
+                        fill=tuple(int(BG[c] + (INK[c] - BG[c]) * a2 * 0.85) for c in range(3)))
         put_logo(img, 260, H - 300)
         return img
 
@@ -152,11 +161,13 @@ def zoomed(frame, dur, W=1080, H=1920):
 
 
 def video(frame, dur, outdir, name="reel", cover=True, fps=30, zoom=True):
+    # omslag = vroeg beeld (titel/eerste regel), nooit de clou verklappen
+    cover_t = getattr(frame, "cover_t", 0.2)
     f = zoomed(frame, dur) if zoom else frame
     n = int(dur * fps)
     encode(f, n, fps, os.path.join(outdir, name + ".mp4"))
     if cover:
-        f(dur).save(os.path.join(outdir, "cover.jpg"), quality=92)
+        f(cover_t).save(os.path.join(outdir, "cover.jpg"), quality=92)
         return [name + ".mp4", "cover.jpg"]
     return [name + ".mp4"]
 
@@ -254,7 +265,7 @@ def render_post(p):
             fr, dur = list_frames(p, R, icon)
             files = video(fr, dur, outdir)
         else:
-            files = reel(p["lines"], outdir, kicker=p.get("kicker"), icon=p.get("icon"))
+            files = reel(p["lines"], outdir, kicker=p.get("kicker"), icon=p.get("icon"), deel=p.get("deel"))
     else:
         raise ValueError(f"onbekend formaat {fmt}")
     return [f"media/{p['id']}/{f}" for f in files]

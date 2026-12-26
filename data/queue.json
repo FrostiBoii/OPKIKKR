@@ -1340,7 +1340,8 @@
       "media": [
         "media/20261227-1000-humor-reel/reel.mp4",
         "media/20261227-1000-humor-reel/cover.jpg"
-      ]
+      ],
+      "deel": "Stuur dit naar wie ook geen idee heeft welke dag het is."
     },
     {
       "id": "20261228-1930-humor-reel",
@@ -1368,7 +1369,8 @@
       "media": [
         "media/20261228-1930-humor-reel/reel.mp4",
         "media/20261228-1930-humor-reel/cover.jpg"
-      ]
+      ],
+      "deel": "Stuur dit naar wie altijd de oliebollen haalt."
     },
     {
       "id": "20261229-1930-humor-reel",
@@ -1396,7 +1398,8 @@
       "media": [
         "media/20261229-1930-humor-reel/reel.mp4",
         "media/20261229-1930-humor-reel/cover.jpg"
-      ]
+      ],
+      "deel": "Stuur dit naar je sportmaatje van januari."
     }
   ]
 }
