@@ -1369,6 +1369,34 @@
         "media/20261228-1930-humor-reel/reel.mp4",
         "media/20261228-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261229-1930-humor-reel",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Mijn zoekgeschiedenis|van 2026. Eerlijk.",
+      "items": [
+        "Januari:|'snel fit|worden tips'",
+        "Juni:|'Oranje vandaag|hoe laat'",
+        "29 december:|'fit worden|in twee dagen'"
+      ],
+      "caption": "Iedereen deelt nu z'n jaaroverzicht, dit is het mijne 🔍 Wat stond er bij jou bovenaan?\n\nStuur dit naar degene die in januari óók zo fanatiek begon 👇\n\n#opkikkr #jaaroverzicht #2026",
+      "topic": "zoekgeschiedenis van het jaar: in januari fit willen worden, eind december het in twee dagen proberen",
+      "trend": "Jaaroverzichten-week (Google Year in Search 2026: WK en het weer bovenaan); nog twee dagen in 2026",
+      "music": [
+        "funny",
+        "upbeat",
+        "happy"
+      ],
+      "created": "2026-12-26T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261229-1930-humor-reel/reel.mp4",
+        "media/20261229-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
