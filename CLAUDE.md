@@ -39,7 +39,7 @@ Reels krijgen bij het plaatsen automatisch trending muziek (Instagram Audio API,
 
 - Het account is **anoniem**. Gebruik nooit foto's, naam, woonplaats, huisdieren, auto of andere pagina's van de eigenaar — ook niet in bijschriften, hashtags, locatietags of bestandsnamen. Nooit een locatietag.
 - Nooit automatisch reageren, liken of volgen, en zeker niet richting andere accounts van de eigenaar.
-- Beeld: alleen eigen tekenstijl/eigen gemaakte graphics. Een vaste tekenstijl of eigen figuurtje alleen na overleg met de eigenaar.
+- Beeld: alleen tekst in de eigen huisstijl. Een kikker-mascotte is twee keer getest en afgewezen (27 december): niet opnieuw voorstellen of gebruiken.
 
 ## Hoe het systeem werkt
 
