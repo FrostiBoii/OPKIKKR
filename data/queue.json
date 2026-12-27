@@ -1400,6 +1400,53 @@
         "media/20261229-1930-humor-reel/cover.jpg"
       ],
       "deel": "Stuur dit naar je sportmaatje van januari."
+    },
+    {
+      "id": "20261230-1930-humor-reel",
+      "date": "2026-12-30",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Oud & Nieuw",
+      "kicker": "30 december, groepsapp:",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Oké. Wat doen|we morgen?"
+        },
+        {
+          "van": "ik",
+          "tekst": "Geen idee. Wat|deden we vorig jaar?"
+        },
+        {
+          "van": "ander",
+          "tekst": "Precies dit gesprek.|Op 30 december."
+        },
+        {
+          "van": "ik",
+          "tekst": "En toen?"
+        },
+        {
+          "van": "ander",
+          "tekst": "Bij jou thuis.|Jij haalt de oliebollen."
+        }
+      ],
+      "deel": "Stuur dit naar de groepsapp zonder plan.",
+      "caption": "Elk jaar hetzelfde: nog één dag te gaan en niemand heeft een plan 🎆 Weet jij al waar je morgen bent?\n\nStuur dit naar degene bij wie het altijd 'toevallig' uitkomt 👇\n\n#opkikkr #oudennieuw #groepsapp",
+      "topic": "groepsapp die op 30 december nog steeds geen oud & nieuw-plan heeft; net als vorig jaar eindigt het bij jou thuis",
+      "trend": "30 december: oudejaarsplannen nog niet rond (oudejaarsavond do 31/12, regenachtig en kouder)",
+      "music": [
+        "funny",
+        "party",
+        "upbeat"
+      ],
+      "created": "2026-12-27T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261230-1930-humor-reel/reel.mp4",
+        "media/20261230-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
