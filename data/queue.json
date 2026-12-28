@@ -1447,6 +1447,35 @@
         "media/20261230-1930-humor-reel/reel.mp4",
         "media/20261230-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20261231-1930-humor-reel",
+      "date": "2026-12-31",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Oudejaarsavond:|nog één spelletje|vóór twaalf uur",
+      "items": [
+        "21:00: Rummikub|op tafel.|Ruim op tijd.",
+        "23:20: Tante denkt na|over één steen.|Al twintig minuten.",
+        "00:07: Steen gelegd.|Gelukkig nieuwjaar.|Zeven minuten geleden."
+      ],
+      "deel": "Stuur dit naar wie altijd te lang nadenkt.",
+      "caption": "Oudejaarsavond met de familie: het spelletje wint het van de klok 🎲 Wie denkt er bij jullie het langst na over één zet?\n\nStuur dit naar die ene die bij elk spelletje een kwartier nodig heeft 👇\n\n#opkikkr #oudejaarsavond #spelletjesavond",
+      "topic": "oudejaarsavond spelletje met familie; tante denkt zo lang na dat iedereen twaalf uur mist",
+      "trend": "Oudejaarsavond do 31/12: thuis met familie, spelletjes en aftellen naar twaalf (nat en koud weer, binnen blijven)",
+      "music": [
+        "funny",
+        "party",
+        "cozy"
+      ],
+      "created": "2026-12-28T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20261231-1930-humor-reel/reel.mp4",
+        "media/20261231-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
