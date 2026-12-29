@@ -1,115 +1,115 @@
 {
-  "updated": "2026-12-29T01:39:12+01:00",
+  "updated": "2026-12-29T06:25:15+01:00",
   "accounts": {
     "rumag": {
       "ok": true,
-      "followers": 1083917,
+      "followers": 1083904,
       "media_count": 15051,
       "median_engagement": 0.0007,
       "posts": [
         {
           "caption": "Zaterdag in de stad, kort samengevat.\n\nDeze deken shop je via de link in bio.",
-          "likes": 607,
+          "likes": 659,
           "comments": 12,
           "type": "FEED",
           "timestamp": "2026-12-28T21:00:22+0000",
           "permalink": "https://www.instagram.com/p/DhgaxMIjy7S/",
-          "engagement": 0.00057,
-          "x_gemiddeld": 0.81
+          "engagement": 0.00062,
+          "x_gemiddeld": 0.89
         },
         {
           "caption": "Tag degene die altijd eerst afkoelt.\n\nDeze ballon shop je via de link in bio.",
-          "likes": 449,
+          "likes": 462,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-28T19:00:21+0000",
           "permalink": "https://www.instagram.com/p/DhgNCGRETpm/",
-          "engagement": 0.00041,
-          "x_gemiddeld": 0.59
+          "engagement": 0.00043,
+          "x_gemiddeld": 0.61
         },
         {
           "caption": "Nee is een volledige zin.\n\nDeze sweater shop je via de link in bio.",
-          "likes": 628,
+          "likes": 637,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-28T17:00:20+0000",
           "permalink": "https://www.instagram.com/p/Dhf_TMqmwex/",
-          "engagement": 0.00058,
-          "x_gemiddeld": 0.83
+          "engagement": 0.00059,
+          "x_gemiddeld": 0.84
         },
         {
           "caption": "Niet naar hem appen. Laat het ‘m via via weten.\n\nDeze hoodie shop je via de link in bio.",
-          "likes": 700,
+          "likes": 712,
           "comments": 14,
           "type": "FEED",
           "timestamp": "2026-12-28T14:00:20+0000",
           "permalink": "https://www.instagram.com/p/Dhfqsx2F6t_/",
-          "engagement": 0.00066,
-          "x_gemiddeld": 0.94
+          "engagement": 0.00067,
+          "x_gemiddeld": 0.96
         },
         {
           "caption": "Tag die ene lavalamp uit je vriendengroep.\n\nDit schort shop je via de link in bio.",
-          "likes": 885,
+          "likes": 896,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-28T12:00:23+0000",
           "permalink": "https://www.instagram.com/p/Dhfc-QxERPy/",
-          "engagement": 0.00082,
-          "x_gemiddeld": 1.17
+          "engagement": 0.00083,
+          "x_gemiddeld": 1.19
         },
         {
           "caption": "Wie zou jij als eerste laten bespugen?\n\nDeze hoodie shop je via de link in bio.",
-          "likes": 1511,
-          "comments": 25,
+          "likes": 1526,
+          "comments": 26,
           "type": "FEED",
           "timestamp": "2026-12-28T10:00:21+0000",
           "permalink": "https://www.instagram.com/p/DhfPO80HHno/",
-          "engagement": 0.00142,
-          "x_gemiddeld": 2.03
-        },
-        {
-          "caption": "Tag iemand bij wie jij dit denkt.\n\nDit slabbetje shop je via de link in bio.",
-          "likes": 800,
-          "comments": 7,
-          "type": "FEED",
-          "timestamp": "2026-12-28T08:00:21+0000",
-          "permalink": "https://www.instagram.com/p/DhfBgQIkdel/",
-          "engagement": 0.00074,
-          "x_gemiddeld": 1.06
-        },
-        {
-          "caption": "Je mag best zeggen dat het even niet gaat.\n\nDeze draagtas shop je via de link in bio.",
-          "likes": 1545,
-          "comments": 9,
-          "type": "FEED",
-          "timestamp": "2026-12-28T06:00:22+0000",
-          "permalink": "https://www.instagram.com/p/DhezxZRn1qU/",
           "engagement": 0.00143,
           "x_gemiddeld": 2.04
         },
         {
+          "caption": "Tag iemand bij wie jij dit denkt.\n\nDit slabbetje shop je via de link in bio.",
+          "likes": 805,
+          "comments": 8,
+          "type": "FEED",
+          "timestamp": "2026-12-28T08:00:21+0000",
+          "permalink": "https://www.instagram.com/p/DhfBgQIkdel/",
+          "engagement": 0.00075,
+          "x_gemiddeld": 1.07
+        },
+        {
+          "caption": "Je mag best zeggen dat het even niet gaat.\n\nDeze draagtas shop je via de link in bio.",
+          "likes": 1563,
+          "comments": 9,
+          "type": "FEED",
+          "timestamp": "2026-12-28T06:00:22+0000",
+          "permalink": "https://www.instagram.com/p/DhezxZRn1qU/",
+          "engagement": 0.00145,
+          "x_gemiddeld": 2.07
+        },
+        {
           "caption": "Geef mij maar zes weken niks doen.\n\nDeze deurmat shop je via de link in bio.",
-          "likes": 1252,
+          "likes": 1261,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-27T21:00:21+0000",
           "permalink": "https://www.instagram.com/p/Dhd1-EMCXCi/",
-          "engagement": 0.00116,
-          "x_gemiddeld": 1.66
+          "engagement": 0.00117,
+          "x_gemiddeld": 1.67
         },
         {
           "caption": "Wat heb jij overgehouden aan je ex?\n\nDeze sweater shop je via de link in bio.",
-          "likes": 422,
+          "likes": 424,
           "comments": 5,
           "type": "FEED",
           "timestamp": "2026-12-27T19:00:29+0000",
           "permalink": "https://www.instagram.com/p/DhdoPRPDiZ1/",
-          "engagement": 0.00039,
-          "x_gemiddeld": 0.56
+          "engagement": 0.0004,
+          "x_gemiddeld": 0.57
         },
         {
           "caption": "Tag haar. Nu.\n\nDeze deken shop je via de link in bio.",
-          "likes": 565,
+          "likes": 567,
           "comments": 17,
           "type": "FEED",
           "timestamp": "2026-12-27T17:00:23+0000",
@@ -129,17 +129,17 @@
         },
         {
           "caption": "Tag iemand die dit ook kan.\n\nDit tegeltje shop je via de link in bio.",
-          "likes": 598,
+          "likes": 601,
           "comments": 3,
           "type": "FEED",
           "timestamp": "2026-12-27T12:00:43+0000",
           "permalink": "https://www.instagram.com/p/Dhc4NINCGL0/",
-          "engagement": 0.00055,
-          "x_gemiddeld": 0.79
+          "engagement": 0.00056,
+          "x_gemiddeld": 0.8
         },
         {
           "caption": "Nieuw jaar, kleinere kring.\n\nDit rompertje shop je via de link in bio.",
-          "likes": 2076,
+          "likes": 2081,
           "comments": 16,
           "type": "FEED",
           "timestamp": "2026-12-27T10:00:41+0000",
@@ -149,27 +149,27 @@
         },
         {
           "caption": "Voor wie dit vandaag nodig heeft.\n\nDeze deurmat shop je via de link in bio.",
-          "likes": 1039,
+          "likes": 1045,
           "comments": 3,
           "type": "FEED",
           "timestamp": "2026-12-27T08:00:44+0000",
           "permalink": "https://www.instagram.com/p/DhccvcdiBYo/",
-          "engagement": 0.00096,
-          "x_gemiddeld": 1.37
+          "engagement": 0.00097,
+          "x_gemiddeld": 1.39
         },
         {
           "caption": "Iedereen kent er eentje.\n\nDeze ballon shop je via de link in bio.",
-          "likes": 1251,
+          "likes": 1257,
           "comments": 8,
           "type": "FEED",
           "timestamp": "2026-12-27T06:00:21+0000",
           "permalink": "https://www.instagram.com/p/DhcO-cqD65g/",
-          "engagement": 0.00116,
-          "x_gemiddeld": 1.66
+          "engagement": 0.00117,
+          "x_gemiddeld": 1.67
         },
         {
           "caption": "We hebben allemaal een Patricia.\n\nDeze sweater shop je via de link in bio.",
-          "likes": 699,
+          "likes": 700,
           "comments": 13,
           "type": "FEED",
           "timestamp": "2026-12-26T21:00:23+0000",
@@ -179,7 +179,7 @@
         },
         {
           "caption": "Tag je favoriete tante.\n\nDit schort shop je via de link in bio.",
-          "likes": 506,
+          "likes": 508,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-26T19:00:21+0000",
@@ -189,7 +189,7 @@
         },
         {
           "caption": "Liever naar boven kijken dan naar de bar.\n\nDeze mok shop je via de link in bio.",
-          "likes": 613,
+          "likes": 615,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-26T17:00:31+0000",
@@ -199,7 +199,7 @@
         },
         {
           "caption": "Geef het maar toe, jij ook.\n\nDeze scheurkalender shop je via de link in bio.",
-          "likes": 709,
+          "likes": 711,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-26T14:00:21+0000",
@@ -209,7 +209,7 @@
         },
         {
           "caption": "Tag degene die dit altijd perfect doet.\n\nDeze sweater shop je via de link in bio.",
-          "likes": 811,
+          "likes": 812,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-26T12:00:22+0000",
@@ -219,7 +219,7 @@
         },
         {
           "caption": "Je weet wie je bent. En ik ook.\n\nDeze deurmat shop je via de link in bio.",
-          "likes": 750,
+          "likes": 751,
           "comments": 5,
           "type": "FEED",
           "timestamp": "2026-12-26T10:00:22+0000",
@@ -229,7 +229,7 @@
         },
         {
           "caption": "Stuur dit naar je vriendin die altijd alles regelt.\n\nDit t-shirt shop je via de link in bio.",
-          "likes": 852,
+          "likes": 853,
           "comments": 1,
           "type": "FEED",
           "timestamp": "2026-12-26T08:00:22+0000",
@@ -261,73 +261,73 @@
     },
     "dumpert": {
       "ok": true,
-      "followers": 2939839,
+      "followers": 2939799,
       "media_count": 8105,
       "median_engagement": 0.00295,
       "posts": [
         {
           "caption": "Terugslag? Voel je helemaal niks van joh!",
-          "likes": 7259,
-          "comments": 91,
+          "likes": 7524,
+          "comments": 98,
           "type": "REELS",
           "timestamp": "2026-12-28T18:54:58+0000",
           "permalink": "https://www.instagram.com/reel/DhgMZJODHHo/",
-          "engagement": 0.0025,
-          "x_gemiddeld": 0.85
+          "engagement": 0.00259,
+          "x_gemiddeld": 0.88
         },
         {
           "caption": "Even de high score pakken op de boksbal!",
-          "likes": 6247,
-          "comments": 39,
+          "likes": 6375,
+          "comments": 40,
           "type": "REELS",
           "timestamp": "2026-12-28T13:22:35+0000",
           "permalink": "https://www.instagram.com/reel/DhfmWdtAL5C/",
-          "engagement": 0.00214,
-          "x_gemiddeld": 0.73
+          "engagement": 0.00218,
+          "x_gemiddeld": 0.74
         },
         {
           "caption": "Verveling tijdens kerst.",
-          "likes": 1816,
-          "comments": 10,
+          "likes": 1837,
+          "comments": 12,
           "type": "REELS",
           "timestamp": "2026-12-28T10:25:48+0000",
           "permalink": "https://www.instagram.com/reel/DhfSH3DAkbB/",
-          "engagement": 0.00062,
+          "engagement": 0.00063,
           "x_gemiddeld": 0.21
         },
         {
           "caption": "Kerstdiner loopt uit de hand! Van tiktoktrend naar faceplant...",
-          "likes": 10851,
+          "likes": 10877,
           "comments": 117,
           "type": "REELS",
           "timestamp": "2026-12-27T19:25:46+0000",
           "permalink": "https://www.instagram.com/reel/DhdrG3EAqXY/",
-          "engagement": 0.00373,
-          "x_gemiddeld": 1.26
+          "engagement": 0.00374,
+          "x_gemiddeld": 1.27
         },
         {
           "caption": "Carbidje knallen gaat ffff.. bijna fout!",
-          "likes": 25072,
+          "likes": 25106,
           "comments": 114,
           "type": "REELS",
           "timestamp": "2026-12-27T14:53:00+0000",
           "permalink": "https://www.instagram.com/reel/DhdL5_tlHLv/",
-          "engagement": 0.00857,
+          "engagement": 0.00858,
           "x_gemiddeld": 2.91
         },
         {
           "caption": "Lavast gelukkig nieuwjaar en dikke ...... van Teunis",
-          "likes": 25229,
+          "likes": 25251,
           "comments": 88,
           "type": "FEED",
           "timestamp": "2026-12-27T08:26:30+0000",
           "permalink": "https://www.instagram.com/p/DhcftKUG87f/",
-          "engagement": 0.00861,
+          "engagement": 0.00862,
           "x_gemiddeld": 2.92
         },
         {
           "caption": "Gezellige kerst gehad, beetje teveel genomen..",
-          "likes": 7280,
+          "likes": 7288,
           "comments": 122,
           "type": "REELS",
           "timestamp": "2026-12-26T16:02:49+0000",
@@ -337,27 +337,27 @@
         },
         {
           "caption": "Koning trekzak",
-          "likes": 8661,
-          "comments": 110,
+          "likes": 8668,
+          "comments": 112,
           "type": "REELS",
           "timestamp": "2026-12-26T13:58:11+0000",
           "permalink": "https://www.instagram.com/reel/Dhag0ubCu1L/",
-          "engagement": 0.00298,
+          "engagement": 0.00299,
           "x_gemiddeld": 1.01
         },
         {
           "caption": "Veilig met carbid: de juniortutorial",
-          "likes": 13908,
+          "likes": 13920,
           "comments": 207,
           "type": "REELS",
           "timestamp": "2026-12-26T09:28:20+0000",
           "permalink": "https://www.instagram.com/reel/DhaB8cyGWdm/",
-          "engagement": 0.0048,
+          "engagement": 0.00481,
           "x_gemiddeld": 1.63
         },
         {
           "caption": "Raak!",
-          "likes": 4207,
+          "likes": 4215,
           "comments": 47,
           "type": "REELS",
           "timestamp": "2026-12-25T18:21:14+0000",
@@ -377,7 +377,7 @@
         },
         {
           "caption": "Het is ook nooit goed...",
-          "likes": 8353,
+          "likes": 8359,
           "comments": 113,
           "type": "FEED",
           "timestamp": "2026-12-25T16:07:59+0000",
@@ -387,7 +387,7 @@
         },
         {
           "caption": "Kerkviering gaat soepel",
-          "likes": 18765,
+          "likes": 18781,
           "comments": 187,
           "type": "REELS",
           "timestamp": "2026-12-25T14:37:58+0000",
@@ -397,27 +397,27 @@
         },
         {
           "caption": "Haha, had je oma een bakkie teveel op gisteravond?",
-          "likes": 27716,
-          "comments": 282,
+          "likes": 27750,
+          "comments": 283,
           "type": "REELS",
           "timestamp": "2026-12-25T08:58:35+0000",
           "permalink": "https://www.instagram.com/reel/DhXZv3eD2x3/",
-          "engagement": 0.00952,
+          "engagement": 0.00954,
           "x_gemiddeld": 3.23
         },
         {
           "caption": "Vrouw in Tesla weet de rem niet te vinden..",
-          "likes": 13011,
+          "likes": 13016,
           "comments": 319,
           "type": "REELS",
           "timestamp": "2026-12-24T20:22:22+0000",
           "permalink": "https://www.instagram.com/reel/DhWDJtysXRu/",
-          "engagement": 0.00453,
+          "engagement": 0.00454,
           "x_gemiddeld": 1.54
         },
         {
           "caption": "BOODSCHAP!",
-          "likes": 6321,
+          "likes": 6322,
           "comments": 41,
           "type": "FEED",
           "timestamp": "2026-12-24T14:10:38+0000",
@@ -427,17 +427,17 @@
         },
         {
           "caption": "Niks beters te doen? Ga stoplichtje pesten",
-          "likes": 15276,
+          "likes": 15301,
           "comments": 1008,
           "type": "REELS",
           "timestamp": "2026-12-24T08:31:46+0000",
           "permalink": "https://www.instagram.com/reel/DhUx4ndkky-/",
-          "engagement": 0.00554,
+          "engagement": 0.00555,
           "x_gemiddeld": 1.88
         },
         {
           "caption": "Dikke ku... van ons!",
-          "likes": 11980,
+          "likes": 11982,
           "comments": 37,
           "type": "FEED",
           "timestamp": "2026-12-23T21:26:02+0000",
@@ -447,7 +447,7 @@
         },
         {
           "caption": "Schwalbe of niet?",
-          "likes": 5658,
+          "likes": 5662,
           "comments": 47,
           "type": "REELS",
           "timestamp": "2026-12-23T19:31:16+0000",
@@ -457,7 +457,7 @@
         },
         {
           "caption": "De beste klappers van het jaar in de DumpertReeten Kerst-special met rayenpanday hoevetterdebetter ginajuly én renevanleeuwen ! Link in bioooo",
-          "likes": 8353,
+          "likes": 8360,
           "comments": 43,
           "type": "REELS",
           "timestamp": "2026-12-23T16:57:23+0000",
@@ -467,7 +467,7 @@
         },
         {
           "caption": "Kerstborrel was weer super, tot volgend jaar hè",
-          "likes": 19963,
+          "likes": 19968,
           "comments": 107,
           "type": "FEED",
           "timestamp": "2026-12-23T11:37:57+0000",
@@ -477,7 +477,7 @@
         },
         {
           "caption": "Plaatje aanvragen voor het goeie doel!",
-          "likes": 4976,
+          "likes": 4977,
           "comments": 125,
           "type": "FEED",
           "timestamp": "2026-12-22T16:08:20+0000",
@@ -497,7 +497,7 @@
         },
         {
           "caption": "Geniaal plan weer...",
-          "likes": 1807,
+          "likes": 1809,
           "comments": 11,
           "type": "REELS",
           "timestamp": "2026-12-22T08:04:21+0000",
@@ -507,7 +507,7 @@
         },
         {
           "caption": "“Niet goed is opnieuw!” | Ad | Ontdek wat trots met je doet. Check het hele verhaal van Sergeant-Majoor Moreno over werken bij de Landmacht via de link in bio! werkenbijdefensie ginajuly",
-          "likes": 5684,
+          "likes": 5687,
           "comments": 78,
           "type": "REELS",
           "timestamp": "2026-12-21T20:01:57+0000",
@@ -519,39 +519,39 @@
     },
     "motivatiekoning": {
       "ok": true,
-      "followers": 200520,
+      "followers": 200519,
       "media_count": 4156,
       "median_engagement": 0.00178,
       "posts": [
         {
           "caption": "Eurostat vroeg in heel Europa of mensen van 16 jaar en ouder het afgelopen jaar een boek hadden gelezen. In Roemenië en Italië las bijna twee op de drie mensen geen enkel boek. In Zwitserland was dat maar een op de vijf.\n\nIn Nederland las 32,7 procent het hele jaar geen boek, ruim onder het Europese gemiddelde van 47 procent. Het gaat om de meest recente meting, uit 2022.\n\nBron: Eurostat",
-          "likes": 99,
+          "likes": 108,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-28T18:05:01+0000",
           "permalink": "https://www.instagram.com/p/DhgGyjeJOum/",
-          "engagement": 0.00049,
-          "x_gemiddeld": 0.28
+          "engagement": 0.00054,
+          "x_gemiddeld": 0.3
         },
         {
           "caption": "Tom Crist uit Calgary in Canada won in 2013 de grootste jackpot ooit in zijn stad, omgerekend zo’n €25 miljoen. Hij hoorde het tijdens een potje golf. Zijn vrouw Jan was een jaar eerder na een lange ziekte aan kanker overleden.\n\nHij besloot elke cent weg te geven, via een familiefonds aan goede doelen. De eerste cheque ging naar het kankercentrum in Calgary waar zijn vrouw behandeld werd.",
-          "likes": 71,
+          "likes": 73,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-28T16:41:31+0000",
           "permalink": "https://www.instagram.com/p/Dhf9HBCBpC1/",
-          "engagement": 0.00035,
+          "engagement": 0.00036,
           "x_gemiddeld": 0.2
         },
         {
           "caption": "Met wie zou jij hierheen willen? 🎸\n\nOp 26 juni 2027 komen Die Antwoord & Pendulum naar Tilburg. Kaarten zijn te koop op liveatspoorpark.nl 🎟️\n\n#liveatspoorpark #tilburg",
-          "likes": 51,
+          "likes": 52,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-27T20:25:35+0000",
           "permalink": "https://www.instagram.com/p/DhdyAB8JLWj/",
-          "engagement": 0.00025,
-          "x_gemiddeld": 0.14
+          "engagement": 0.00026,
+          "x_gemiddeld": 0.15
         },
         {
           "caption": "Van alle werkenden tussen 15 en 64 jaar werkt in Nederland 42,7 procent in deeltijd. Dat is het hoogste van Europa. Gemiddeld in de EU is het 17,7 procent, in Bulgarije maar 1,7 procent.\n\nOok bij mannen staat Nederland bovenaan, en van de vrouwen werkt zelfs 63 procent in deeltijd. Swipe voor de hele lijst.\n\nBron: Eurostat (2025)",
@@ -575,27 +575,27 @@
         },
         {
           "caption": "Len (43), manager in het onderwijs in Virginia, vertelt op TikTok dat een directeur haar in haar Maserati naar het werk zag rijden. Twee weken later kreeg ze een loonsverlaging van zo’n €14.250 aangeboden.\n\nIn een vergadering zou een directeur gezegd hebben: ‘Ze rijdt nu in een Maserati. We betalen haar te goed.’ Ze nam ontslag. Haar advies: ‘Laat je mooie spullen thuis.’",
-          "likes": 363,
+          "likes": 366,
           "comments": 1,
           "type": "FEED",
           "timestamp": "2026-12-26T14:55:03+0000",
           "permalink": "https://www.instagram.com/p/DhWEZJ7hUdb/",
-          "engagement": 0.00182,
-          "x_gemiddeld": 1.02
+          "engagement": 0.00183,
+          "x_gemiddeld": 1.03
         },
         {
           "caption": "Finn Spek uit Den Bosch speelt in het G team van VV Trinitas in Oisterwijk, en iedereen ziet het: hij lijkt sprekend op Erling Haaland. Op Mallorca wilde een groep Duitsers met hem op de foto, en in een discotheek in Turkije kwamen er Nederlandse meiden op hem af. Een van hen is nu zijn vriendin.\n\nEen teamgenoot tagde Haaland zelf in een foto van Finn. Het antwoord van de spits: ‘hé, bro’.\n\nBron: ",
-          "likes": 948,
+          "likes": 955,
           "comments": 6,
           "type": "FEED",
           "timestamp": "2026-12-26T11:45:02+0000",
           "permalink": "https://www.instagram.com/p/DhWDoAtBS0S/",
-          "engagement": 0.00476,
-          "x_gemiddeld": 2.67
+          "engagement": 0.00479,
+          "x_gemiddeld": 2.69
         },
         {
           "caption": "Tag degene met wie jij naar Intents wil in 2027! 🤩🎡🚀\n\n#intentsfestival #ad",
-          "likes": 323,
+          "likes": 324,
           "comments": 11,
           "type": "FEED",
           "timestamp": "2026-12-26T11:27:25+0000",
@@ -605,17 +605,17 @@
         },
         {
           "caption": "John Kosterman uit Zwolle noemt zichzelf de Geluksmakelaar. In november won een klant van zijn winkel de jackpot van de Staatsloterij: €25,9 miljoen, de grootste prijs ooit uit zijn zaak. Ook het winnende Oudejaarslot van 2015 kwam bij hem vandaan.\n\nHoe dat kan? Mensen zeggen dat er aardstralen onder de winkel lopen. Een indianenopperhoofd stuurde hem zelfs een telegram dat zijn stam de winkel had",
-          "likes": 468,
+          "likes": 469,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-25T14:45:03+0000",
           "permalink": "https://www.instagram.com/p/DhWDQPFBQ7g/",
-          "engagement": 0.00234,
-          "x_gemiddeld": 1.31
+          "engagement": 0.00235,
+          "x_gemiddeld": 1.32
         },
         {
           "caption": "Tatiana Fokker (34) uit Hellevoetsluis raakte vijf jaar geleden zwanger van een drieling. Tijdens de zwangerschap liep haar relatie stuk en kwam haar tandenbleekbedrijf in de problemen. Vanaf de geboorte stond ze er alleen voor, met schulden.\n\nHaar 135.000 volgers op Instagram wilden al lang helpen. Toen ze een inzameling startte, stond er binnen een week €124.000. ‘Ze hebben mij vrijgekocht.’ Ze ",
-          "likes": 420,
+          "likes": 421,
           "comments": 3,
           "type": "FEED",
           "timestamp": "2026-12-25T09:40:04+0000",
@@ -635,13 +635,13 @@
         },
         {
           "caption": "De watertoren van Bergen op Zoom is een rijksmonument van eind 19e eeuw en zo’n 35 meter hoog. Kunstenaar Marius Dielemans maakte er een woning van.\n\nEr zijn acht woonlagen met houten trappen, een sauna, een bad en helemaal bovenin een ruimte met uitzicht over de stad. Vraagprijs: €1.295.000.\n\nBron: Man Man, Funda",
-          "likes": 427,
+          "likes": 428,
           "comments": 3,
           "type": "FEED",
           "timestamp": "2026-12-24T16:05:01+0000",
           "permalink": "https://www.instagram.com/p/DhVl1c6JG0X/",
-          "engagement": 0.00214,
-          "x_gemiddeld": 1.2
+          "engagement": 0.00215,
+          "x_gemiddeld": 1.21
         },
         {
           "caption": "Met wie ga jij naar het Moco Museum? 🤩🇳🇱\n\nGebruik code MOCOCLIPS20 voor 20% korting op je ticket.\n\n#ad",
@@ -655,13 +655,13 @@
         },
         {
           "caption": "Mr Polska haalt grap uit tijdens FANTASM ON TOUR 😂\n\nBekijk de nieuwste video nu op YouTube! \n\n#fantasmontour #ad",
-          "likes": 227,
+          "likes": 228,
           "comments": 0,
           "type": "FEED",
           "timestamp": "2026-12-23T18:54:35+0000",
           "permalink": "https://www.instagram.com/p/DhTUZ92pFBa/",
-          "engagement": 0.00113,
-          "x_gemiddeld": 0.63
+          "engagement": 0.00114,
+          "x_gemiddeld": 0.64
         },
         {
           "caption": "Onderzoekers van de Universiteit van Edinburgh testten 1320 Britten in twee studies. Wie hoger scoorde op intelligentie, had zwakkere morele intuïties over zorg, eerlijkheid, loyaliteit, gezag en reinheid.\n\nHet effect is klein, maar kwam in beide studies terug. Het gaat over gevoel, niet over gedrag: slimme mensen zijn dus niet slechter, ze denken eerder na voor ze oordelen.",
@@ -685,7 +685,7 @@
         },
         {
           "caption": "Tony Hudgell uit Kent werd als baby zo zwaar mishandeld door zijn biologische ouders dat zijn benen in 2017 moesten worden geamputeerd. Hij werd geadopteerd door Mark en Paula Hudgell.\n\nIn 2020 liep hij op zijn prothesen 10 kilometer in 30 dagen. Hij hoopte op £500 voor het ziekenhuis dat hem redde, het werd ruim £1 miljoen. Er kwam zelfs een wet naar hem vernoemd.",
-          "likes": 423,
+          "likes": 424,
           "comments": 14,
           "type": "FEED",
           "timestamp": "2026-12-22T19:50:03+0000",
@@ -705,22 +705,22 @@
         },
         {
           "caption": "Allen (75) en Violet Large (78) uit Nova Scotia in Canada wonnen in 2010 C$11,2 miljoen in de loterij, zo’n €7,3 miljoen. Ze besloten bijna alles weg te geven, zo’n 98 procent.\n\nHet geld ging naar familie, kerken, ziekenhuizen, het Rode Kruis en het Leger des Heils. Violet had kanker en overleed een jaar later. ‘We hebben elkaar’, zeiden ze.",
-          "likes": 275,
+          "likes": 277,
           "comments": 1,
           "type": "FEED",
           "timestamp": "2026-12-21T16:45:03+0000",
           "permalink": "https://www.instagram.com/p/DhNQEuRBGfy/",
-          "engagement": 0.00138,
+          "engagement": 0.00139,
           "x_gemiddeld": 0.78
         },
         {
           "caption": "Met wie zou jij hier volgend jaar naartoe willen? 😍🚀\n\n#intentsfestival",
-          "likes": 311,
+          "likes": 312,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-21T12:28:10+0000",
           "permalink": "https://www.instagram.com/p/DhNemBVJLHS/",
-          "engagement": 0.00156,
+          "engagement": 0.00157,
           "x_gemiddeld": 0.88
         },
         {
@@ -745,23 +745,23 @@
         },
         {
           "caption": "Investeerder Kevin O’Leary uit Shark Tank zei op de Amerikaanse tv dat een stel dat samen $140.000 per jaar verdient, zo’n €130.000, moet rekenen op een huis van zo’n 140 vierkante meter met 2 slaapkamers.\n\nVolgens hem komen hypotheken met minder dan 4 procent rente nooit meer terug. Een rente van 7 tot 8 procent vindt hij ‘geen gekke prijs’.",
-          "likes": 438,
+          "likes": 439,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-20T10:33:58+0000",
           "permalink": "https://www.instagram.com/p/DhKstRTB43U/",
-          "engagement": 0.0022,
+          "engagement": 0.00221,
           "x_gemiddeld": 1.24
         },
         {
           "caption": "Rotterdammer Mark Herbold (58) drukte in maart bij Miljoenenjacht op de rode knop bij een bod van 1 miljoen euro. In zijn eigen koffer bleek maar 1 cent te zitten. ‘Deze gaat echt de geschiedenis in’, zei Linda de Mol.\n\nNegen maanden later heeft hij geen dure auto en geen nieuw huis. Hij kocht een elektrische fiets, waar nu vooral zijn zoon op rijdt, en het gezin gaf een flink deel aan goede doele",
-          "likes": 1264,
+          "likes": 1267,
           "comments": 11,
           "type": "FEED",
           "timestamp": "2026-12-19T11:10:03+0000",
           "permalink": "https://www.instagram.com/p/DhIBU2GBhuZ/",
-          "engagement": 0.00636,
-          "x_gemiddeld": 3.57
+          "engagement": 0.00637,
+          "x_gemiddeld": 3.58
         },
         {
           "caption": "Yuko Takamatsu werkte bij een bank aan de kust van Onagawa toen in 2011 de tsunami Japan trof. Haar laatste sms aan haar man Yasuo was: ‘Ik wil naar huis.’ Haar lichaam is nooit gevonden.\n\nYasuo leerde daarna duiken en zoekt sindsdien elke week in zee naar haar. Inmiddels dook hij al meer dan 760 keer.",
@@ -783,32 +783,32 @@
       "posts": [
         {
           "caption": "Top 10 van 2026, nummer 4",
-          "likes": 651,
+          "likes": 667,
           "comments": 17,
           "type": "FEED",
           "timestamp": "2026-12-28T18:13:00+0000",
           "permalink": "https://www.instagram.com/p/DhgHJnqjZwe/",
-          "engagement": 0.00319,
-          "x_gemiddeld": 0.63
+          "engagement": 0.00327,
+          "x_gemiddeld": 0.64
         },
         {
           "caption": "",
-          "likes": 716,
+          "likes": 718,
           "comments": 2,
           "type": "FEED",
           "timestamp": "2026-12-28T06:03:09+0000",
           "permalink": "https://www.instagram.com/p/Dhez_svDYIe/",
-          "engagement": 0.00343,
+          "engagement": 0.00344,
           "x_gemiddeld": 0.68
         },
         {
           "caption": "Top 10 van 2026, nummer 5",
-          "likes": 1218,
+          "likes": 1219,
           "comments": 43,
           "type": "FEED",
           "timestamp": "2026-12-27T18:17:10+0000",
           "permalink": "https://www.instagram.com/p/Dhdir3OjXkP/",
-          "engagement": 0.00602,
+          "engagement": 0.00603,
           "x_gemiddeld": 1.19
         },
         {
@@ -823,7 +823,7 @@
         },
         {
           "caption": "Top 10 van 2026, nummer 6",
-          "likes": 1377,
+          "likes": 1378,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-26T18:12:23+0000",
@@ -843,7 +843,7 @@
         },
         {
           "caption": "Top 10 van 2026, nummer 7",
-          "likes": 1718,
+          "likes": 1719,
           "comments": 11,
           "type": "FEED",
           "timestamp": "2026-12-25T18:11:40+0000",
@@ -853,37 +853,37 @@
         },
         {
           "caption": "",
-          "likes": 668,
+          "likes": 670,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-25T06:03:13+0000",
           "permalink": "https://www.instagram.com/p/DhXFrWbpTeT/",
-          "engagement": 0.00321,
-          "x_gemiddeld": 0.63
+          "engagement": 0.00322,
+          "x_gemiddeld": 0.64
         },
         {
           "caption": "Top 10 van 2026, nummer 8",
-          "likes": 2049,
+          "likes": 2052,
           "comments": 26,
           "type": "FEED",
           "timestamp": "2026-12-24T18:12:23+0000",
           "permalink": "https://www.instagram.com/p/DhVz9gsDQBC/",
-          "engagement": 0.00991,
-          "x_gemiddeld": 1.95
+          "engagement": 0.00993,
+          "x_gemiddeld": 1.96
         },
         {
           "caption": "",
-          "likes": 1710,
+          "likes": 1712,
           "comments": 9,
           "type": "FEED",
           "timestamp": "2026-12-24T06:03:30+0000",
           "permalink": "https://www.instagram.com/p/DhUg3feDTkA/",
-          "engagement": 0.00821,
+          "engagement": 0.00822,
           "x_gemiddeld": 1.62
         },
         {
           "caption": "Top 10 van 2026, nummer 9",
-          "likes": 2006,
+          "likes": 2007,
           "comments": 43,
           "type": "FEED",
           "timestamp": "2026-12-23T18:16:04+0000",
@@ -893,22 +893,22 @@
         },
         {
           "caption": "",
-          "likes": 772,
+          "likes": 773,
           "comments": 7,
           "type": "FEED",
           "timestamp": "2026-12-23T06:03:48+0000",
           "permalink": "https://www.instagram.com/p/DhR8BcsjRat/",
-          "engagement": 0.00372,
-          "x_gemiddeld": 0.73
+          "engagement": 0.00373,
+          "x_gemiddeld": 0.74
         },
         {
           "caption": "Top 10 van 2026, nummer 10",
-          "likes": 2670,
+          "likes": 2671,
           "comments": 65,
           "type": "FEED",
           "timestamp": "2026-12-22T18:11:22+0000",
           "permalink": "https://www.instagram.com/p/DhQqPcejQyg/",
-          "engagement": 0.01306,
+          "engagement": 0.01307,
           "x_gemiddeld": 2.58
         },
         {
@@ -933,7 +933,7 @@
         },
         {
           "caption": "",
-          "likes": 1481,
+          "likes": 1482,
           "comments": 11,
           "type": "FEED",
           "timestamp": "2026-12-21T06:01:40+0000",
@@ -993,7 +993,7 @@
         },
         {
           "caption": "",
-          "likes": 1631,
+          "likes": 1632,
           "comments": 33,
           "type": "FEED",
           "timestamp": "2026-12-18T06:03:40+0000",
@@ -1041,13 +1041,13 @@
       "posts": [
         {
           "caption": "Weet jij hoe het is om tussen wakker zijn en slapen in te zweven?\n\nDat is precies wat we gaan doen tijdens onze gratis Nieuwjaarsreset. Vanaf 4 januari doen we 7 dagen lang een yoga nidra met Emil en Michael.\n\nDit is een vorm van meditatie waarbij je eigenlijk surft tussen wakker en slapen in. Dit zorgt ervoor dat je gemakkelijker je gedachten kunt uitschakelen en in slaap kunt vallen.\n\nReageer 'C",
-          "likes": 107,
-          "comments": 74,
+          "likes": 108,
+          "comments": 75,
           "type": "FEED",
           "timestamp": "2026-12-28T09:00:48+0000",
           "permalink": "https://www.instagram.com/p/DhfIZvmGxWe/",
-          "engagement": 0.00153,
-          "x_gemiddeld": 0.33
+          "engagement": 0.00155,
+          "x_gemiddeld": 0.34
         },
         {
           "caption": "De luiertas vergeten. Of naar boven lopen om je dochter in bed te leggen, maar zonder je dochter 🙈\n\nIn de nieuwste aflevering van Rust in je hoofd vertelt sophiemilzink aan mistermindset hoe ADHD haar dagelijks leven raakt, zeker nu ze moeder is. ‘Dit zou voor mij als volwassen vrouw niet zo moeilijk hoeven zijn.’\n\n🎧 Comment ‘Sophie’ en wij sturen je de link naar de hele aflevering 🙏🏼",
@@ -1061,13 +1061,13 @@
         },
         {
           "caption": "Niet iedereen zegt het hardop. En toch hoor je het, in een vraag over hoe je hebt geslapen of in een liedje dat ineens opstaat 🤍.\n\nTag iemand die het jou op deze manier laat voelen.",
-          "likes": 500,
+          "likes": 503,
           "comments": 4,
           "type": "FEED",
           "timestamp": "2026-12-25T09:00:14+0000",
           "permalink": "https://www.instagram.com/p/DhXZ-NTF5Ta/",
-          "engagement": 0.00427,
-          "x_gemiddeld": 0.93
+          "engagement": 0.0043,
+          "x_gemiddeld": 0.94
         },
         {
           "caption": "Wij hebben een kleine suggestie voor je to-do lijst voor de feestdagen ✍️.\n\nDe verlichting die je echt nodig hebt, hangt niet in de boom. Die voel je wanneer je schouders eindelijk even zakken.\n\nAan welke to-do van deze lijst heb jij de meeste behoefte?",
@@ -1121,12 +1121,12 @@
         },
         {
           "caption": "Je past je aan, je houdt je in, je zegt wat de ander wil horen. Allemaal om de verbinding te bewaren.\n\nMaar de prijs die je betaalt, is de verbinding met jezelf.\n\nVolgens Dr. Juriaan krijg je echte liefde niet door erop te jagen. Eerlijke, liefdevolle relaties ontstaan pas als je bereid bent om afgewezen te worden. Als je laat zien wie je bent, ook als niet iedereen daar blij mee is 🤍\n\nBenieuwd na",
-          "likes": 5312,
+          "likes": 5313,
           "comments": 910,
           "type": "REELS",
           "timestamp": "2026-12-10T09:00:05+0000",
           "permalink": "https://www.instagram.com/reel/DgwyFXCB3GQ/",
-          "engagement": 0.05275,
+          "engagement": 0.05276,
           "x_gemiddeld": 11.54
         },
         {
@@ -1231,13 +1231,13 @@
         },
         {
           "caption": "‘Ben je er wéér niet?’ ‘Ik heb het al tien keer gezegd.’ ‘Waar was je met je hoofd?’\n\nIn de nieuwste aflevering van Rust in je hoofd vertelt psychiater en ADHD-expert Sandra Kooij dat mensen met ADHD vaak elke dag kritiek krijgen. Bij 90% van haar cliënten leidt dat tot een negatief zelfbeeld. En zelfs als je niet meer weet hoe je als kind was, de kritiek onthoud je wel.\n\n🎧 Comment ‘Sandra’ en wij",
-          "likes": 3227,
+          "likes": 3230,
           "comments": 1174,
           "type": "REELS",
           "timestamp": "2026-11-14T09:00:04+0000",
           "permalink": "https://www.instagram.com/reel/Dft1aEzBMw8/",
-          "engagement": 0.03731,
-          "x_gemiddeld": 8.16
+          "engagement": 0.03734,
+          "x_gemiddeld": 8.17
         },
         {
           "caption": "Beweging, geluid en steeds nieuwe prikkels. Een scherm geeft ons brein precies waar het op aanslaat. Ook als je pas één jaar oud bent.\n\nIn de nieuwste aflevering van Rust in je hoofd vertelt Michael over zijn dochter, die tussen al haar speelgoed toch naar de telefoon grijpt. Psychiater en ADHD-expert Sandra Kooij legt uit hoe dat komt.\n\n🎧 Comment ‘Sandra’ en wij sturen je de link naar de hele afl",
@@ -1293,78 +1293,78 @@
     },
     "raulgroenen_": {
       "ok": true,
-      "followers": 239575,
+      "followers": 239589,
       "media_count": 366,
-      "median_engagement": 0.03014,
+      "median_engagement": 0.03015,
       "posts": [
         {
           "caption": "Oke de laatste Kerstmis post dan… dezingendemannen #dansen #humor",
-          "likes": 4882,
-          "comments": 36,
+          "likes": 5018,
+          "comments": 38,
           "type": "REELS",
           "timestamp": "2026-12-28T14:43:12+0000",
           "permalink": "https://www.instagram.com/reel/DhfvdJyq6S4/",
-          "engagement": 0.02053,
-          "x_gemiddeld": 0.68
+          "engagement": 0.0211,
+          "x_gemiddeld": 0.7
         },
         {
           "caption": "Samen leren over intimiteit #humor",
-          "likes": 11232,
-          "comments": 340,
+          "likes": 11262,
+          "comments": 341,
           "type": "REELS",
           "timestamp": "2026-12-27T09:26:56+0000",
           "permalink": "https://www.instagram.com/reel/DhcmdMOqBsv/",
-          "engagement": 0.0483,
-          "x_gemiddeld": 1.6
+          "engagement": 0.04843,
+          "x_gemiddeld": 1.61
         },
         {
           "caption": "Nieuw jasje voor de icekoude kerstdagen🥶💎\nMerry Christmas lieve mensen!!!\napmcustomsofficial",
-          "likes": 26576,
+          "likes": 26594,
           "comments": 129,
           "type": "FEED",
           "timestamp": "2026-12-23T16:06:12+0000",
           "permalink": "https://www.instagram.com/p/DhTBIt2ntwF/",
-          "engagement": 0.11147,
+          "engagement": 0.11154,
           "x_gemiddeld": 3.7
         },
         {
           "caption": "Altijd schreeuwen tijdens het meppen #tennis #humor",
-          "likes": 7081,
+          "likes": 7085,
           "comments": 71,
           "type": "REELS",
           "timestamp": "2026-12-22T16:01:06+0000",
           "permalink": "https://www.instagram.com/reel/DhQbpGltJ1H/",
-          "engagement": 0.02985,
+          "engagement": 0.02987,
           "x_gemiddeld": 0.99
         },
         {
           "caption": "Mij ff niks vragen #supermarkt #humor",
-          "likes": 11589,
+          "likes": 11606,
           "comments": 149,
           "type": "REELS",
           "timestamp": "2026-12-19T10:39:41+0000",
           "permalink": "https://www.instagram.com/reel/DhIIe6Ghcin/",
-          "engagement": 0.049,
+          "engagement": 0.04906,
           "x_gemiddeld": 1.63
         },
         {
           "caption": "Even met de dames op pad, fijne kerst😉❤️ #dansen #humor \nviebzutphen jufnootje",
-          "likes": 27964,
+          "likes": 27978,
           "comments": 280,
           "type": "REELS",
           "timestamp": "2026-12-15T15:23:41+0000",
           "permalink": "https://www.instagram.com/reel/Dg-VuvRChkR/",
-          "engagement": 0.11789,
+          "engagement": 0.11794,
           "x_gemiddeld": 3.91
         },
         {
           "caption": "100.000 abonnees op youtube binnen (ongeveer) 1 jaar tijd.\nIk dank jullie toppers🤝🏻",
-          "likes": 30796,
+          "likes": 30799,
           "comments": 187,
           "type": "FEED",
           "timestamp": "2026-12-12T15:01:04+0000",
           "permalink": "https://www.instagram.com/p/Dg2k7_0At4e/",
-          "engagement": 0.12932,
+          "engagement": 0.12933,
           "x_gemiddeld": 4.29
         },
         {
@@ -1399,12 +1399,12 @@
         },
         {
           "caption": "‘Geld maakt niet gelukkig jongen…’ #oom #humor",
-          "likes": 5468,
+          "likes": 5469,
           "comments": 48,
           "type": "REELS",
           "timestamp": "2026-11-19T16:00:31+0000",
           "permalink": "https://www.instagram.com/reel/Df7dXHhKv18/",
-          "engagement": 0.02302,
+          "engagement": 0.02303,
           "x_gemiddeld": 0.76
         },
         {
@@ -1429,12 +1429,12 @@
         },
         {
           "caption": "Gezellig ritje altijd #vader #humor",
-          "likes": 7150,
+          "likes": 7153,
           "comments": 70,
           "type": "REELS",
           "timestamp": "2026-11-09T18:41:26+0000",
           "permalink": "https://www.instagram.com/reel/Dfh_0I7Osd9/",
-          "engagement": 0.03014,
+          "engagement": 0.03015,
           "x_gemiddeld": 1.0
         },
         {
@@ -1444,17 +1444,17 @@
           "type": "REELS",
           "timestamp": "2026-11-08T12:05:14+0000",
           "permalink": "https://www.instagram.com/reel/DfetswbuzHG/",
-          "engagement": 0.03009,
+          "engagement": 0.03008,
           "x_gemiddeld": 1.0
         },
         {
           "caption": "Ff huisje kopen… #huis #amsterdam #humor",
-          "likes": 2380,
+          "likes": 2382,
           "comments": 20,
           "type": "REELS",
           "timestamp": "2026-11-03T16:09:16+0000",
           "permalink": "https://www.instagram.com/reel/DfSRp9mOKou/",
-          "engagement": 0.01002,
+          "engagement": 0.01003,
           "x_gemiddeld": 0.33
         },
         {
@@ -1474,12 +1474,12 @@
           "type": "REELS",
           "timestamp": "2026-10-26T14:16:53+0000",
           "permalink": "https://www.instagram.com/reel/De9ebrmO9zh/",
-          "engagement": 0.1367,
-          "x_gemiddeld": 4.54
+          "engagement": 0.13669,
+          "x_gemiddeld": 4.53
         },
         {
           "caption": "Ff snel naar de sportschool #humor",
-          "likes": 21251,
+          "likes": 21252,
           "comments": 219,
           "type": "REELS",
           "timestamp": "2026-10-21T14:54:52+0000",
@@ -1504,12 +1504,12 @@
           "type": "FEED",
           "timestamp": "2026-10-15T14:44:37+0000",
           "permalink": "https://www.instagram.com/p/DehM82WAj5a/",
-          "engagement": 0.06029,
+          "engagement": 0.06028,
           "x_gemiddeld": 2.0
         },
         {
           "caption": "‘Zou je nog van me houden als ik een rups was?’ #humor",
-          "likes": 4576,
+          "likes": 4577,
           "comments": 16,
           "type": "REELS",
           "timestamp": "2026-10-13T15:01:15+0000",
@@ -1524,22 +1524,22 @@
           "type": "REELS",
           "timestamp": "2026-10-11T12:41:42+0000",
           "permalink": "https://www.instagram.com/reel/DeWrZwzKc3v/",
-          "engagement": 0.09423,
+          "engagement": 0.09422,
           "x_gemiddeld": 3.13
         },
         {
           "caption": "Komt altijd uit het niets #vrouwen #humor",
-          "likes": 23420,
+          "likes": 23433,
           "comments": 292,
           "type": "REELS",
           "timestamp": "2026-10-08T15:12:40+0000",
           "permalink": "https://www.instagram.com/reel/DePOffkq_93/",
-          "engagement": 0.09898,
+          "engagement": 0.09902,
           "x_gemiddeld": 3.28
         },
         {
           "caption": "Is dit normaal? #moeder #humor",
-          "likes": 6802,
+          "likes": 6803,
           "comments": 262,
           "type": "REELS",
           "timestamp": "2026-10-06T15:28:17+0000",
@@ -1564,73 +1564,73 @@
     },
     {
       "caption": "Even met de dames op pad, fijne kerst😉❤️ #dansen #humor \nviebzutphen jufnootje",
-      "likes": 27964,
+      "likes": 27978,
       "comments": 280,
       "type": "REELS",
       "timestamp": "2026-12-15T15:23:41+0000",
       "permalink": "https://www.instagram.com/reel/Dg-VuvRChkR/",
-      "engagement": 0.11789,
+      "engagement": 0.11794,
       "x_gemiddeld": 3.91,
       "account": "raulgroenen_"
     },
     {
       "caption": "Nieuw jasje voor de icekoude kerstdagen🥶💎\nMerry Christmas lieve mensen!!!\napmcustomsofficial",
-      "likes": 26576,
+      "likes": 26594,
       "comments": 129,
       "type": "FEED",
       "timestamp": "2026-12-23T16:06:12+0000",
       "permalink": "https://www.instagram.com/p/DhTBIt2ntwF/",
-      "engagement": 0.11147,
+      "engagement": 0.11154,
       "x_gemiddeld": 3.7,
       "account": "raulgroenen_"
     },
     {
       "caption": "Rotterdammer Mark Herbold (58) drukte in maart bij Miljoenenjacht op de rode knop bij een bod van 1 miljoen euro. In zijn eigen koffer bleek maar 1 cent te zitten. ‘Deze gaat echt de geschiedenis in’, zei Linda de Mol.\n\nNegen maanden later heeft hij geen dure auto en geen nieuw huis. Hij kocht een elektrische fiets, waar nu vooral zijn zoon op rijdt, en het gezin gaf een flink deel aan goede doele",
-      "likes": 1264,
+      "likes": 1267,
       "comments": 11,
       "type": "FEED",
       "timestamp": "2026-12-19T11:10:03+0000",
       "permalink": "https://www.instagram.com/p/DhIBU2GBhuZ/",
-      "engagement": 0.00636,
-      "x_gemiddeld": 3.57,
+      "engagement": 0.00637,
+      "x_gemiddeld": 3.58,
       "account": "motivatiekoning"
     },
     {
       "caption": "Haha, had je oma een bakkie teveel op gisteravond?",
-      "likes": 27716,
-      "comments": 282,
+      "likes": 27750,
+      "comments": 283,
       "type": "REELS",
       "timestamp": "2026-12-25T08:58:35+0000",
       "permalink": "https://www.instagram.com/reel/DhXZv3eD2x3/",
-      "engagement": 0.00952,
+      "engagement": 0.00954,
       "x_gemiddeld": 3.23,
       "account": "dumpert"
     },
     {
       "caption": "Lavast gelukkig nieuwjaar en dikke ...... van Teunis",
-      "likes": 25229,
+      "likes": 25251,
       "comments": 88,
       "type": "FEED",
       "timestamp": "2026-12-27T08:26:30+0000",
       "permalink": "https://www.instagram.com/p/DhcftKUG87f/",
-      "engagement": 0.00861,
+      "engagement": 0.00862,
       "x_gemiddeld": 2.92,
       "account": "dumpert"
     },
     {
       "caption": "Carbidje knallen gaat ffff.. bijna fout!",
-      "likes": 25072,
+      "likes": 25106,
       "comments": 114,
       "type": "REELS",
       "timestamp": "2026-12-27T14:53:00+0000",
       "permalink": "https://www.instagram.com/reel/DhdL5_tlHLv/",
-      "engagement": 0.00857,
+      "engagement": 0.00858,
       "x_gemiddeld": 2.91,
       "account": "dumpert"
     },
     {
       "caption": "Nieuw jaar, kleinere kring.\n\nDit rompertje shop je via de link in bio.",
-      "likes": 2076,
+      "likes": 2081,
       "comments": 16,
       "type": "FEED",
       "timestamp": "2026-12-27T10:00:41+0000",
@@ -1641,29 +1641,29 @@
     },
     {
       "caption": "Finn Spek uit Den Bosch speelt in het G team van VV Trinitas in Oisterwijk, en iedereen ziet het: hij lijkt sprekend op Erling Haaland. Op Mallorca wilde een groep Duitsers met hem op de foto, en in een discotheek in Turkije kwamen er Nederlandse meiden op hem af. Een van hen is nu zijn vriendin.\n\nEen teamgenoot tagde Haaland zelf in een foto van Finn. Het antwoord van de spits: ‘hé, bro’.\n\nBron: ",
-      "likes": 948,
+      "likes": 955,
       "comments": 6,
       "type": "FEED",
       "timestamp": "2026-12-26T11:45:02+0000",
       "permalink": "https://www.instagram.com/p/DhWDoAtBS0S/",
-      "engagement": 0.00476,
-      "x_gemiddeld": 2.67,
+      "engagement": 0.00479,
+      "x_gemiddeld": 2.69,
       "account": "motivatiekoning"
     },
     {
       "caption": "Top 10 van 2026, nummer 10",
-      "likes": 2670,
+      "likes": 2671,
       "comments": 65,
       "type": "FEED",
       "timestamp": "2026-12-22T18:11:22+0000",
       "permalink": "https://www.instagram.com/p/DhQqPcejQyg/",
-      "engagement": 0.01306,
+      "engagement": 0.01307,
       "x_gemiddeld": 2.58,
       "account": "voor_positiviteit"
     },
     {
       "caption": "Kerstborrel was weer super, tot volgend jaar hè",
-      "likes": 19963,
+      "likes": 19968,
       "comments": 107,
       "type": "FEED",
       "timestamp": "2026-12-23T11:37:57+0000",
@@ -1674,7 +1674,7 @@
     },
     {
       "caption": "Kerkviering gaat soepel",
-      "likes": 18765,
+      "likes": 18781,
       "comments": 187,
       "type": "REELS",
       "timestamp": "2026-12-25T14:37:58+0000",
@@ -1696,24 +1696,24 @@
     },
     {
       "caption": "Je mag best zeggen dat het even niet gaat.\n\nDeze draagtas shop je via de link in bio.",
-      "likes": 1545,
+      "likes": 1563,
       "comments": 9,
       "type": "FEED",
       "timestamp": "2026-12-28T06:00:22+0000",
       "permalink": "https://www.instagram.com/p/DhezxZRn1qU/",
-      "engagement": 0.00143,
-      "x_gemiddeld": 2.04,
+      "engagement": 0.00145,
+      "x_gemiddeld": 2.07,
       "account": "rumag"
     },
     {
       "caption": "Wie zou jij als eerste laten bespugen?\n\nDeze hoodie shop je via de link in bio.",
-      "likes": 1511,
-      "comments": 25,
+      "likes": 1526,
+      "comments": 26,
       "type": "FEED",
       "timestamp": "2026-12-28T10:00:21+0000",
       "permalink": "https://www.instagram.com/p/DhfPO80HHno/",
-      "engagement": 0.00142,
-      "x_gemiddeld": 2.03,
+      "engagement": 0.00143,
+      "x_gemiddeld": 2.04,
       "account": "rumag"
     }
   ]
