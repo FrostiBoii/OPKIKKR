@@ -1476,6 +1476,35 @@
         "media/20261231-1930-humor-reel/reel.mp4",
         "media/20261231-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20270101-1930-humor-reel",
+      "date": "2027-01-01",
+      "time": "19:30",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Nieuwjaarsduik:|dit jaar doe ik|écht mee",
+      "items": [
+        "11:30: Muts op.|Handdoek mee.|Vastberaden.",
+        "11:58: Eén teen|in de zee.|Vier graden.",
+        "12:05: Snert gehaald.|Aan iedereen verteld:|ik deed écht mee."
+      ],
+      "deel": "Stuur dit naar wie elk jaar 'volgend jaar' zegt.",
+      "caption": "Het nieuwe jaar fris beginnen. Of in elk geval in de buurt van iets fris 🌊 Heb jij vandaag gedoken of alleen gekeken?\n\nStuur dit naar degene die het water altijd 'eerst even voelt' 👇\n\n#opkikkr #nieuwjaarsduik #nieuwjaar",
+      "topic": "nieuwjaarsduik: vastberaden naar het strand, één teen in het water, snert gehaald en toch zeggen dat je meedeed",
+      "trend": "Nieuwjaarsdag vr 1/1: nieuwjaarsduiken door het hele land (koud, 4–7 graden, kans op winterse buien)",
+      "music": [
+        "funny",
+        "upbeat",
+        "happy"
+      ],
+      "created": "2026-12-29T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20270101-1930-humor-reel/reel.mp4",
+        "media/20270101-1930-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
