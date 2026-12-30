@@ -1505,6 +1505,53 @@
         "media/20270101-1930-humor-reel/reel.mp4",
         "media/20270101-1930-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20270102-1000-humor-reel",
+      "date": "2027-01-02",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "style": "chat",
+      "chat_name": "Kerstboom",
+      "kicker": "2 januari, woonkamer:",
+      "chat": [
+        {
+          "van": "ander",
+          "tekst": "Ik sta hier nog,|weet je dat?"
+        },
+        {
+          "van": "ik",
+          "tekst": "Je bent prachtig."
+        },
+        {
+          "van": "ander",
+          "tekst": "Ik heb nog|drie naalden."
+        },
+        {
+          "van": "ik",
+          "tekst": "Volgend weekend. Echt."
+        },
+        {
+          "van": "ander",
+          "tekst": "Prima. De rest van mij|zit al in je sokken."
+        }
+      ],
+      "deel": "Stuur dit naar wie de boom tot februari laat staan.",
+      "caption": "Tweede dag van het jaar en de kerstboom doet nog steeds zijn best 🎄 Staat die van jou er nog?\n\nStuur dit naar wie elk jaar de laatste boom van de straat heeft 👇\n\n#opkikkr #kerstboom #nieuwjaar",
+      "topic": "kerstboom die op 2 januari nog staat en bijna kaal is; de naalden zitten al in je sokken",
+      "trend": "Eerste weekend van 2027: kerstbomen eruit, gemeenten starten de inzameling",
+      "music": [
+        "funny",
+        "cozy",
+        "chill"
+      ],
+      "created": "2026-12-30T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20270102-1000-humor-reel/reel.mp4",
+        "media/20270102-1000-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
