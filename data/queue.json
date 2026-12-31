@@ -1552,6 +1552,35 @@
         "media/20270102-1000-humor-reel/reel.mp4",
         "media/20270102-1000-humor-reel/cover.jpg"
       ]
+    },
+    {
+      "id": "20270103-1000-humor-reel",
+      "date": "2027-01-03",
+      "time": "10:00",
+      "type": "Humor",
+      "format": "reel",
+      "style": "lijst",
+      "titel": "Laatste vakantiedag:|ik ga er écht|van genieten",
+      "items": [
+        "10:00: Wekker morgen 07:00.|Nog 21 uur vrij.|Ruim genoeg.",
+        "16:00: Even nagerekend.|Nog 15 uur.|Prima. Rustig aan.",
+        "22:30: Nog 8,5 uur vrij.|Daarvan slaap ik er acht.|Had ik maar niet gerekend."
+      ],
+      "deel": "Stuur dit naar wie morgen ook weer om 07:00 op moet.",
+      "caption": "Laatste dag van de kerstvakantie. Tijd zat, tot je gaat rekenen ⏰ Hoe laat begon bij jou het maandaggevoel?\n\nStuur dit naar je collega die morgen ook weer moet 👇\n\n#opkikkr #kerstvakantie #maandag",
+      "topic": "laatste dag kerstvakantie: steeds uitrekenen hoeveel uur vrij je nog hebt, tot blijkt dat het meeste slaap is",
+      "trend": "Zo 3/1: laatste dag van de kerstvakantie (alle regio's t/m 3 januari), maandag 4/1 iedereen weer aan het werk/naar school",
+      "music": [
+        "chill",
+        "funny",
+        "cozy"
+      ],
+      "created": "2026-12-31T06:45:00",
+      "source": "ai",
+      "media": [
+        "media/20270103-1000-humor-reel/reel.mp4",
+        "media/20270103-1000-humor-reel/cover.jpg"
+      ]
     }
   ]
 }
